@@ -4205,7 +4205,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzQ8bd0RKyoLVKee0hiPvpe1-jhw1SGWidmupEkwmSa64txi6QHhAfX8KHTd4ZCiRmy/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '40512960',
             splashDelay: 250,
@@ -5902,7 +5902,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec
+     https://script.google.com/macros/s/AKfycbzQ8bd0RKyoLVKee0hiPvpe1-jhw1SGWidmupEkwmSa64txi6QHhAfX8KHTd4ZCiRmy/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -7651,6 +7651,7 @@ async function getPackagePhaseFromSheet(){
             const phase=normalizePackagePhase(raw);
 
             currentUser.estadoPaquete=String(phase);
+            currentUser.notaPaquete=String(row.notaPaquete||'');currentUser.guiaPaquete=String(row.guiaPaquete||'');
 
             /*
              * Cuando el administrador coloca 4 en Google Sheets,
@@ -7747,7 +7748,7 @@ function renderPackageTracking(phase, order){
                         <i class="fas fa-route"></i> Estado de Paquete
                     </div>
                     <div style="color:#555555;font-size:.68rem;margin-top:5px">
-                        Estado actualizado por SHEIBIS
+                        Estado actualizado por SHEIBIS${(currentUser&&currentUser.guiaPaquete)?' · Guía: '+String(currentUser.guiaPaquete).replace(/[<>&]/g,''):''}${(currentUser&&currentUser.notaPaquete)?'<br>📝 '+String(currentUser.notaPaquete).replace(/[<>&]/g,''):''}
                     </div>
                 </div>
 
@@ -14114,7 +14115,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzQ8bd0RKyoLVKee0hiPvpe1-jhw1SGWidmupEkwmSa64txi6QHhAfX8KHTd4ZCiRmy/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -16715,7 +16716,7 @@ kbd{font:600 .7rem Plus Jakarta Sans,system-ui,sans-serif;border:1px solid #DADA
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbzQ8bd0RKyoLVKee0hiPvpe1-jhw1SGWidmupEkwmSa64txi6QHhAfX8KHTd4ZCiRmy/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -19718,7 +19719,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbxiKEnUNiZxJ6Jr0GylMJCKZakDNU85hxgpKc8tZnCWUvSEe-hDJWkbR_GqGwX5VVxr/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzQ8bd0RKyoLVKee0hiPvpe1-jhw1SGWidmupEkwmSa64txi6QHhAfX8KHTd4ZCiRmy/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -25803,6 +25804,55 @@ setInterval(function(){var p=panel();if(!p||!p.classList.contains('sb-show'))ret
 #pwMaint h1{margin:0;font-size:1.7rem;font-weight:800}#pwMaint p{margin:0;max-width:420px;color:#d4d4d8;font-weight:600;line-height:1.55}
 #pwMaint button{margin-top:6px;background:none;border:1px solid #52525b;color:#a1a1aa;border-radius:999px;padding:8px 16px;font:700 .72rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 @media(max-width:640px){.pw-order-h{grid-template-columns:1fr auto}.pw-msg{max-width:94%}}
+/* ===== ADMIN+ · seguimiento, promociones y recibos ===== */
+.pk-steps{display:flex;position:relative;margin:14px 0 8px;gap:0}
+.pk-steps:before{content:"";position:absolute;left:10%;right:10%;top:22px;height:4px;background:#e4e4e7;border-radius:4px}
+.pk-st{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:0 2px;font-family:inherit;color:#71717a}
+.pk-dot{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;background:#fff;border:3px solid #e4e4e7;transition:all .2s;position:relative;z-index:1}
+.pk-st small{font-size:.66rem;font-weight:800;text-align:center;line-height:1.2}
+.pk-st.done .pk-dot{background:var(--ad-ink,#111);border-color:var(--ad-ink,#111);filter:grayscale(0)}
+.pk-st.done{color:var(--ad-ink,#111)}
+.pk-st.sel .pk-dot{box-shadow:0 0 0 5px rgba(200,100,60,.25);border-color:var(--ad-acc,#C8643C);transform:scale(1.08)}
+.pk-st.sel{color:var(--ad-acc,#C8643C)}
+.pk-st:hover .pk-dot{transform:scale(1.08)}
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk-chk{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;cursor:pointer}
+.pk-chk input{width:17px;height:17px;accent-color:#111}
+.pk-h{grid-template-columns:auto 1.1fr 1.3fr auto auto!important}
+.pk-bulk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:6px;z-index:5;border-color:#111}
+.pk-hist{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fafafa;border:1px solid var(--ad-line,#e4e4e7);font-size:.74rem;font-weight:600;line-height:1.7}
+.pk-hist span{color:#71717a;margin-right:6px}
+a.pw-btn{text-decoration:none}
+.pm-ai{margin:12px 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,#111 0%,#27272a 100%);color:#fff}
+.pm-ai .pw-lbl{color:#d4d4d8}.pm-ai .pw-in,.pm-ai .pw-sel{background:#fff;color:#111}
+.pm-ai .pw-btn{border-color:#fff}.pm-ai .pw-btn.pri{background:#fff;color:#111}
+.pm-ai-h{font-weight:800;font-size:.9rem}
+.pm-aud{max-height:300px;overflow:auto;margin-top:10px;border:1px solid var(--ad-line,#e4e4e7);border-radius:14px}
+.pm-u{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f1f3;cursor:pointer;font-size:.8rem}
+.pm-u:last-child{border-bottom:0}.pm-u:hover{background:#fafafa}
+.pm-u input{width:17px;height:17px;accent-color:#111;flex:0 0 auto}
+.pm-u b{display:block;font-weight:800}.pm-u small{display:block;color:#71717a;font-weight:600;font-size:.7rem;margin-top:1px}
+.pm-prog{margin-top:10px;font-size:.8rem;font-weight:700}
+.pm-wa{background:#e5ddd5;border-radius:14px;padding:18px 14px}
+.pm-bub{max-width:92%;margin-left:auto;background:#d9fdd3;border-radius:12px 12px 2px 12px;padding:9px 12px 6px;font-size:.84rem;font-weight:500;line-height:1.5;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.15)}
+.pm-bub time{display:block;text-align:right;font-size:.62rem;color:#667781;margin-top:3px}
+.pm-mail{border:1px solid var(--ad-line,#e4e4e7);border-radius:14px;overflow:hidden;background:#fff}
+.pm-mh{background:#111;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:3px}.pm-mh small{display:block;font-weight:600;letter-spacing:1px;font-size:.6rem;color:#a1a1aa;margin-top:2px}
+.pm-mb{padding:16px;font-size:.84rem;line-height:1.6;font-weight:500}.pm-mb h4{margin:0 0 10px;font-size:1rem;font-weight:800}
+.pm-cta{display:inline-block;margin-top:14px;background:#111;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;font-size:.78rem}
+#pwRcp,#pwWaQ{position:fixed;inset:0;z-index:2147483400;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:14px}
+#pwRcp.on,#pwWaQ.on{display:flex}
+.rc-box{width:min(1080px,100%);max-height:94vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#111}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#111;color:#fff;font-size:.9rem}
+.rc-top .pw-btn{padding:7px 12px}
+.rc-body{display:grid;grid-template-columns:320px 1fr;min-height:0;flex:1}
+.rc-side{padding:14px 16px;overflow:auto;border-right:1px solid var(--ad-line,#e4e4e7)}
+.rc-view{background:#e8e8ec;min-height:0}.rc-view iframe{width:100%;height:100%;min-height:62vh;border:0;display:block}
+.wq-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--ad-line,#e4e4e7);border-radius:12px;font-size:.82rem}
+.wq-row small{display:block;color:#71717a;font-weight:600}.wq-row.done{background:#f0fdf4;border-color:#bbf7d0}
+.dc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;font-size:.84rem}
+@media(max-width:760px){.rc-body{grid-template-columns:1fr;overflow:auto}.rc-side{border-right:0;border-bottom:1px solid var(--ad-line,#e4e4e7)}.pk-grid{grid-template-columns:1fr}.pk-h{grid-template-columns:auto 1fr auto!important}.pk-dot{width:38px;height:38px;font-size:1rem}.pk-steps:before{top:18px}}
+
 </style>
 
 <script id="sb-admin-power-js">
@@ -25974,7 +26024,7 @@ function renderOrders(el,force){
           '<div><b>'+esc(o.nombre||'Cliente')+'</b><small>'+esc(o.email)+'</small></div><b>'+Q(o.total)+'</b><span class="pw-pill s'+(idx+1)+'">'+esc(o.estado)+'</span></div>'+
           '<div class="pw-order-b"><div style="margin:10px 0">'+(o.items&&o.items.length?o.items.map(function(i){return '<div class="pw-it"><span>'+esc(i.n)+' × '+i.q+(i.g?' 🎁':'')+'</span><b>'+(i.p?Q(i.p*i.q):'')+'</b></div>'}).join(''):'<div class="pw-note">'+esc(o.detalles||'Sin detalle')+'</div>')+'</div>'+
           '<div class="pw-note">Pago: <b>'+esc(o.metodoPago||'—')+'</b>'+(o.tipoPedido?' · '+esc(o.tipoPedido):'')+(o.cupon?' · Cupón <b>'+esc(o.cupon)+'</b> (−'+Q(o.descuento)+')':'')+'</div>'+
-          '<div class="pw-bar" style="margin-top:10px"><select class="pw-sel" style="max-width:220px" data-sel>'+ST.map(function(s){return '<option'+(s===o.estado?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select><button class="pw-btn pri" data-save type="button">Guardar estado</button>'+(next?'<button class="pw-btn" data-next="'+esc(next)+'" type="button">Avanzar → '+esc(next)+'</button>':'')+'</div></div></div>';
+          '<div class="pw-bar" style="margin-top:10px"><select class="pw-sel" style="max-width:220px" data-sel>'+ST.map(function(s){return '<option'+(s===o.estado?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select><button class="pw-btn pri" data-save type="button">Guardar estado</button><button class="pw-btn" data-rcp type="button">🧾 Recibo</button>'+(next?'<button class="pw-btn" data-next="'+esc(next)+'" type="button">Avanzar → '+esc(next)+'</button>':'')+'</div></div></div>';
       }).join('');
     }
     draw();
@@ -25996,6 +26046,7 @@ function renderOrders(el,force){
     }
     $('pwList').onclick=function(e){
       var card=e.target.closest('.pw-order');if(!card)return;
+      var rc=e.target.closest('[data-rcp]');if(rc){var oo=all.filter(function(x){return x.orderId===card.getAttribute('data-id')})[0];if(oo)openReceipt(oo);return}
       var sv=e.target.closest('[data-save]'),nx=e.target.closest('[data-next]');
       if(sv){setState(card,card.querySelector('[data-sel]').value,sv);return}
       if(nx){setState(card,nx.getAttribute('data-next'),nx);return}
@@ -26385,6 +26436,9 @@ async function answer(raw){
 function open(id){
   if(id==='cmd')return guard(function(){openSection('cmd','fa-gauge-high','Centro de Mando','Ventas, pedidos, alertas y clientes en tiempo real.',function(el){renderCmd(el)})}),true;
   if(id==='orders')return guard(function(){openSection('orders','fa-receipt','Pedidos','Todos los pedidos de la tienda. Cambia su estado con un toque.',function(el){renderOrders(el)})}),true;
+  if(id==='pkg')return guard(function(){openSection('pkg','fa-truck-fast','Estado de paquetes','Cambia la fase de cada pedido: el cliente lo ve al instante en su cuenta.',function(el){renderPkg(el)})}),true;
+  if(id==='promo')return guard(function(){openSection('promo','fa-bullhorn','Promociones + IA','Redacta con IA y envía por correo o WhatsApp a tus clientes.',function(el){renderPromo(el)})}),true;
+  if(id==='docs')return guard(function(){openSection('docs','fa-file-invoice','Recibos e impresión','Comprobante de compra y orden de pedido con diseño de recibo.',function(el){renderDocs(el)})}),true;
   if(id==='store')return guard(function(){openSection('store','fa-shield-halved','Control de tienda','Mantenimiento, pausa de pedidos y barra de aviso.',function(el){renderStore(el)})}),true;
   if(id==='bot')return guard(function(){closeDrawer();openSection('bot','fa-robot','Copiloto SHEIBIS','Tu asistente: pregúntale, dale órdenes o escúchalo.',function(el){mountChat(el,false)})}),true;
 }
@@ -26530,10 +26584,429 @@ function stockWatch(){
 setInterval(stockWatch,45000);
 
 
+/* =========================================================
+   ADMIN+ · 5) SEGUIMIENTO DE PAQUETES  6) PROMOCIONES + IA  7) RECIBOS
+   ========================================================= */
+var PH=[{t:'Pedido recibido',ic:'📋'},{t:'Preparando pedido',ic:'📦'},{t:'Pedido enviado',ic:'🚚'},{t:'En camino',ic:'🛣️'},{t:'Entregado',ic:'✅'}];
+function phone(t){var d=String(t||'').replace(/\D/g,'');if(!d)return '';if(d.length===8)return '502'+d;return d}
+function waUrl(t,msg){return 'https://wa.me/'+phone(t)+'?text='+encodeURIComponent(msg)}
+function fday(ms){return ms?new Date(ms).toLocaleDateString('es-GT',{day:'2-digit',month:'long',year:'numeric'}):'—'}
+function firstName(n){return String(n||'').trim().split(/\s+/)[0]||'cliente'}
+function copyTxt(t,ok){try{navigator.clipboard.writeText(t).then(function(){say(ok||'Copiado.','Listo','fa-copy')})}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');say(ok||'Copiado.','Listo','fa-copy')}catch(_){}a.remove()}}
+
+var PKC={rows:null,at:0};
+async function pkOrders(force){
+  if(PKC.rows&&!force&&Date.now()-PKC.at<25000)return PKC.rows;
+  var r=await call('admPkgList');PKC.rows=r.orders||[];PKC.at=Date.now();return PKC.rows;
+}
+
+/* ---------- 5) SEGUIMIENTO ---------- */
+var PK={f:'all',q:'',sel:{},pend:{},open:{}};
+function pkMsg(o,fase,nota,guia){
+  var p=PH[fase-1];
+  return 'Hola '+firstName(o.nombre)+' 👋\nTu pedido *#'+(o.orderNumber||o.orderId)+'* ahora está: *'+p.t+'* '+p.ic+
+    (guia?'\nGuía de seguimiento: *'+guia+'*':'')+(nota?'\n📝 '+nota:'')+'\n\nGracias por comprar en SHEIBIS 💛';
+}
+function renderPkg(el,force){
+  pkOrders(force).then(function(all){
+    if(CUR!=='pkg')return;
+    function pend(o){return PK.pend[o.orderId]||(PK.pend[o.orderId]={fase:o.fase,nota:o.nota||'',guia:o.guia||'',notify:false})}
+    var cnt={all:all.length};for(var i=1;i<=5;i++)cnt[i]=0;all.forEach(function(o){cnt[o.fase]++});
+    el.innerHTML=
+      '<div class="pw-bar"><input class="pw-in" id="pkQ" type="search" placeholder="Buscar pedido, cliente o correo…" style="flex:1;min-width:200px" value="'+esc(PK.q)+'"><button class="pw-btn" id="pkRef" type="button">↻ Actualizar</button></div>'+
+      '<div class="pw-chips" id="pkChips"></div>'+
+      '<div class="pw-card pk-bulk" id="pkBulk" style="display:none"><b id="pkBulkN"></b><select class="pw-sel" id="pkBulkS" style="max-width:210px">'+PH.map(function(p,i){return '<option value="'+(i+1)+'">'+p.ic+' '+p.t+'</option>'}).join('')+'</select><label class="pk-chk"><input type="checkbox" id="pkBulkM"> ✉️ Avisar por correo</label><button class="pw-btn pri" id="pkBulkGo" type="button">Aplicar a seleccionados</button><button class="pw-btn" id="pkBulkX" type="button">Limpiar</button></div>'+
+      '<div id="pkList" style="display:flex;flex-direction:column;gap:10px"></div>';
+    function chips(){
+      $('pkChips').innerHTML='<button class="pw-chip'+(PK.f==='all'?' on':'')+'" data-f="all" type="button">Todos ('+cnt.all+')</button>'+PH.map(function(p,i){return '<button class="pw-chip'+(PK.f===String(i+1)?' on':'')+'" data-f="'+(i+1)+'" type="button">'+p.ic+' '+p.t+' ('+cnt[i+1]+')</button>'}).join('');
+    }
+    function bulk(){var n=Object.keys(PK.sel).filter(function(k){return PK.sel[k]}).length;$('pkBulk').style.display=n?'flex':'none';$('pkBulkN').textContent=n+' seleccionado'+(n===1?'':'s')}
+    function stepper(o,p){
+      return '<div class="pk-steps">'+PH.map(function(x,i){
+        var n=i+1,cls=n<=o.fase?'done':'',sel=n===p.fase?' sel':'';
+        return '<button type="button" class="pk-st '+cls+sel+'" data-ph="'+n+'"><span class="pk-dot">'+x.ic+'</span><small>'+esc(x.t)+'</small></button>';
+      }).join('')+'</div>';
+    }
+    function draw(){
+      var q=PK.q.trim().toLowerCase(),list=all.filter(function(o){
+        if(PK.f!=='all'&&String(o.fase)!==PK.f)return false;
+        return !q||(o.orderId+' '+o.orderNumber+' '+o.nombre+' '+o.email).toLowerCase().indexOf(q)>-1;
+      }).slice(0,120),L=$('pkList');
+      if(!list.length){L.innerHTML='<div class="pw-card pw-empty">No hay pedidos con ese filtro.</div>';return}
+      L.innerHTML=list.map(function(o){
+        var p=pend(o),changed=p.fase!==o.fase||p.nota!==(o.nota||'')||p.guia!==(o.guia||'');
+        return '<div class="pw-order'+(PK.open[o.orderId]?' open':'')+'" data-id="'+esc(o.orderId)+'">'+
+          '<div class="pw-order-h pk-h"><label class="pk-chk" onclick="event.stopPropagation()"><input type="checkbox" data-sel'+(PK.sel[o.orderId]?' checked':'')+'></label>'+
+          '<div><b>#'+esc(o.orderNumber||o.orderId)+'</b><small>'+fdate(o.fecha)+'</small></div>'+
+          '<div><b>'+esc(o.nombre||'Cliente')+'</b><small>'+esc(o.email)+'</small></div><b>'+Q(o.total)+'</b><span class="pw-pill s'+o.fase+'">'+PH[o.fase-1].ic+' '+esc(PH[o.fase-1].t)+'</span></div>'+
+          '<div class="pw-order-b">'+stepper(o,p)+
+          '<div class="pk-grid"><div><label class="pw-lbl">📝 Nota para el cliente</label><input class="pw-in" data-nota maxlength="300" placeholder="Ej: Sale hoy con Cargo Expreso" value="'+esc(p.nota)+'"></div>'+
+          '<div><label class="pw-lbl">🔖 Guía / número de rastreo</label><input class="pw-in" data-guia maxlength="80" placeholder="Opcional" value="'+esc(p.guia)+'"></div></div>'+
+          '<label class="pk-chk" style="margin-top:10px"><input type="checkbox" data-notify'+(p.notify?' checked':'')+'> ✉️ Avisar al cliente por correo al guardar</label>'+
+          '<div class="pw-bar" style="margin-top:10px"><button class="pw-btn pri" data-save type="button"'+(changed?'':' disabled')+'>💾 Guardar cambios</button>'+
+          (o.fase<5?'<button class="pw-btn" data-adv type="button">Avanzar → '+esc(PH[o.fase].t)+'</button>':'')+
+          '<a class="pw-btn" data-wa target="_blank" rel="noopener" href="'+esc(waUrl(o.telefono,pkMsg(o,p.fase,p.nota,p.guia)))+'">💬 WhatsApp</a>'+
+          '<button class="pw-btn" data-rcp type="button">🧾 Recibo</button></div>'+
+          (o.telefono?'':'<div class="pw-note" style="margin-top:8px">Este cliente no tiene teléfono guardado: WhatsApp se abrirá sin número (elige el contacto). Puedes guardarlo en la sección <b>Promociones</b>.</div>')+
+          (o.hist&&o.hist.length?'<div class="pk-hist"><b>Historial</b>'+o.hist.slice().reverse().map(function(h){return '<div><span>'+fdate(h.t)+'</span> '+(PH[h.f-1]?PH[h.f-1].ic+' '+esc(PH[h.f-1].t):'')+(h.n?' · <i>'+esc(h.n)+'</i>':'')+'</div>'}).join('')+'</div>':'')+
+          '</div></div>';
+      }).join('');
+    }
+    function find(id){for(var i=0;i<all.length;i++)if(all[i].orderId===id)return all[i]}
+    async function save(ids,fase,nota,guia,notify,btn){
+      if(btn)btn.disabled=true;
+      try{
+        var body={orderIds:ids,fase:fase,notify:!!notify};if(ids.length===1){body.nota=nota;body.guia=guia}
+        var r=await call('admPkgSet',body);
+        ids.forEach(function(id){var o=find(id);if(!o)return;o.fase=fase;o.estado=PH[fase-1].t;if(ids.length===1){o.nota=nota;o.guia=guia}
+          o.hist=(o.hist||[]).concat([{f:fase,t:Date.now(),n:ids.length===1?nota:''}]).slice(-12);delete PK.pend[id];PK.sel[id]=false});
+        cnt={all:all.length};for(var i=1;i<=5;i++)cnt[i]=0;all.forEach(function(o){cnt[o.fase]++});
+        say(r.updated+' pedido(s) → '+PH[fase-1].t+(r.notified?' · '+r.notified+' correo(s) enviado(s)':''),'Seguimiento','fa-truck-fast');
+        chips();bulk();draw();
+      }catch(e){say(friendly(e),'No se pudo guardar','fa-circle-exclamation');if(btn)btn.disabled=false}
+    }
+    chips();bulk();draw();
+    $('pkQ').oninput=function(){PK.q=this.value;draw()};
+    $('pkRef').onclick=function(){this.disabled=true;PK.pend={};renderPkg(el,true)};
+    $('pkChips').onclick=function(e){var b=e.target.closest('[data-f]');if(!b)return;PK.f=b.getAttribute('data-f');chips();draw()};
+    $('pkBulkX').onclick=function(){PK.sel={};bulk();draw()};
+    $('pkBulkGo').onclick=function(){
+      var ids=Object.keys(PK.sel).filter(function(k){return PK.sel[k]});if(!ids.length)return;
+      var f=Number($('pkBulkS').value);
+      if(!confirm('¿Cambiar '+ids.length+' pedido(s) a "'+PH[f-1].t+'"?'))return;
+      save(ids,f,null,null,$('pkBulkM').checked,this);
+    };
+    var L=$('pkList');
+    L.addEventListener('input',function(e){
+      var c=e.target.closest('.pw-order');if(!c)return;var o=find(c.getAttribute('data-id')),p=pend(o);
+      if(e.target.matches('[data-nota]'))p.nota=e.target.value;
+      else if(e.target.matches('[data-guia]'))p.guia=e.target.value;
+      else return;
+      c.querySelector('[data-save]').disabled=!(p.fase!==o.fase||p.nota!==(o.nota||'')||p.guia!==(o.guia||''));
+      c.querySelector('[data-wa]').href=waUrl(o.telefono,pkMsg(o,p.fase,p.nota,p.guia));
+    });
+    L.addEventListener('change',function(e){
+      var c=e.target.closest('.pw-order');if(!c)return;var id=c.getAttribute('data-id');
+      if(e.target.matches('[data-sel]')){PK.sel[id]=e.target.checked;bulk()}
+      else if(e.target.matches('[data-notify]'))pend(find(id)).notify=e.target.checked;
+    });
+    L.addEventListener('click',function(e){
+      var c=e.target.closest('.pw-order');if(!c)return;var id=c.getAttribute('data-id'),o=find(id),p=pend(o);
+      var st=e.target.closest('[data-ph]');
+      if(st){p.fase=Number(st.getAttribute('data-ph'));PK.open[id]=1;draw();return}
+      if(e.target.closest('[data-save]')){save([id],p.fase,p.nota,p.guia,p.notify,e.target.closest('[data-save]'));return}
+      if(e.target.closest('[data-adv]')){p.fase=Math.min(5,o.fase+1);save([id],p.fase,p.nota,p.guia,p.notify,e.target.closest('[data-adv]'));return}
+      if(e.target.closest('[data-rcp]')){openReceipt(o);return}
+      if(e.target.closest('[data-wa]')||e.target.closest('label'))return;
+      if(e.target.closest('.pw-order-h')){PK.open[id]=!PK.open[id];c.classList.toggle('open',!!PK.open[id])}
+    });
+  }).catch(function(e){fail(el,e,function(){renderPkg(el,true)})});
+}
+
+/* ---------- 7) RECIBOS / COMPROBANTES ---------- */
+function barcode(s){
+  var str=String(s||'0'),h='<i style="width:2px"></i><u style="width:2px"></u><i style="width:1px"></i><u style="width:3px"></u>';
+  for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);for(var b=0;b<4;b++){h+='<i style="width:'+(((c>>b)&3)+1)+'px"></i><u style="width:'+(((c>>(b+2))&1)+1)+'px"></u>'}}
+  return '<div class="bar">'+h+'<i style="width:1px"></i><u style="width:3px"></u><i style="width:2px"></i></div>';
+}
+function rcpTotals(o){
+  var sub=0;(o.items||[]).forEach(function(i){if(!i.g)sub+=i.p*i.q});
+  var disc=Number(o.descuento)||0,adj=Math.round((o.total-(sub-disc))*100)/100;
+  return {sub:sub,disc:disc,adj:Math.abs(adj)>0.009?adj:0};
+}
+function rcpDoc(o,kind,fmt,ex){
+  var T=rcpTotals(o),num=esc(o.orderNumber||o.orderId),isRc=kind==='receipt',fase=o.fase||1,P=PH[fase-1];
+  var tel=ex.tel||o.telefono||'',wa='';try{wa=String(CONFIG.phoneNumber||'')}catch(e){}
+  var items=(o.items&&o.items.length?o.items:[{n:o.detalles||'Pedido',q:1,p:0,g:false}]);
+  var css='*{box-sizing:border-box;margin:0;padding:0}html,body{background:#e8e8ec}body{font-family:"Courier New",ui-monospace,Menlo,monospace;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:18px 0}'+
+  '.sheet{margin:0 auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}'+
+  '.t80 .sheet{width:302px;padding:0 0 18px}.a4 .sheet{width:720px;padding:0 0 34px;border-radius:6px}'+
+  '.hd{background:#111;color:#fff;text-align:center;padding:20px 16px 16px;position:relative}.a4 .hd{padding:30px 44px 24px;text-align:left;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}'+
+  '.logo{font:800 24px/1 Arial Black,Arial,sans-serif;letter-spacing:7px}.a4 .logo{font-size:34px;letter-spacing:10px}.sub{font-size:9px;letter-spacing:3px;color:#a1a1aa;margin-top:6px;text-transform:uppercase}'+
+  '.kind{display:inline-block;margin-top:12px;padding:5px 12px;border:1.5px solid #fff;border-radius:999px;font:700 10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}.a4 .kind{margin:0;white-space:nowrap}'+
+  '.bd{padding:16px 18px}.a4 .bd{padding:26px 44px 6px}'+
+  '.num{text-align:center;margin-bottom:12px}.num b{display:block;font:800 22px Arial,sans-serif;letter-spacing:1px}.num span{font-size:10px;color:#52525b}'+
+  '.a4 .num{text-align:left;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:10px}.a4 .num b{font-size:28px}'+
+  '.meta{font-size:11px;line-height:1.7}.meta div{display:flex;justify-content:space-between;gap:10px}.meta span{color:#52525b}.meta b{text-align:right}'+
+  '.a4 .meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 40px;margin-top:12px;font-size:12px}'+
+  '.cut{display:flex;align-items:center;gap:6px;margin:13px 0;color:#a1a1aa;font-size:11px}.cut:before,.cut:after{content:"";flex:1;border-top:1.5px dashed #c4c4cc}'+
+  '.it{display:flex;gap:8px;font-size:11.5px;padding:5px 0;align-items:flex-start}.it .q{min-width:26px;font-weight:700}.it .n{flex:1;word-break:break-word}.it b{white-space:nowrap}'+
+  '.box{display:inline-block;width:13px;height:13px;border:1.5px solid #111;border-radius:3px;margin-right:6px;vertical-align:-2px}'+
+  'table.tb{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}table.tb th{background:#111;color:#fff;text-align:left;padding:8px 10px;font:700 10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}table.tb td{padding:9px 10px;border-bottom:1px solid #e4e4e7}table.tb .r{text-align:right}'+
+  '.tot{margin-top:6px;font-size:12px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.a4 .tot{margin-left:auto;width:300px}'+
+  '.grand{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;font:800 19px Arial,sans-serif}.grand small{font:700 9px Arial,sans-serif;letter-spacing:2px;opacity:.7}'+
+  '.stp{display:flex;margin-top:4px}.stp div{flex:1;text-align:center;font-size:8.5px;color:#a1a1aa;position:relative;font-family:Arial,sans-serif;font-weight:700}.stp div:before{content:"";display:block;height:6px;border-radius:6px;background:#e4e4e7;margin:0 2px 5px}.stp div.on{color:#111}.stp div.on:before{background:#111}.stp div.cur:before{background:#16a34a}'+
+  '.stw{text-align:center;margin:4px 0 8px}.a4 .stw{text-align:right;margin:8px 0 0}.stamp{display:inline-block;transform:rotate(-5deg);border:3px solid '+(fase===5?'#16a34a':'#d97706')+';color:'+(fase===5?'#16a34a':'#d97706')+';padding:3px 10px;border-radius:8px;font:800 13px Arial,sans-serif;letter-spacing:2px;opacity:.9}.a4 .stamp{font-size:18px}'+
+  '.bar{display:flex;height:44px;justify-content:center;margin:12px 0 4px}.bar i{display:block;background:#111;height:100%}.bar u{display:block;height:100%}.code{text-align:center;font-size:10px;letter-spacing:3px;color:#52525b}'+
+  '.ft{text-align:center;font:700 12px Arial,sans-serif;margin-top:12px}.ft small{display:block;font:400 9.5px "Courier New",monospace;color:#71717a;margin-top:4px;line-height:1.5}'+
+  '.sg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:26px}.sg div{border-top:1.5px solid #111;padding-top:5px;font:700 9px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;text-align:center;color:#52525b}.t80 .sg{grid-template-columns:1fr;gap:20px}'+
+  '.note{margin-top:10px;padding:8px 10px;background:#f4f4f5;border-radius:8px;font-size:11px}'+
+  '@page{size:'+(fmt==='t80'?'80mm auto':'letter')+';margin:'+(fmt==='t80'?'0':'10mm')+'}@media print{html,body{background:#fff!important;padding:0}.sheet{box-shadow:none;margin:0 auto}}';
+  var rows='';
+  if(fmt==='t80'){
+    rows=items.map(function(i){return '<div class="it"><span class="q">'+(isRc?'':'<i class="box"></i>')+i.q+'×</span><span class="n">'+esc(i.n)+(i.g?' 🎁':'')+'</span>'+(isRc?'<b>'+(i.g?'GRATIS':Q(i.p*i.q))+'</b>':'')+'</div>'}).join('');
+  }else{
+    rows='<table class="tb"><tr>'+(isRc?'':'<th style="width:36px">✓</th>')+'<th style="width:60px">Cant.</th><th>Descripción</th>'+(isRc?'<th class="r">Precio</th><th class="r">Importe</th>':'')+'</tr>'+
+      items.map(function(i){return '<tr>'+(isRc?'':'<td><i class="box"></i></td>')+'<td>'+i.q+'</td><td>'+esc(i.n)+(i.g?' 🎁 (canje)':'')+'</td>'+(isRc?'<td class="r">'+(i.g?'—':Q(i.p))+'</td><td class="r">'+(i.g?'GRATIS':Q(i.p*i.q))+'</td>':'')+'</tr>'}).join('')+'</table>';
+  }
+  var meta=[['Fecha',fmt==='t80'?new Date(o.fecha||0).toLocaleString('es-GT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):fday(o.fecha)+' '+new Date(o.fecha||0).toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'})],['Cliente',esc(o.nombre||'Cliente')],['Correo',esc(o.email||'—')],['Teléfono',esc(tel||'—')],
+    ['Pago',esc(o.metodoPago||'—')],['Estado',P.ic+' '+esc(P.t)]];
+  if(ex.dir)meta.push(['Entrega',esc(ex.dir)]);if(o.guia)meta.push(['Guía',esc(o.guia)]);if(o.tipoPedido)meta.push(['Tipo',esc(o.tipoPedido)]);
+  var metaH='<div class="meta">'+meta.map(function(m){return '<div><span>'+m[0]+'</span><b>'+m[1]+'</b></div>'}).join('')+'</div>';
+  var totals=isRc?('<div class="tot"><div><span>Subtotal</span><b>'+Q(T.sub)+'</b></div>'+(T.disc?'<div><span>Descuento'+(o.cupon?' ('+esc(o.cupon)+')':'')+'</span><b>−'+Q(T.disc)+'</b></div>':'')+(T.adj?'<div><span>'+(T.adj>0?'Envío / otros':'Ajuste')+'</span><b>'+(T.adj>0?'':'−')+Q(Math.abs(T.adj))+'</b></div>':'')+'</div><div class="grand"><small>TOTAL</small><span>'+Q(o.total)+'</span></div>'):
+    '<div class="grand"><small>TOTAL DEL PEDIDO</small><span>'+Q(o.total)+'</span></div>';
+  var stepH='<div class="stp">'+PH.map(function(p,i){return '<div class="'+(i<fase?'on':'')+(i===fase-1?' cur':'')+'">'+(i+1)+'</div>'}).join('')+'</div>';
+  var head='<div class="hd"><div><div class="logo">SHEIBIS</div><div class="sub">Tienda Oficial'+(wa?' · WhatsApp '+esc(wa):'')+'</div></div><div class="kind">'+(isRc?'Comprobante de compra':'Orden de pedido')+'</div></div>';
+  var body='<div class="bd"><div class="num"><b>#'+num+'</b><span>'+(isRc?'Gracias por tu compra':'Alistar y despachar')+'</span></div>'+metaH+
+    (isRc?'<div class="stw"><span class="stamp">'+esc(fase===5?'ENTREGADO':P.t.toUpperCase())+'</span></div>':'')+'<div class="cut">✂ '+(isRc?'DETALLE':'PRODUCTOS A ALISTAR')+'</div>'+rows+'<div class="cut">✂</div>'+totals+
+    (ex.nota?'<div class="note">📝 '+esc(ex.nota)+'</div>':'')+
+    '<div style="margin-top:12px;font:700 9px Arial,sans-serif;letter-spacing:2px;color:#71717a">ESTADO DEL PAQUETE</div>'+stepH+
+    (isRc?'':'<div class="sg"><div>Alistado por</div><div>Revisado por</div><div>Entregado a</div></div>')+
+    barcode(o.orderNumber||o.orderId)+'<div class="code">'+num+'</div>'+
+    '<div class="ft">'+(isRc?'¡Gracias por elegir SHEIBIS! 💛':'Verifica cada producto antes de sellar el paquete')+'<small>'+(isRc?'Conserva este comprobante como respaldo de tu compra.':'Documento interno · no válido como comprobante de pago')+'<br>Emitido el '+fday(Date.now())+'</small></div></div>';
+  return '<!doctype html><html><head><meta charset="utf-8"><title>'+(isRc?'Comprobante':'Pedido')+' #'+num+'</title><style>'+css+'</style></head><body class="'+fmt+'"><div class="sheet">'+head+body+'</div></body></html>';
+}
+function rcpText(o){
+  var T=rcpTotals(o),L=['*SHEIBIS · Comprobante de compra*','Pedido #'+(o.orderNumber||o.orderId),fday(o.fecha),'Cliente: '+(o.nombre||''),'',
+    ].concat((o.items||[]).map(function(i){return '• '+i.q+'× '+i.n+(i.g?' 🎁':(i.p?' — '+Q(i.p*i.q):''))}));
+  if(T.disc)L.push('','Descuento: −'+Q(T.disc));
+  L.push('','*Total: '+Q(o.total)+'*','Pago: '+(o.metodoPago||'—'),'Estado: '+PH[(o.fase||1)-1].t,'','¡Gracias por tu compra! 💛');
+  return L.join('\n');
+}
+var RC={o:null,kind:'receipt',fmt:'t80',tel:'',dir:'',nota:''};
+function openReceipt(o,kind){
+  RC.o=o;RC.kind=kind||'receipt';RC.tel=o.telefono||'';RC.dir='';RC.nota='';
+  var m=$('pwRcp');if(!m){m=document.createElement('div');m.id='pwRcp';document.body.appendChild(m)}
+  m.innerHTML='<div class="rc-box"><div class="rc-top"><b>🧾 Recibos e impresión · #'+esc(o.orderNumber||o.orderId)+'</b><button type="button" class="pw-btn" id="rcX">✕ Cerrar</button></div>'+
+    '<div class="rc-body"><div class="rc-side">'+
+    '<label class="pw-lbl">Documento</label><div class="pw-chips" id="rcKind"><button class="pw-chip" data-k="receipt" type="button">🧾 Comprobante de compra</button><button class="pw-chip" data-k="order" type="button">📦 Orden de pedido</button></div>'+
+    '<label class="pw-lbl">Formato</label><div class="pw-chips" id="rcFmt"><button class="pw-chip" data-m="t80" type="button">Ticket 80 mm</button><button class="pw-chip" data-m="a4" type="button">Hoja carta</button></div>'+
+    '<label class="pw-lbl">Teléfono del cliente</label><input class="pw-in" id="rcTel" value="'+esc(RC.tel)+'" placeholder="Opcional">'+
+    '<label class="pw-lbl">Dirección de entrega</label><input class="pw-in" id="rcDir" placeholder="Opcional">'+
+    '<label class="pw-lbl">Nota en el documento</label><input class="pw-in" id="rcNota" placeholder="Opcional">'+
+    '<div class="pw-bar" style="margin-top:14px"><button class="pw-btn pri" id="rcPrint" type="button">🖨️ Imprimir / PDF</button><a class="pw-btn" id="rcWa" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a><button class="pw-btn" id="rcCopy" type="button">📋 Copiar texto</button></div>'+
+    '<div class="pw-note" style="margin-top:12px">Para guardar en PDF elige <b>“Guardar como PDF”</b> como impresora.</div></div>'+
+    '<div class="rc-view"><iframe id="rcFr" title="Vista previa"></iframe></div></div></div>';
+  m.classList.add('on');
+  function paint(){
+    $('rcFr').srcdoc=rcpDoc(RC.o,RC.kind,RC.fmt,{tel:RC.tel,dir:RC.dir,nota:RC.nota});
+    [].forEach.call($('rcKind').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===RC.kind)});
+    [].forEach.call($('rcFmt').children,function(b){b.classList.toggle('on',b.getAttribute('data-m')===RC.fmt)});
+    $('rcWa').href=waUrl(RC.tel,rcpText(RC.o));
+  }
+  $('rcX').onclick=function(){m.classList.remove('on');m.innerHTML=''};
+  m.onclick=function(e){if(e.target===m){m.classList.remove('on');m.innerHTML=''}};
+  $('rcKind').onclick=function(e){var b=e.target.closest('[data-k]');if(b){RC.kind=b.getAttribute('data-k');paint()}};
+  $('rcFmt').onclick=function(e){var b=e.target.closest('[data-m]');if(b){RC.fmt=b.getAttribute('data-m');paint()}};
+  $('rcTel').oninput=function(){RC.tel=this.value;clearTimeout(RC.t);RC.t=setTimeout(paint,300)};
+  $('rcDir').oninput=function(){RC.dir=this.value;clearTimeout(RC.t);RC.t=setTimeout(paint,300)};
+  $('rcNota').oninput=function(){RC.nota=this.value;clearTimeout(RC.t);RC.t=setTimeout(paint,300)};
+  $('rcPrint').onclick=function(){var w=$('rcFr').contentWindow;w.focus();w.print()};
+  $('rcCopy').onclick=function(){copyTxt(rcpText(RC.o),'Comprobante copiado.')};
+  paint();
+}
+var DC={q:''};
+function renderDocs(el,force){
+  pkOrders(force).then(function(all){
+    if(CUR!=='docs')return;
+    el.innerHTML='<div class="pw-note">🧾 Elige un pedido para abrir su <b>comprobante de compra</b> (para el cliente) o su <b>orden de pedido</b> (para alistar el paquete). Puedes imprimirlo en ticket o en hoja carta.</div>'+
+      '<div class="pw-bar"><input class="pw-in" id="dcQ" type="search" placeholder="Buscar pedido, cliente o correo…" style="flex:1;min-width:200px" value="'+esc(DC.q)+'"><button class="pw-btn" id="dcRef" type="button">↻ Actualizar</button></div><div id="dcList" style="display:flex;flex-direction:column;gap:8px"></div>';
+    function draw(){
+      var q=DC.q.trim().toLowerCase(),list=all.filter(function(o){return !q||(o.orderId+' '+o.orderNumber+' '+o.nombre+' '+o.email).toLowerCase().indexOf(q)>-1}).slice(0,60);
+      $('dcList').innerHTML=list.length?list.map(function(o,i){return '<div class="pw-card dc-row" data-i="'+all.indexOf(o)+'"><div><b>#'+esc(o.orderNumber||o.orderId)+'</b> · '+esc(o.nombre||'Cliente')+'<br><span style="color:#71717a;font-size:.74rem;font-weight:600">'+fdate(o.fecha)+' · '+Q(o.total)+' · '+esc(PH[o.fase-1].t)+'</span></div><div class="pw-bar"><button class="pw-btn pri" data-k="receipt" type="button">🧾 Comprobante</button><button class="pw-btn" data-k="order" type="button">📦 Orden de pedido</button></div></div>'}).join(''):'<div class="pw-card pw-empty">No hay pedidos.</div>';
+    }
+    draw();
+    $('dcQ').oninput=function(){DC.q=this.value;draw()};
+    $('dcRef').onclick=function(){this.disabled=true;renderDocs(el,true)};
+    $('dcList').onclick=function(e){var b=e.target.closest('[data-k]');if(!b)return;var r=b.closest('.dc-row');openReceipt(all[Number(r.getAttribute('data-i'))],b.getAttribute('data-k'))};
+  }).catch(function(e){fail(el,e,function(){renderDocs(el,true)})});
+}
+
+/* ---------- 6) PROMOCIONES + REDACTOR IA ---------- */
+var PM={users:null,log:[],quota:null,canal:'email',seg:'all',q:'',sel:{},subject:'',msg:'',ctaT:'Ir a la tienda',ctaU:'',obj:'promo',tone:'amigable',det:'',sentWa:{},busy:false};
+var SEGS=[['all','Todos'],['buyers','Con compras'],['new','Sin compras'],['freq','Frecuentes (3+)'],['idle','Inactivos 30 días+'],['vip','VIP (top gasto)']];
+var OBJS=[['promo','🏷️ Promoción / descuento'],['nuevo','🆕 Producto nuevo'],['recompra','🔁 Volver a comprar'],['gracias','💛 Agradecimiento'],['envio','🚚 Envío o entrega'],['reactivar','👋 Te extrañamos'],['libre','✍️ Mensaje libre']];
+var TONES=[['amigable','😊 Amigable'],['urgente','⚡ Urgente'],['elegante','🎩 Elegante'],['divertido','🎉 Divertido']];
+function localDraft(obj,tone,det,canal){
+  var G={amigable:'¡Hola {nombre}! 👋',urgente:'¡{nombre}, esto te interesa! ⏰',elegante:'Estimado/a {nombre},',divertido:'¡Ey {nombre}! 🎉 Mira lo que tenemos:'};
+  var C={amigable:'Gracias por ser parte de SHEIBIS 💛',urgente:'⚡ Solo por tiempo limitado, ¡no te quedes sin el tuyo!',elegante:'Quedamos atentos a servirle. Atentamente, el equipo SHEIBIS.',divertido:'¡Te esperamos en la tienda! 🛍️✨'};
+  var d=det?' **'+det+'**':'';
+  var O={
+    promo:{s:'Una promoción especial en SHEIBIS',c:'Preparamos una promoción para ti:'+(d||' **ofertas que no querrás perderte**')+'. Entra a la tienda y aprovéchala antes de que termine.'},
+    nuevo:{s:'¡Ya llegó algo nuevo a SHEIBIS!',c:'Acabamos de sumar novedades'+(d?':'+d:' a la tienda')+'. Sé de los primeros en verlas y hacer tu pedido.'},
+    recompra:{s:'¿Ya es hora de repetir?',c:'Sabemos que te gustó tu compra. Hoy puedes volver a pedir'+(d?':'+d:' tus favoritos')+' en pocos pasos.'},
+    gracias:{s:'Gracias por tu compra',c:'Queremos agradecerte por confiar en SHEIBIS'+(d?'. '+d:'')+'. Cada pedido nos motiva a seguir mejorando para ti.'},
+    envio:{s:'Novedades sobre tu entrega',c:'Te escribimos para avisarte'+(d?':'+d:' cómo va tu pedido')+'. Si necesitas algo más, responde este mensaje y te ayudamos.'},
+    reactivar:{s:'Te extrañamos en SHEIBIS',c:'Hace tiempo que no te vemos por aquí y queremos darte una razón para volver'+(d?':'+d:'')+'. Tenemos productos nuevos esperándote.'},
+    libre:{s:'Un mensaje de SHEIBIS',c:(det||'Queremos contarte algo importante.')}
+  };
+  var x=O[obj]||O.libre,s=(tone==='urgente'?'⏰ ':tone==='divertido'?'🎉 ':'')+x.s;
+  if(canal==='whatsapp'){return {s:s,m:G[tone]+'\n'+x.c.replace(/\*\*/g,'*')+'\n\n'+C[tone].replace(/\*\*/g,'*')}}
+  return {s:s,m:G[tone]+'\n\n'+x.c+'\n\n'+C[tone]};
+}
+function inSeg(u,seg,vipMin){
+  var now=Date.now();
+  switch(seg){case 'all':return true;case 'buyers':return u.pedidos>0;case 'new':return u.pedidos===0;case 'freq':return u.pedidos>=3;
+    case 'idle':return u.pedidos>0&&u.ultimo&&(now-u.ultimo)>30*864e5;case 'vip':return u.pedidos>0&&u.total>=vipMin}
+  return true;
+}
+function vipMin(users){var t=users.filter(function(u){return u.pedidos>0}).map(function(u){return u.total}).sort(function(a,b){return b-a});return t.length?t[Math.max(0,Math.ceil(t.length*0.2)-1)]:Infinity}
+function waFmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function validMail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||'').trim())}
+
+function renderPromo(el,force){
+  Promise.all([call('admPromoAudience'),call('admPromoLog').catch(function(){return {log:[]}})]).then(function(rs){
+    if(CUR!=='promo')return;
+    PM.users=rs[0].users||[];PM.quota=rs[0].quota;PM.log=rs[1].log||[];
+    var VM=vipMin(PM.users);
+    el.innerHTML=
+    '<div class="pw-grid g2" style="align-items:start">'+
+     '<div class="pw-card"><h3>✍️ 1 · Redacta tu mensaje</h3>'+
+      '<label class="pw-lbl">Canal</label><div class="pw-chips" id="pmCanal"><button class="pw-chip" data-c="email" type="button">✉️ Correo</button><button class="pw-chip" data-c="whatsapp" type="button">💬 WhatsApp</button></div>'+
+      '<div class="pm-ai"><div class="pm-ai-h">✨ Asistente de redacción con IA</div>'+
+       '<div class="pk-grid"><div><label class="pw-lbl">Objetivo</label><select class="pw-sel" id="pmObj">'+OBJS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div>'+
+       '<div><label class="pw-lbl">Tono</label><select class="pw-sel" id="pmTone">'+TONES.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div></div>'+
+       '<label class="pw-lbl">¿Qué quieres decir? (oferta, producto, fecha…)</label><input class="pw-in" id="pmDet" maxlength="300" placeholder="Ej: 20% de descuento en ropa este fin de semana">'+
+       '<div class="pw-bar" style="margin-top:10px"><button class="pw-btn pri" id="pmAi" type="button">✨ Redactar con IA</button><button class="pw-btn" id="pmAi2" type="button">🔄 Otra versión</button></div></div>'+
+      '<div id="pmSubjW"><label class="pw-lbl">Asunto del correo</label><input class="pw-in" id="pmSubj" maxlength="160" placeholder="Asunto…"></div>'+
+      '<label class="pw-lbl">Mensaje <span style="text-transform:none;letter-spacing:0;font-weight:600;color:#71717a">· usa <b>{nombre}</b> para personalizar y **negrita**</span></label>'+
+      '<textarea class="pw-ta" id="pmMsg" style="min-height:150px" maxlength="4000" placeholder="Escribe aquí o usa el asistente…"></textarea>'+
+      '<div class="pw-bar" style="margin-top:8px"><button class="pw-chip" id="pmName" type="button">+ {nombre}</button><button class="pw-chip" id="pmEmo" type="button">😊 Emoji</button></div>'+
+      '<div id="pmCtaW"><div class="pk-grid"><div><label class="pw-lbl">Texto del botón (correo)</label><input class="pw-in" id="pmCtaT" value="'+esc(PM.ctaT)+'" maxlength="40"></div><div><label class="pw-lbl">Enlace del botón</label><input class="pw-in" id="pmCtaU" placeholder="https://…" value="'+esc(PM.ctaU)+'"></div></div></div>'+
+     '</div>'+
+     '<div style="display:flex;flex-direction:column;gap:12px"><div class="pw-card"><h3>👀 Vista previa</h3><div id="pmPrev"></div></div>'+
+      '<div class="pw-card"><h3>👥 2 · Elige a quién enviar</h3><div class="pw-chips" id="pmSegs"></div>'+
+       '<input class="pw-in" id="pmQ" type="search" placeholder="Buscar cliente…" style="margin-top:10px"><div class="pw-bar" style="margin-top:8px"><button class="pw-chip" id="pmAll" type="button">Marcar visibles</button><button class="pw-chip" id="pmNone" type="button">Ninguno</button><span id="pmCnt" style="margin-left:auto;font-size:.74rem;font-weight:800;color:#52525b"></span></div>'+
+       '<div class="pm-aud" id="pmAud"></div></div></div></div>'+
+    '<div class="pw-card"><h3>🚀 3 · Enviar</h3><div id="pmSend"></div></div>'+
+    '<div class="pw-card"><h3>🗂️ Campañas enviadas</h3><div id="pmLog"></div></div>';
+    function mailN(){return PM.users.filter(function(u){return PM.sel[u.id]&&validMail(u.email)}).length}
+    function waN(){return PM.users.filter(function(u){return PM.sel[u.id]&&phone(u.telefono)}).length}
+    function selN(){return PM.users.filter(function(u){return PM.sel[u.id]}).length}
+    function visible(){var q=PM.q.trim().toLowerCase();return PM.users.filter(function(u){return !q||(u.nombre+' '+u.email+' '+u.telefono).toLowerCase().indexOf(q)>-1})}
+    function drawCanal(){
+      [].forEach.call($('pmCanal').children,function(b){b.classList.toggle('on',b.getAttribute('data-c')===PM.canal)});
+      $('pmSubjW').style.display=PM.canal==='email'?'':'none';$('pmCtaW').style.display=PM.canal==='email'?'':'none';
+    }
+    function drawSegs(){
+      $('pmSegs').innerHTML=SEGS.map(function(s){var n=PM.users.filter(function(u){return inSeg(u,s[0],VM)}).length;return '<button class="pw-chip'+(PM.seg===s[0]?' on':'')+'" data-s="'+s[0]+'" type="button">'+s[1]+' ('+n+')</button>'}).join('');
+    }
+    function drawAud(){
+      var v=visible().slice(0,150);
+      $('pmAud').innerHTML=v.length?v.map(function(u){return '<label class="pm-u"><input type="checkbox" data-u="'+esc(u.id)+'"'+(PM.sel[u.id]?' checked':'')+'><span><b>'+esc(u.nombre||'Sin nombre')+'</b><small>'+(validMail(u.email)?'✉️ '+esc(u.email):'<i>sin correo</i>')+' · '+(phone(u.telefono)?'💬 '+esc(u.telefono):'<i>sin WhatsApp</i>')+' · '+u.pedidos+' pedido(s)</small></span></label>'}).join(''):'<div class="pw-empty">Sin resultados.</div>';
+      $('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();
+      drawSend();
+    }
+    function drawPrev(){
+      var nm='María',m=PM.msg||'Tu mensaje aparecerá aquí…';
+      if(PM.canal==='whatsapp'){$('pmPrev').innerHTML='<div class="pm-wa"><div class="pm-bub">'+waFmt(m.replace(/\{nombre\}/gi,nm))+'<time>ahora ✓✓</time></div></div>';return}
+      $('pmPrev').innerHTML='<div class="pm-mail"><div class="pm-mh">SHEIBIS<small>Tienda Oficial</small></div><div class="pm-mb"><h4>'+esc((PM.subject||'Asunto del correo').replace(/\{nombre\}/gi,nm))+'</h4><div>'+waFmt(m.replace(/\{nombre\}/gi,nm)).replace(/\*/g,'')+'</div>'+(/^https?:\/\//i.test(PM.ctaU)?'<span class="pm-cta">'+esc(PM.ctaT||'Ver más')+'</span>':'')+'</div></div>';
+    }
+    function drawSend(){
+      var s=$('pmSend');if(!s)return;
+      var q=PM.quota,qt=(q==null||q<0)?'':' · Cupo diario restante: <b>'+q+'</b> correos';
+      s.innerHTML=PM.canal==='email'?
+        '<div class="pw-note">Se enviará a <b>'+mailN()+'</b> persona(s) con correo válido'+qt+'. Cada correo sale con el nombre del cliente y el diseño de SHEIBIS.</div><div class="pw-bar" style="margin-top:10px"><button class="pw-btn pri" id="pmGo" type="button"'+(PM.busy?' disabled':'')+'>✉️ Enviar correos ('+mailN()+')</button></div><div id="pmProg" class="pm-prog"></div>':
+        '<div class="pw-note">WhatsApp no permite envíos masivos automáticos sin pagar la API oficial. Aquí se abre una <b>cola</b>: un toque por cliente y el mensaje ya sale escrito con su nombre. Disponibles: <b>'+waN()+'</b> con teléfono.</div><div class="pw-bar" style="margin-top:10px"><button class="pw-btn pri" id="pmWa" type="button">💬 Abrir cola de WhatsApp ('+selN()+')</button><button class="pw-btn" id="pmCopy" type="button">📋 Copiar mensaje</button></div>';
+      var g=$('pmGo');if(g)g.onclick=sendMail;var w=$('pmWa');if(w)w.onclick=waQueue;var c=$('pmCopy');if(c)c.onclick=function(){copyTxt(PM.msg.replace(/\{nombre\}/gi,'cliente'),'Mensaje copiado.')};
+    }
+    function drawLog(){
+      $('pmLog').innerHTML=PM.log.length?PM.log.map(function(l){return '<div class="pw-row"><div><b>'+(l.canal==='whatsapp'?'💬':'✉️')+' '+esc(l.asunto||'(sin asunto)')+'</b><br><span>'+esc(l.mensaje)+'</span></div><span style="text-align:right">'+fdate(l.fecha)+'<br>'+(l.enviados||0)+'/'+(l.destinatarios||0)+(l.fallidos?' · '+l.fallidos+' fallidos':'')+'</span></div>'}).join(''):'<div class="pw-empty">Aún no has enviado campañas.</div>';
+    }
+    function setSeg(s){PM.seg=s;PM.sel={};PM.users.forEach(function(u){if(inSeg(u,s,VM))PM.sel[u.id]=true});drawSegs();drawAud()}
+    function setDraft(d){PM.subject=d.s||PM.subject;PM.msg=d.m||PM.msg;$('pmSubj').value=PM.subject;$('pmMsg').value=PM.msg;drawPrev()}
+    async function ai(btn){
+      if(btn.disabled)return;var a=$('pmAi'),b2=$('pmAi2');a.disabled=b2.disabled=true;var old=a.textContent;a.textContent='✨ Redactando…';
+      PM.det=$('pmDet').value;
+      try{
+        var r=await call('admAiDraft',{canal:PM.canal,objetivo:(OBJS.filter(function(o){return o[0]===PM.obj})[0]||[0,PM.obj])[1].replace(/^\S+\s/,''),tono:PM.tone,detalle:PM.det});
+        if(r&&r.ai){setDraft({s:r.asunto,m:r.mensaje});say('Mensaje redactado con IA ✨','Redactor','fa-wand-magic-sparkles')}
+        else{setDraft(localDraft(PM.obj,PM.tone,PM.det,PM.canal));say('Redactado con el asistente integrado. Para IA completa agrega ANTHROPIC_API_KEY en tu Apps Script.','Redactor','fa-wand-magic-sparkles')}
+      }catch(e){setDraft(localDraft(PM.obj,PM.tone,PM.det,PM.canal));say('Usé el asistente integrado: '+friendly(e),'Redactor','fa-circle-info')}
+      a.disabled=b2.disabled=false;a.textContent=old;
+    }
+    async function sendMail(){
+      var rec=PM.users.filter(function(u){return PM.sel[u.id]&&validMail(u.email)}).map(function(u){return {email:u.email,nombre:u.nombre}});
+      if(!rec.length){say('Elige al menos un cliente con correo.','Promociones','fa-circle-exclamation');return}
+      if(!PM.subject.trim()||!PM.msg.trim()){say('Falta el asunto o el mensaje.','Promociones','fa-circle-exclamation');return}
+      if(PM.ctaU&&!/^https?:\/\//i.test(PM.ctaU)){say('El enlace del botón debe empezar con https://','Promociones','fa-circle-exclamation');return}
+      if(!confirm('¿Enviar este correo a '+rec.length+' persona(s)?'))return;
+      PM.busy=true;drawSend();var sent=0,failed=0,err=[],prog=$('pmProg');
+      try{
+        for(var i=0;i<rec.length;i+=25){
+          var part=rec.slice(i,i+25);prog.innerHTML='Enviando… '+Math.min(i+25,rec.length)+' de '+rec.length;
+          var r=await call('admPromoSend',{recipients:part,subject:PM.subject,message:PM.msg,cta:PM.ctaU?{text:PM.ctaT,url:PM.ctaU}:null});
+          sent+=r.sent;failed+=r.failed;PM.quota=r.quota;(r.errors||[]).forEach(function(x){err.push(x)});
+          if(r.quota===0)break;
+        }
+      }catch(e){err.push(friendly(e))}
+      try{await call('admPromoLogAdd',{canal:'email',asunto:PM.subject,mensaje:PM.msg,cantidad:rec.length,enviados:sent,fallidos:failed});PM.log.unshift({fecha:Date.now(),canal:'email',asunto:PM.subject,mensaje:PM.msg.slice(0,200),destinatarios:rec.length,enviados:sent,fallidos:failed});drawLog()}catch(e){}
+      PM.busy=false;drawSend();
+      var p2=$('pmProg');if(p2)p2.innerHTML='✅ Enviados: <b>'+sent+'</b>'+(failed?' · ⚠️ Fallidos: <b>'+failed+'</b>':'')+(err.length?'<br><small>'+esc(err.slice(0,3).join(' | '))+'</small>':'');
+      say(sent+' correo(s) enviado(s).','Promociones','fa-paper-plane');
+    }
+    function waQueue(){
+      var list=PM.users.filter(function(u){return PM.sel[u.id]});
+      if(!list.length){say('Elige al menos un cliente.','Promociones','fa-circle-exclamation');return}
+      if(!PM.msg.trim()){say('Escribe primero el mensaje.','Promociones','fa-circle-exclamation');return}
+      var m=$('pwWaQ');if(!m){m=document.createElement('div');m.id='pwWaQ';document.body.appendChild(m)}
+      PM.sentWa={};
+      function msgFor(u){return PM.msg.replace(/\{nombre\}/gi,firstName(u.nombre)).replace(/\*\*(.+?)\*\*/g,'*$1*')}
+      function paint(){
+        var done=Object.keys(PM.sentWa).length,tot=list.length;
+        m.innerHTML='<div class="rc-box" style="max-width:560px"><div class="rc-top"><b>💬 Cola de WhatsApp · '+done+'/'+tot+'</b><button type="button" class="pw-btn" id="wqX">Terminar</button></div><div style="padding:14px;overflow:auto;display:flex;flex-direction:column;gap:8px">'+
+          '<div class="pw-bar"><button class="pw-btn pri" id="wqNext" type="button">▶ Abrir siguiente</button><span style="font-size:.74rem;font-weight:700;color:#71717a">Toca “Enviar” en WhatsApp y vuelve aquí.</span></div>'+
+          list.map(function(u){var ph=phone(u.telefono),dn=PM.sentWa[u.id];
+            return '<div class="wq-row'+(dn?' done':'')+'" data-u="'+esc(u.id)+'"><div><b>'+esc(u.nombre||'Cliente')+'</b><small>'+(ph?'+'+esc(ph):'Sin teléfono')+'</small></div>'+
+            (ph?'<a class="pw-btn'+(dn?'':' pri')+'" data-go target="_blank" rel="noopener" href="'+esc('https://wa.me/'+ph+'?text='+encodeURIComponent(msgFor(u)))+'">'+(dn?'✓ Enviado':'Enviar')+'</a>':
+            '<div class="pw-bar" style="flex-wrap:nowrap"><input class="pw-in" data-tel placeholder="Teléfono" style="width:130px"><button class="pw-btn" data-savetel type="button">Guardar</button></div>')+'</div>'}).join('')+'</div></div>';
+        m.classList.add('on');
+      }
+      paint();
+      function close(){
+        m.classList.remove('on');m.innerHTML='';var n=Object.keys(PM.sentWa).length;
+        if(n){call('admPromoLogAdd',{canal:'whatsapp',asunto:'WhatsApp',mensaje:PM.msg,cantidad:list.length,enviados:n,fallidos:0}).then(function(){PM.log.unshift({fecha:Date.now(),canal:'whatsapp',asunto:'WhatsApp',mensaje:PM.msg.slice(0,200),destinatarios:list.length,enviados:n,fallidos:0});drawLog()}).catch(function(){})}
+      }
+      m.onclick=function(e){
+        if(e.target===m){close();return}
+        if(e.target.closest('#wqX')){close();return}
+        var row=e.target.closest('.wq-row');
+        if(e.target.closest('#wqNext')){
+          var nx=list.filter(function(u){return phone(u.telefono)&&!PM.sentWa[u.id]})[0];
+          if(!nx){say('No quedan contactos por enviar.','WhatsApp','fa-circle-check');return}
+          PM.sentWa[nx.id]=1;window.open('https://wa.me/'+phone(nx.telefono)+'?text='+encodeURIComponent(msgFor(nx)),'_blank');paint();return}
+        if(row&&e.target.closest('[data-go]')){PM.sentWa[row.getAttribute('data-u')]=1;setTimeout(paint,200);return}
+        if(row&&e.target.closest('[data-savetel]')){
+          var id=row.getAttribute('data-u'),v=row.querySelector('[data-tel]').value,b=e.target.closest('[data-savetel]');b.disabled=true;
+          call('admSetPhone',{userId:id,telefono:v}).then(function(r){PM.users.forEach(function(u){if(u.id===id)u.telefono=r.telefono});drawAud();paint()}).catch(function(er){say(friendly(er),'Teléfono','fa-circle-exclamation');b.disabled=false});
+        }
+      };
+    }
+    drawCanal();drawSegs();drawAud();drawPrev();drawLog();
+    $('pmObj').value=PM.obj;$('pmTone').value=PM.tone;$('pmDet').value=PM.det;$('pmSubj').value=PM.subject;$('pmMsg').value=PM.msg;
+    $('pmCanal').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;PM.canal=b.getAttribute('data-c');drawCanal();drawPrev();drawSend()};
+    $('pmSegs').onclick=function(e){var b=e.target.closest('[data-s]');if(b)setSeg(b.getAttribute('data-s'))};
+    $('pmQ').oninput=function(){PM.q=this.value;drawAud()};
+    $('pmAll').onclick=function(){visible().forEach(function(u){PM.sel[u.id]=true});drawAud()};
+    $('pmNone').onclick=function(){PM.sel={};drawAud()};
+    $('pmAud').onchange=function(e){var c=e.target.closest('[data-u]');if(!c)return;PM.sel[c.getAttribute('data-u')]=c.checked;$('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();drawSend()};
+    $('pmObj').onchange=function(){PM.obj=this.value};$('pmTone').onchange=function(){PM.tone=this.value};$('pmDet').oninput=function(){PM.det=this.value};
+    $('pmSubj').oninput=function(){PM.subject=this.value;drawPrev()};$('pmMsg').oninput=function(){PM.msg=this.value;drawPrev()};
+    $('pmCtaT').oninput=function(){PM.ctaT=this.value;drawPrev()};$('pmCtaU').oninput=function(){PM.ctaU=this.value;drawPrev()};
+    $('pmAi').onclick=function(){ai(this)};$('pmAi2').onclick=function(){ai(this)};
+    $('pmName').onclick=function(){var t=$('pmMsg'),p=t.selectionStart||t.value.length;t.value=t.value.slice(0,p)+'{nombre}'+t.value.slice(p);PM.msg=t.value;t.focus();drawPrev()};
+    $('pmEmo').onclick=function(){var E=['🎉','🔥','💛','🛍️','✨','🚚','⏰','🎁'],t=$('pmMsg'),p=t.selectionStart||t.value.length;t.value=t.value.slice(0,p)+E[Math.floor(Math.random()*E.length)]+t.value.slice(p);PM.msg=t.value;t.focus();drawPrev()};
+  }).catch(function(e){fail(el,e,function(){renderPromo(el,true)})});
+}
+
+
 /* ---------- botones en el menú lateral ---------- */
 var ITEMS=[
   {id:'cmd',ic:'fa-gauge-high',t:'Centro de Mando',s:'Ventas y alertas en vivo'},
   {id:'orders',ic:'fa-receipt',t:'Pedidos',s:'Ver y cambiar estados'},
+  {id:'pkg',ic:'fa-truck-fast',t:'Estado de paquetes',s:'Controla el seguimiento del cliente'},
+  {id:'promo',ic:'fa-bullhorn',t:'Promociones + IA',s:'Correo y WhatsApp con redactor IA'},
+  {id:'docs',ic:'fa-file-invoice',t:'Recibos e impresión',s:'Comprobante y orden de pedido'},
   {id:'store',ic:'fa-shield-halved',t:'Control de tienda',s:'Mantenimiento y avisos'},
   {id:'bot',ic:'fa-robot',t:'Copiloto SHEIBIS',s:'Asistente que habla y actúa'}
 ];
