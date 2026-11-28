@@ -4205,7 +4205,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbz2wl2crz9ivpDDAEQiDCU6WdT3EIR26NaqYOWtjsmt4R4Wf3TaKpRl7zOq88aQ-U1J/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '40512960',
             splashDelay: 250,
@@ -5902,7 +5902,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbz2wl2crz9ivpDDAEQiDCU6WdT3EIR26NaqYOWtjsmt4R4Wf3TaKpRl7zOq88aQ-U1J/exec
+     https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -11764,7 +11764,7 @@ function crRender(el){
     else h+='<div class="sbcr-box"><label>FASE 3 DE 3 · CREA TU PIN DE SEGURIDAD</label><p class="sbcr-p">Es la primera vez: crea un PIN de 6 dígitos. Lo pedirá siempre como última fase.</p><div class="sbcr-row"><input id="sbCrP" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN nuevo (6 dígitos)"><input id="sbCrP2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repite el PIN"><button class="sbx-btn gold" data-act="setpin">Crear PIN y abrir</button></div></div>';
   }else{
     h+='<div class="sbcr-bar"><input id="sbCrQ" class="sbcr-q" placeholder="Buscar por ID, nombre o correo…" value="'+esc(CR.q)+'"><span class="sbcr-cd">⏱ Se cierra en <b id="sbCrCd">10:00</b></span><button class="sbx-btn" data-act="reload">↻ Actualizar</button><button class="sbx-btn danger" data-act="lock">🔒 Bloquear ahora</button></div>';
-    if(CR.temp)h+='<div class="sbcr-temp">🔑 Nueva contraseña temporal de <b>'+esc(CR.temp.email||CR.temp.id)+'</b>: <code class="sbcr-code big">'+esc(CR.temp.password)+'</code> <button class="sbx-btn sbcr-mini" data-act="ctemp">Copiar</button><br><small>Anótala o envíasela ahora: no se volverá a mostrar. Pídele que la cambie al entrar.</small></div>';
+    if(CR.temp)h+='<div class="sbcr-temp">🔑 Nueva contraseña temporal de <b>'+esc(CR.temp.email||CR.temp.id)+'</b>: <code class="sbcr-code big">'+esc(CR.temp.password)+'</code> <button class="sbx-btn sbcr-mini" data-act="ctemp">Copiar</button><div class="sbcr-send"><button class="sbx-btn gold" data-act="twa">💬 Enviar por WhatsApp</button><button class="sbx-btn" data-act="tmail">✉️ Enviar por correo</button></div><small>Anótala o envíasela ahora: no se volverá a mostrar. Pídele que la cambie al entrar.</small></div>';
     h+='<div class="sbcr-wrap"><table class="sbcr-tb"><thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Contraseña</th><th></th></tr></thead><tbody id="sbCrBody">'+crRows()+'</tbody></table></div><small>Las contraseñas de clientes se guardan cifradas (SHA-256), por eso no se pueden ver. Solo aparecen las antiguas que aún estén en texto plano. Para las demás usa <b>Restablecer</b>.</small>';
   }
   el.innerHTML=h+'</div>';
@@ -11792,9 +11792,11 @@ async function crAct(act,id,el){
     if(act==='cid'){await crCopy(id);CR.msg='ID copiado.';CR.err='';return crFlash(el)}
     if(act==='cem'&&u){await crCopy(u.email);CR.msg='Correo copiado.';CR.err='';return crFlash(el)}
     if(act==='ctemp'&&CR.temp){await crCopy(CR.temp.password);CR.msg='Contraseña temporal copiada.';CR.err='';return crFlash(el)}
+    if(act==='twa'&&CR.temp){var t=CR.temp,msg='Hola'+(t.nombre?' '+t.nombre:'')+', tu nueva contraseña temporal de SHEIBIS es: '+t.password+'\n\nEntra con tu correo y cámbiala cuanto antes.';var num=String(t.telefono||'').replace(/\D/g,'');if(num.length===8)num='502'+num;window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');return}
+    if(act==='tmail'&&CR.temp){var t2=CR.temp;if(!t2.email){setE('Este usuario no tiene correo registrado.');return}window.location.href='mailto:'+encodeURIComponent(t2.email)+'?subject='+encodeURIComponent('Tu nueva contraseña de SHEIBIS')+'&body='+encodeURIComponent('Hola'+(t2.nombre?' '+t2.nombre:'')+',\n\nTu nueva contraseña temporal es: '+t2.password+'\n\nEntra con tu correo y cámbiala cuanto antes.');return}
     if(act==='rst'&&u){
       if(!confirm('¿Restablecer la contraseña de '+(u.email||u.id)+'?\n\nSe creará una contraseña temporal nueva y la actual dejará de funcionar.'))return;
-      var rr=await crApi('credReset',{userId:id});CR.temp={id:id,email:u.email,password:rr.password};u.estado='cifrada';u.password='';CR.msg='Contraseña restablecida.';CR.err='';crRender(el);return}
+      var rr=await crApi('credReset',{userId:id});CR.temp={id:id,email:u.email,nombre:u.nombre,telefono:u.telefono||'',password:rr.password};u.estado='cifrada';u.password='';CR.msg='Contraseña restablecida.';CR.err='';crRender(el);return}
   }catch(e){
     var m=(e&&e.message)||'Error';
     if(/caduc|no válida|Empieza de nuevo/i.test(m)&&CR.step>0){crLock(m);return}
@@ -14112,7 +14114,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbz2wl2crz9ivpDDAEQiDCU6WdT3EIR26NaqYOWtjsmt4R4Wf3TaKpRl7zOq88aQ-U1J/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -16713,7 +16715,7 @@ kbd{font:600 .7rem Plus Jakarta Sans,system-ui,sans-serif;border:1px solid #DADA
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbz2wl2crz9ivpDDAEQiDCU6WdT3EIR26NaqYOWtjsmt4R4Wf3TaKpRl7zOq88aQ-U1J/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbytp56wo0fNoeFXSE5LcWQ7xMyyhMrHkhOiUCr5tR_eBJWRMxI2TyAtZOOVgE45LCDo/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -23191,6 +23193,7 @@ body.sbw-worker-session [data-sb-cred]{display:none!important}
 .sbcr-mini{padding:4px 9px;font-size:.64rem;margin-left:4px}
 .sbcr-badge{display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.06);color:#444;font:700 .66rem Plus Jakarta Sans,sans-serif}.sbcr-badge.off{opacity:.6}
 .sbcr-warn{display:inline-block;padding:3px 8px;border-radius:99px;background:rgba(255,170,0,.16);color:#8a5a00;font:800 .6rem Plus Jakarta Sans,sans-serif}
+.sbcr-send{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
 .sbcr-temp{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#fff8e1;border:1px solid rgba(220,160,0,.4);font-size:.82rem;color:#4a3500}
 
 /* =====================================================================
@@ -26578,5 +26581,135 @@ function pubPull(){
 }
 setTimeout(pubPull,2500);setInterval(pubPull,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pubPull()});
+})();
+</script>
+
+<style id="sbRecoverCSS">
+#sheibisAccessHelpModal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.sbrec-box{position:relative;width:min(460px,96vw);background:#fff;color:#111;border-radius:26px;padding:28px 24px 24px;box-shadow:0 40px 120px rgba(0,0,0,.45);font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box}
+.sbrec-box *{box-sizing:border-box}
+.sbrec-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#f0f0f2;color:#111;font-size:20px;line-height:1;cursor:pointer}
+.sbrec-ic{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;background:#111;color:#fff;font-size:24px}
+.sbrec-box h2{margin:0;text-align:center;font:800 1.45rem Sora,'Plus Jakarta Sans',serif;color:#111}
+.sbrec-sub{margin:8px 0 18px;text-align:center;color:#555;font-size:.82rem;line-height:1.55}
+.sbrec-opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:15px 16px;margin-bottom:10px;border-radius:16px;border:1px solid rgba(0,0,0,.12);background:#f7f7f9;color:#111;cursor:pointer;font-family:inherit}
+.sbrec-opt:hover{border-color:#111;background:#fff}
+.sbrec-opt i{font-size:20px;width:26px;text-align:center}
+.sbrec-opt b{display:block;font-size:.9rem}.sbrec-opt span{display:block;color:#666;font-size:.74rem;margin-top:3px;line-height:1.4}
+.sbrec-lbl{display:block;margin:12px 0 6px;font:700 .64rem 'Plus Jakarta Sans',sans-serif;letter-spacing:1px;color:#666;text-transform:uppercase}
+.sbrec-in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.2);background:#fff;color:#111;font:600 .95rem 'Plus Jakarta Sans',sans-serif;outline:none}
+.sbrec-in:focus{border-color:#111}
+.sbrec-code{text-align:center;letter-spacing:.5em;font-size:1.4rem}
+.sbrec-btn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:999px;background:#111;color:#fff;font:700 .88rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.sbrec-btn:disabled{opacity:.5;cursor:wait}
+.sbrec-btn.ghost{background:#f0f0f2;color:#111;margin-top:10px}
+.sbrec-btn.wa{background:#25d366;color:#08210f;text-decoration:none;display:block;text-align:center}
+.sbrec-link{display:block;margin:12px auto 0;background:none;border:0;color:#555;font:600 .76rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:underline}
+.sbrec-link:disabled{opacity:.5;text-decoration:none;cursor:default}
+.sbrec-err{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,60,60,.09);border:1px solid rgba(255,60,60,.25);color:#a11;font-size:.78rem;font-weight:600}
+.sbrec-ok{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(37,211,102,.12);border:1px solid rgba(37,160,90,.3);color:#1c6b3d;font-size:.78rem;font-weight:600}
+.sbrec-em{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:13px 14px;border-radius:12px;background:#f3f3f6;font:700 .92rem 'Plus Jakarta Sans',sans-serif;word-break:break-all}
+.sbrec-em button{flex:none;border:0;border-radius:999px;background:#111;color:#fff;padding:7px 12px;font:700 .68rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.sbrec-steps{display:flex;justify-content:center;gap:6px;margin:0 0 16px}.sbrec-steps i{width:34px;height:4px;border-radius:4px;background:#e2e2e6}.sbrec-steps i.on{background:#111}
+</style>
+
+<script id="sbRecoverJS">
+/* ===== RECUPERAR ACCESO: "Olvidé mi contraseña" (código por correo) y "Olvidé mi correo" (nombre + contraseña) ===== */
+(function(){
+  var ID='sheibisAccessHelpModal',S={};
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+  function q(id){return document.getElementById(id)}
+  function call(a,d){return apiRequest(a,d,{timeout:30000})}
+  function waLink(){var ph='';try{ph=String(CONFIG.phoneNumber||'').replace(/\D/g,'')}catch(e){}return ph?'https://wa.me/'+ph+'?text='+encodeURIComponent('Hola SHEIBIS, necesito ayuda para recuperar el acceso a mi cuenta.'):''}
+  function open(){
+    var old=q(ID);if(old)old.remove();clearInterval(S.cd);
+    var pre='';try{pre=(q('loginEmail')&&q('loginEmail').value)||''}catch(e){}
+    S={view:'menu',email:pre.trim(),token:'',err:'',ok:'',busy:false,left:0,emails:[],cd:null};
+    var m=document.createElement('div');m.id=ID;
+    m.addEventListener('click',function(e){
+      if(e.target===m){close();return}
+      var b=e.target.closest&&e.target.closest('[data-r]');if(!b||!m.contains(b))return;act(b.getAttribute('data-r'),b)
+    });
+    m.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.tagName==='INPUT'){var p=m.querySelector('[data-main]');if(p&&!p.disabled)p.click()}});
+    document.body.appendChild(m);render();
+  }
+  function close(){clearInterval(S.cd);var m=q(ID);if(m)m.remove()}
+  function go(v){S.view=v;S.err='';S.ok='';render()}
+  function msg(){return '<div id="sbrMsg">'+(S.err?'<div class="sbrec-err">'+esc(S.err)+'</div>':'')+(S.ok?'<div class="sbrec-ok">'+esc(S.ok)+'</div>':'')+'</div>'}
+  function setMsg(e,o){S.err=e||'';S.ok=o||'';var c=q('sbrMsg');if(c)c.innerHTML=(S.err?'<div class="sbrec-err">'+esc(S.err)+'</div>':'')+(S.ok?'<div class="sbrec-ok">'+esc(S.ok)+'</div>':'')}
+  var LBL={send:'Enviando…',resend:'Enviando…',verify:'Verificando…',reset:'Guardando…',find:'Buscando…'};
+  function busy(on,a){var b=document.querySelector('#'+ID+' [data-main]');if(!b)return;if(on){b.dataset.l=b.textContent;b.disabled=true;b.textContent=LBL[a]||'Espera…'}else{b.disabled=false;if(b.dataset.l)b.textContent=b.dataset.l}}
+  function head(ic,t,sub){return '<button class="sbrec-x" data-r="close" aria-label="Cerrar">×</button><div class="sbrec-ic"><i class="fas '+ic+'"></i></div><h2>'+t+'</h2><p class="sbrec-sub">'+sub+'</p>'}
+  function steps(n){return '<div class="sbrec-steps"><i class="'+(n>=1?'on':'')+'"></i><i class="'+(n>=2?'on':'')+'"></i><i class="'+(n>=3?'on':'')+'"></i></div>'}
+  function render(){
+    var m=q(ID);if(!m)return;var h='',v=S.view;
+    if(v==='menu'){
+      var wa=waLink();
+      h=head('fa-life-ring','Ayuda para acceder','Elige qué necesitas recuperar. Es rápido y seguro.')+
+        '<button class="sbrec-opt" data-r="pw"><i class="fas fa-key"></i><div><b>Olvidé mi contraseña</b><span>Te enviamos un código a tu correo y creas una contraseña nueva.</span></div></button>'+
+        '<button class="sbrec-opt" data-r="em"><i class="fas fa-envelope"></i><div><b>Olvidé mi correo</b><span>Escribe tu nombre y tu contraseña y te mostramos tu correo.</span></div></button>'+
+        (wa?'<a class="sbrec-btn wa" href="'+wa+'" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ¿Sigues sin poder entrar? Escríbenos</a>':'');
+    }else if(v==='pw1'){
+      h=head('fa-key','Olvidé mi contraseña','Escribe el correo de tu cuenta y te enviaremos un código de 6 dígitos.')+steps(1)+
+        '<label class="sbrec-lbl">Correo electrónico</label><input class="sbrec-in" id="sbrEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" value="'+esc(S.email)+'">'+msg()+
+        '<button class="sbrec-btn" data-main data-r="send"'+''+'>'+'Enviar código'+'</button><button class="sbrec-btn ghost" data-r="menu">Volver</button>';
+    }else if(v==='pw2'){
+      h=head('fa-envelope-circle-check','Revisa tu correo','Si <b>'+esc(S.email)+'</b> está registrado, te enviamos un código de 6 dígitos. Revisa también el spam.')+steps(2)+
+        '<label class="sbrec-lbl">Código de verificación</label><input class="sbrec-in sbrec-code" id="sbrCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">'+msg()+
+        '<button class="sbrec-btn" data-main data-r="verify"'+''+'>'+'Verificar código'+'</button>'+
+        '<button class="sbrec-link" data-r="resend"'+(S.left>0?' disabled':'')+'>'+(S.left>0?'Reenviar código en '+S.left+' s':'Reenviar código')+'</button><button class="sbrec-link" data-r="pw">Cambiar correo</button>';
+    }else if(v==='pw3'){
+      h=head('fa-lock','Crea tu nueva contraseña','Código verificado. Elige una contraseña nueva (mínimo 6 caracteres).')+steps(3)+
+        '<label class="sbrec-lbl">Contraseña nueva</label><input class="sbrec-in" id="sbrP1" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">'+
+        '<label class="sbrec-lbl">Repite la contraseña</label><input class="sbrec-in" id="sbrP2" type="password" autocomplete="new-password" placeholder="Repite la contraseña">'+msg()+
+        '<button class="sbrec-btn" data-main data-r="reset"'+''+'>'+'Cambiar contraseña'+'</button>';
+    }else if(v==='done'){
+      h=head('fa-circle-check','¡Contraseña cambiada!','Ya puedes iniciar sesión con tu contraseña nueva.')+'<button class="sbrec-btn" data-main data-r="login">Iniciar sesión</button>';
+    }else if(v==='em1'){
+      h=head('fa-envelope','Olvidé mi correo','Escribe el nombre con el que te registraste y tu contraseña. Si coinciden, te mostramos tu correo.')+
+        '<label class="sbrec-lbl">Nombre completo</label><input class="sbrec-in" id="sbrName" type="text" autocomplete="name" placeholder="Como te registraste">'+
+        '<label class="sbrec-lbl">Contraseña</label><input class="sbrec-in" id="sbrPass" type="password" autocomplete="current-password" placeholder="Tu contraseña">'+msg()+
+        '<button class="sbrec-btn" data-main data-r="find"'+''+'>'+'Buscar mi correo'+'</button><button class="sbrec-btn ghost" data-r="menu">Volver</button>'+
+        '<button class="sbrec-link" data-r="pw">No recuerdo tampoco mi contraseña</button>';
+    }else if(v==='em2'){
+      h=head('fa-circle-check','Encontramos tu cuenta','Este es el correo registrado:')+
+        S.emails.map(function(e,i){return '<div class="sbrec-em"><span>'+esc(e)+'</span><button data-r="copy" data-i="'+i+'">Copiar</button></div>'}).join('')+
+        '<button class="sbrec-btn" data-main data-r="useemail" data-i="0">Usar este correo para iniciar sesión</button>';
+    }
+    m.innerHTML='<div class="sbrec-box">'+h+'</div>';
+    var f=m.querySelector('input');if(f)setTimeout(function(){try{f.focus()}catch(e){}},40);
+  }
+  function startCd(){S.left=60;clearInterval(S.cd);S.cd=setInterval(function(){S.left--;if(S.left<=0){S.left=0;clearInterval(S.cd)}if(S.view==='pw2'){var b=document.querySelector('#'+ID+' [data-r="resend"]');if(b){b.disabled=S.left>0;b.textContent=S.left>0?'Reenviar código en '+S.left+' s':'Reenviar código'}}},1000)}
+  async function act(a,btn){
+    if(a==='close'){close();return}
+    if(a==='menu'||a==='pw'||a==='em'){go(a==='menu'?'menu':(a==='pw'?'pw1':'em1'));return}
+    try{
+      if(a==='send'||a==='resend'){
+        var em=a==='send'?(q('sbrEmail').value||'').trim():S.email;
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){setMsg('Escribe un correo válido.');return}
+        S.email=em;setMsg('');busy(true,a);
+        try{await call('recForgotStart',{email:em})}catch(e){busy(false);throw e}
+        S.view='pw2';S.err='';S.ok=a==='resend'?'Te enviamos un código nuevo.':'';startCd();render();return}
+      if(a==='verify'){
+        var c=(q('sbrCode').value||'').trim();if(!/^\d{6}$/.test(c)){setMsg('Escribe los 6 dígitos del código.');return}
+        setMsg('');busy(true,a);var r2;try{r2=await call('recForgotVerify',{email:S.email,code:c})}catch(e){busy(false);throw e}
+        S.token=r2.token;clearInterval(S.cd);go('pw3');return}
+      if(a==='reset'){
+        var p1=q('sbrP1').value,p2=q('sbrP2').value;
+        if(p1.length<6){setMsg('La contraseña debe tener al menos 6 caracteres.');return}
+        if(p1!==p2){setMsg('Las dos contraseñas no coinciden.');return}
+        setMsg('');busy(true,a);try{await call('recForgotReset',{email:S.email,token:S.token,newPassword:p1})}catch(e){busy(false);throw e}
+        S.token='';go('done');return}
+      if(a==='login'){var em3=S.email;close();try{if(typeof showAuth==='function')showAuth('login');if(typeof switchAuthTab==='function')switchAuthTab('login')}catch(e){}try{if(q('loginEmail')&&em3)q('loginEmail').value=em3;if(q('loginPassword'))q('loginPassword').focus()}catch(e){}return}
+      if(a==='find'){
+        var nm=(q('sbrName').value||'').trim(),pw=q('sbrPass').value;
+        if(nm.length<3||!pw){setMsg('Escribe tu nombre completo y tu contraseña.');return}
+        setMsg('');busy(true,a);var r4;try{r4=await call('recEmailFind',{name:nm,password:pw})}catch(e){busy(false);throw e}
+        S.emails=r4.emails||[];go('em2');return}
+      if(a==='copy'){var t=S.emails[Number(btn.getAttribute('data-i'))||0];try{await navigator.clipboard.writeText(t);btn.textContent='¡Copiado!'}catch(e){btn.textContent=t}return}
+      if(a==='useemail'){var e0=S.emails[0]||'';close();try{if(typeof showAuth==='function')showAuth('login');if(typeof switchAuthTab==='function')switchAuthTab('login')}catch(e){}try{if(q('loginEmail'))q('loginEmail').value=e0;if(q('loginPassword'))q('loginPassword').focus()}catch(e){}return}
+    }catch(err){setMsg((err&&err.message)||'No se pudo completar. Intenta de nuevo.')}
+  }
+  window.showAccessHelp=open;
 })();
 </script>
