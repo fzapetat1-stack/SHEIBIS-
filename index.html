@@ -4280,7 +4280,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbyAfTWqLfMbogEukF3c2WMyV8gcx0kolhsDt-mfBTA7hGTciIFcbYjHn4Ja8IBBXuTl/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzwQn4T6mh_PIXrBg6OBJb42w3Vdix6GFXtZQjCcBV3AMGufKuRHL9ov4RgIGmLUqbE/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -5978,7 +5978,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbyAfTWqLfMbogEukF3c2WMyV8gcx0kolhsDt-mfBTA7hGTciIFcbYjHn4Ja8IBBXuTl/exec
+     https://script.google.com/macros/s/AKfycbzwQn4T6mh_PIXrBg6OBJb42w3Vdix6GFXtZQjCcBV3AMGufKuRHL9ov4RgIGmLUqbE/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -14411,7 +14411,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbyAfTWqLfMbogEukF3c2WMyV8gcx0kolhsDt-mfBTA7hGTciIFcbYjHn4Ja8IBBXuTl/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzwQn4T6mh_PIXrBg6OBJb42w3Vdix6GFXtZQjCcBV3AMGufKuRHL9ov4RgIGmLUqbE/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -16305,13 +16305,28 @@ table[data-sbx] tr.sbx-f input{height:30px}
 #sbAgeAdmin .ga-sk{height:72px;border-radius:18px;background:linear-gradient(90deg,#F3EEE7 25%,#FAF7F2 50%,#F3EEE7 75%);background-size:200% 100%;animation:gaSk 1.2s linear infinite}
 @keyframes gaSk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#sbAgeModal,#sbAgeModal *,#sbAgeAdmin *,.catalog-card.sb-adult-card .catalog-image{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- v3: tarjeta +18 completamente borrosa, texto +18 fuera de la imagen, catálogo sin nombre ---- */
+html body .catalog-card.sb-adult-card .catalog-image{filter:blur(18px) saturate(.8)!important;transform:scale(1.18)!important}
+html body .catalog-card.sb-adult-card:hover .catalog-image{filter:blur(18px) saturate(.8)!important;transform:scale(1.18)!important}
+html body .catalog-card.sb-adult-card .catalog-icon{filter:blur(12px)!important}
+html body .catalog-card.sb-adult-card .catalog-name{filter:blur(8px)!important;-webkit-user-select:none;user-select:none}
+html body .catalog-card.sb-adult-card .catalog-image-frame{overflow:hidden!important}
+html body .catalog-card.sb-noname .catalog-name{display:none!important}
+html body .catalog-card .sb-adult-cap{position:static!important;display:flex;align-items:center;justify-content:center;gap:9px;margin:0 8px 12px;padding:9px 12px;border-radius:12px;background:#111;color:#fff;font:600 .76rem/1.25 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;filter:none!important;-webkit-font-smoothing:antialiased;pointer-events:none}
+html body .catalog-card .sb-adult-cap b{flex:none;background:#fff;color:#111;border-radius:8px;padding:3px 7px;font-weight:800;font-size:.72rem;letter-spacing:.04em}
+html body .catalog-card .sb-adult-cap span{min-width:0}
+#sbAgeAdmin .ga-chips.nm .ga-chip input:checked+span{background:#2B2B2B;border-color:#2B2B2B}
+#sbAgeAdmin .ga-chips.nm .ga-chip input:checked+span::after{content:"sin nombre"}
+@media(max-width:480px){html body .catalog-card .sb-adult-cap{margin:0 4px 10px;padding:8px 9px;font-size:.68rem;gap:6px}}
 </style>
 <script id="sb-age-js">
 (function(){
 'use strict';
-var adult=[],pendingCat=null,photo='',busy=false,cfgReady=false,LS='sb_age_cats';
+var adult=[],hidden=[],pendingCat=null,photo='',busy=false,cfgReady=false,LS='sb_age_cats',LSH='sb_age_hn';
 var st={uid:'',estado:'none',nota:'',at:0};
 try{var _raw=localStorage.getItem(LS);if(_raw!==null){adult=JSON.parse(_raw)||[];cfgReady=true}}catch(e){}
+try{var _rh=localStorage.getItem(LSH);if(_rh!==null)hidden=(JSON.parse(_rh)||[]).map(String)}catch(e){}
 
 /* ---------- utilidades ---------- */
 function uid(){try{return currentUser&&currentUser.id&&currentUser.isGuest!==true?String(currentUser.id):''}catch(e){return ''}}
@@ -16355,7 +16370,8 @@ function changed(){markCards();try{document.dispatchEvent(new Event('sb-age-chan
 window.sbAdult={isAdult:isAdult,hides:hides,unlocked:unlocked,ready:function(){return cfgReady}};
 
 api('ageGetConfig').then(function(r){
-  if(r&&r.ok){adult=(r.catalogs||[]).map(String);try{localStorage.setItem(LS,JSON.stringify(adult))}catch(e){}}
+  if(r&&r.ok){adult=(r.catalogs||[]).map(String);try{localStorage.setItem(LS,JSON.stringify(adult))}catch(e){}
+  if(Array.isArray(r.hiddenNames)){hidden=r.hiddenNames.map(String);try{localStorage.setItem(LSH,JSON.stringify(hidden))}catch(e){}}}
   cfgReady=true;changed()
 }).catch(function(){cfgReady=true;changed()});
 
@@ -16466,17 +16482,33 @@ function wrapProduct(){
     return f.apply(this,arguments)};
   w.__age=1;window.sbxOpenProduct=w}
 
-/* Marca los catálogos +18 bloqueados en el inicio */
+/* Marca los catálogos +18 bloqueados en el inicio:
+   - borrosa toda la tarjeta (imagen/ícono y nombre) mientras no haya sesión verificada
+   - el texto "+18" va FUERA de la imagen, en una franja legible debajo del cuadro
+   - los catálogos marcados "sin nombre" no muestran nombre en el menú principal */
 var mk=0;
+function noName(id){return hidden.indexOf(String(id))>-1}
 function markCards(){
   cancelAnimationFrame(mk);mk=requestAnimationFrame(function(){
     var cards=document.querySelectorAll('.catalog-card[onclick*="openCatalog("]'),lock=!unlocked();
     for(var i=0;i<cards.length;i++){
       var card=cards[i],mm=/openCatalog\('((?:[^'\\]|\\.)*)'/.exec(card.getAttribute('onclick')||'');
-      var id=mm?mm[1].replace(/\\'/g,"'"):'',on=!!id&&lock&&isAdult(id),tag=card.querySelector(':scope>.sb-adult-tag');
-      if(on){if(!card.classList.contains('sb-adult-card'))card.classList.add('sb-adult-card');
-        if(!tag){var t=document.createElement('span');t.className='sb-adult-tag';t.textContent='+18';card.appendChild(t)}}
-      else{if(card.classList.contains('sb-adult-card'))card.classList.remove('sb-adult-card');if(tag)tag.remove()}}})}
+      var id=mm?mm[1].replace(/\\'/g,"'"):'',on=!!id&&lock&&isAdult(id),nn=!!id&&noName(id);
+      var old=card.querySelector(':scope>.sb-adult-tag');if(old)old.remove();
+      var cap=card.querySelector(':scope>.sb-adult-cap');
+      card.classList.toggle('sb-adult-card',on);
+      card.classList.toggle('sb-noname',nn);
+      var im=card.querySelector('.catalog-image');
+      if(im){if(nn){if(im.getAttribute('data-alt0')===null)im.setAttribute('data-alt0',im.getAttribute('alt')||'');im.setAttribute('alt','')}
+             else if(im.getAttribute('data-alt0')!==null){im.setAttribute('alt',im.getAttribute('data-alt0'));im.removeAttribute('data-alt0')}}
+      if(nn)card.setAttribute('aria-label','Abrir catálogo');
+      if(on){
+        if(!cap){
+          cap=document.createElement('div');cap.className='sb-adult-cap';
+          cap.innerHTML='<b>+18</b><span>Contenido para adultos · verifica tu edad</span>';
+          var anchor=card.querySelector(':scope>.catalog-image-frame,:scope>.catalog-icon');
+          if(anchor&&anchor.nextSibling)card.insertBefore(cap,anchor.nextSibling);else card.appendChild(cap)}}
+      else if(cap)cap.remove()}})}
 var obsT=null;
 function watchGrid(){
   var g=document.getElementById('catalogGrid');if(!g||g===obsT||!window.MutationObserver)return;
@@ -16500,12 +16532,15 @@ async function drawAdmin(){
   el.innerHTML='<div class="ga-head"><div class="ga-ic">'+IC.shield+'</div><div><h4>Verificación +18</h4><p>Protege catálogos para adultos y revisa las identificaciones.</p></div></div>'+
     '<div class="ga-sec"><div class="ga-lbl">Catálogos restringidos</div><div class="ga-chips" id="agCats">'+
       (ordered.length?ordered.map(function(o){var c=o[0];return '<label class="ga-chip"><input type="checkbox" value="'+esc(c.id)+'" '+(adult.indexOf(String(c.id))>-1?'checked':'')+'><span>'+(o[1]?'↳ ':'')+esc(c.nombre)+'</span></label>'}).join(''):'<span class="ga-hint">Aún no hay catálogos.</span>')+
-    '</div><p class="ga-hint">Las subcategorías heredan la restricción. Mientras el cliente no esté verificado, sus productos no aparecen en ninguna parte de la tienda.</p>'+
+    '</div><p class="ga-hint">Las subcategorías heredan la restricción. Mientras el cliente no esté verificado, sus productos no aparecen en ninguna parte de la tienda y la tarjeta se ve borrosa en el menú principal.</p>'+
+    '<div class="ga-lbl" style="margin-top:22px">Catálogos sin nombre</div><div class="ga-chips nm" id="agNames">'+
+      (ordered.length?ordered.map(function(o){var c=o[0];return '<label class="ga-chip"><input type="checkbox" value="'+esc(c.id)+'" '+(hidden.indexOf(String(c.id))>-1?'checked':'')+'><span>'+(o[1]?'↳ ':'')+esc(c.nombre)+'</span></label>'}).join(''):'<span class="ga-hint">Aún no hay catálogos.</span>')+
+    '</div><p class="ga-hint">Los catálogos marcados no muestran su nombre en el menú principal (tú lo sigues viendo aquí en el panel).</p>'+
     '<button class="ga-btn pri ga-save" id="agSave">Guardar catálogos +18</button></div>'+
     '<div class="ga-sec"><div class="ga-lbl">Solicitudes <span class="ga-count" id="agCnt" style="display:none"></span></div><div class="ga-list" id="agList"><div class="ga-sk"></div><div class="ga-sk"></div></div></div>';
-  el.querySelector('#agSave').onclick=async function(){var b=this,ids=[].map.call(el.querySelectorAll('#agCats input:checked'),function(i){return i.value});
+  el.querySelector('#agSave').onclick=async function(){var b=this,ids=[].map.call(el.querySelectorAll('#agCats input:checked'),function(i){return i.value}),hn=[].map.call(el.querySelectorAll('#agNames input:checked'),function(i){return i.value});
     b.disabled=true;b.textContent='Guardando…';
-    try{await api('ageSetConfig',{adminKey:key(),catalogs:ids});adult=ids;try{localStorage.setItem(LS,JSON.stringify(ids))}catch(e){}changed();say('Catálogos +18 guardados.')}
+    try{await api('ageSetConfig',{adminKey:key(),catalogs:ids,hiddenNames:hn});adult=ids;hidden=hn;try{localStorage.setItem(LS,JSON.stringify(ids));localStorage.setItem(LSH,JSON.stringify(hn))}catch(e){}changed();say('Catálogos +18 guardados.')}
     catch(e){say('No se pudo guardar: '+(e.message||e))}
     b.disabled=false;b.textContent='Guardar catálogos +18'};
   var L=el.querySelector('#agList');
@@ -17029,7 +17064,7 @@ kbd{font:600 .7rem Plus Jakarta Sans,system-ui,sans-serif;border:1px solid #DADA
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbyAfTWqLfMbogEukF3c2WMyV8gcx0kolhsDt-mfBTA7hGTciIFcbYjHn4Ja8IBBXuTl/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbzwQn4T6mh_PIXrBg6OBJb42w3Vdix6GFXtZQjCcBV3AMGufKuRHL9ov4RgIGmLUqbE/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -20032,7 +20067,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbyAfTWqLfMbogEukF3c2WMyV8gcx0kolhsDt-mfBTA7hGTciIFcbYjHn4Ja8IBBXuTl/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzwQn4T6mh_PIXrBg6OBJb42w3Vdix6GFXtZQjCcBV3AMGufKuRHL9ov4RgIGmLUqbE/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -21973,7 +22008,7 @@ function isAdmin(){return !!(window.SB_ADMIN&&window.SB_ADMIN.adminActive)}
 
 /* ---------- datos compartidos ---------- */
 var D={color:'#111111',grad:false,color2:'#c9a227',angle:90,font:'',weight:700,italic:false,upper:false,size:100,spacing:0,
-  shadow:'none',shadowColor:'#000000',frame:'none',frameColor:'#111111',bgColor:'#ffe066',bw:2,radius:8,align:''};
+  shadow:'none',shadowColor:'#000000',frame:'none',frameColor:'#111111',bgColor:'#ffe066',bw:2,radius:8,align:'',hide:false};
 var cache=lsGet(LSK,{});
 var store={
   styles:unpack(cache.textStyles),
@@ -22149,6 +22184,7 @@ function applyEl(el,style){
   el.__sbtsP=[];el.__sbts=sig;
   if(!style)return;
   var o=cssOf(style);
+  if(style.hide)o['display']='none';   /* catálogo/producto sin nombre visible */
   if(o['width']==='fit-content'&&!style.align){
     var ta='';try{ta=getComputedStyle(el).textAlign}catch(e){}
     if(ta==='center'){o['margin-left']='auto';o['margin-right']='auto'}
@@ -22368,6 +22404,7 @@ var TS_HTML=function(){
       '<label class="full">Tipo de letra<select data-f="font">'+FONTS.map(function(f){return '<option value="'+esc(f[0])+'">'+esc(f[1])+'</option>'}).join('')+'</select></label>'+
       '<label>Color de la letra<input type="color" data-f="color"></label>'+
       '<label>Alinear el título<select data-f="align"><option value="">Automática</option><option value="left">⬅ Izquierda</option><option value="center">↔ Centro</option><option value="right">➡ Derecha</option></select></label>'+
+      '<label class="chk full"><input type="checkbox" data-f="hide"> Ocultar el nombre (tarjeta sin título)</label>'+
       '<label class="chk"><input type="checkbox" data-f="grad"> Letra con degradado</label>'+
       '<label data-grad>Segundo color<input type="color" data-f="color2"></label>'+
       '<label data-grad>Dirección<input type="range" min="0" max="360" step="15" data-f="angle"><em data-o="angle"></em></label>'+
@@ -22456,7 +22493,7 @@ function tsBind(sec){
     var bg=t.closest&&t.closest('#sbtsBgs button');
     if(bg){UI.bg=bg.dataset.b;previewPresets();$$('#sbtsBgs button').forEach(function(b){b.classList.toggle('on',b===bg)});tsPrev();return}
     var pre=t.closest&&t.closest('.sbts-pre');
-    if(pre){var keepAl=UI.cur.align;UI.cur=clone(PRESETS[+pre.dataset.i].s);if(keepAl)UI.cur.align=keepAl;if(UI.cur.frame==='none')UI.cur.frame='none';tsSyncCtl();return}
+    if(pre){var keepAl=UI.cur.align,keepHide=UI.cur.hide;UI.cur=clone(PRESETS[+pre.dataset.i].s);if(keepAl)UI.cur.align=keepAl;if(keepHide)UI.cur.hide=true;if(UI.cur.frame==='none')UI.cur.frame='none';tsSyncCtl();return}
     if(t.id==='sbtsAllVis'){var q=UI.q.trim().toLowerCase();targets().forEach(function(x){if(!q||(x.name+' '+x.sub).toLowerCase().indexOf(q)>=0)UI.sel[x.key]=true});tsRefreshList();tsPrev();return}
     if(t.id==='sbtsNone'){UI.sel={};tsRefreshList();tsPrev();return}
     if(t.id==='sbtsApply')return tsApply(selKeys());
@@ -29267,4 +29304,47 @@ html body .product-detail-item .sbp-stock i{font-size:.72rem}
 html body .product-detail-item .sbp-stock.ok{background:#E7F6EE;color:#0B6B3A}
 html body .product-detail-item .sbp-stock.low{background:#FFF1DB;color:#9A5B00}
 html body .product-detail-item .sbp-stock.out{background:#F1F1F3;color:#5f5f68}
+</style>
+
+<style id="sbCatCardOutside">
+/* ===== Tarjeta de catálogo: la imagen arriba y el nombre AFUERA, debajo de la imagen ===== */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
+  aspect-ratio:auto!important;min-height:0!important;max-height:none!important;height:auto!important;
+  padding:12px!important;border-radius:28px!important;overflow:hidden!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category.is-soon{padding:12px!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category::after{display:none!important}   /* sin sombra oscura sobre la imagen */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame{
+  position:relative!important;inset:auto!important;order:1;flex:none;z-index:0;
+  width:100%!important;height:auto!important;aspect-ratio:1/.82!important;
+  border-radius:20px!important;overflow:hidden!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame::before{display:none!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame::after{display:none!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame .catalog-image,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-image{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-icon{position:static!important;order:1;align-self:center;margin:18px 0 4px!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-name{
+  order:2;position:static!important;display:block;width:100%!important;box-sizing:border-box;
+  margin:14px 0 4px!important;padding:0 8px!important;text-align:center!important;
+  font-size:clamp(1.15rem,1.6vw,1.45rem)!important;font-weight:800!important;line-height:1.2!important;letter-spacing:.2px!important;
+  color:#FFD97A!important;-webkit-text-fill-color:#FFD97A!important;text-shadow:none!important;overflow-wrap:anywhere}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .sb-soon-ribbon{top:22px!important;right:22px!important}
+.catalog-card.sb-adult-card .sb-adult-tag{top:22px;right:22px}
+
+/* ===== +18: borroso para quien no ha iniciado sesión o no ha validado su edad ===== */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category.sb-adult-card .catalog-image,
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category.sb-adult-card:hover .catalog-image{filter:blur(26px) saturate(.8) brightness(.92)!important;transform:scale(1.3)!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category.sb-adult-card .catalog-image-frame::after{
+  display:block!important;content:"Contenido +18"!important;position:absolute!important;inset:50% auto auto 50%!important;
+  transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;z-index:3;
+  padding:10px 18px;border-radius:999px;background:rgba(16,39,42,.72)!important;color:#fff;
+  font:800 .8rem/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+
+@media (max-width:600px){
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category{padding:8px!important;border-radius:22px!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame{aspect-ratio:1/1!important;border-radius:16px!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .catalog-name{margin:10px 0 2px!important;padding:0 4px!important;font-size:1rem!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq) .catalog-grid > .catalog-card.catalog-card-visible.catalog-only-category .sb-soon-ribbon,.catalog-card.sb-adult-card .sb-adult-tag{top:16px!important;right:16px!important}
+}
 </style>
