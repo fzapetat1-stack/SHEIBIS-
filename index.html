@@ -29547,3 +29547,48 @@ html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tab
   html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid ..catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame{aspect-ratio:2/3!important;height:auto!important}
 }
 </style>
+
+<style id="sbV21Ultra">
+/* ===== v21 · ULTRA DISEÑO (solo estilo, no cambia la estructura) ===== */
+:root{--u-gold:#F2D9A0;--u-gold2:#D9A84E;--u-teal:#2FD4B4;--u-ink:#071A1C}
+::selection{background:rgba(242,217,160,.35);color:#fff}
+html{scroll-behavior:smooth}
+html body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* Fondo: aurora suave */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 45vw at 12% -5%,rgba(47,212,180,.16),transparent 60%),
+             radial-gradient(55vw 45vw at 100% 10%,rgba(217,168,78,.13),transparent 60%),
+             radial-gradient(70vw 50vw at 50% 110%,rgba(80,120,255,.10),transparent 60%)}
+/* Títulos con degradado dorado */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-title,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .detail-title{background:linear-gradient(100deg,#fff 10%,var(--u-gold) 55%,var(--u-gold2))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;letter-spacing:-.01em!important;font-weight:800!important}
+/* Tarjetas: cristal, borde luminoso y elevación */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-card,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabProducts .sbp-results .product-detail-item{
+  border:1px solid rgba(242,217,160,.28)!important;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.65),0 0 0 1px rgba(47,212,180,.08) inset!important;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-card:hover,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabProducts .sbp-results .product-detail-item:hover{
+  transform:translateY(-6px)!important;border-color:rgba(242,217,160,.75)!important;
+  box-shadow:0 28px 55px -18px rgba(0,0,0,.75),0 0 38px -6px rgba(217,168,78,.45)!important}
+/* Imágenes: zoom suave */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-card .catalog-image,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .product-detail-image img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-card:hover .catalog-image:not([style*="blur"]){transform:scale(1.07)}
+/* Botones: dorado con brillo que cruza */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .btn-add-detail{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--u-gold),var(--u-gold2))!important;color:var(--u-ink)!important;font-weight:800!important;border:0!important;border-radius:14px!important;box-shadow:0 10px 22px -10px rgba(217,168,78,.8)!important;transition:transform .2s,box-shadow .2s!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .btn-add-detail::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .btn-add-detail:hover::after{left:140%}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .btn-add-detail:active{transform:scale(.97)}
+/* Precios */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .product-price-current{background:linear-gradient(100deg,#fff,var(--u-gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* Barra superior en cristal */
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) header.top-bar{-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important;border-bottom:1px solid rgba(242,217,160,.18)!important}
+/* Entrada animada escalonada */
+@keyframes uUp{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabProducts .sbp-results .product-detail-item{animation:uUp .65s cubic-bezier(.2,.8,.2,1) backwards}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card:nth-child(2n),html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .sbp-results .product-detail-item:nth-child(2n){animation-delay:.08s}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card:nth-child(3n),html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .sbp-results .product-detail-item:nth-child(3n){animation-delay:.16s}
+/* Barra de scroll fina */
+html{scrollbar-width:thin;scrollbar-color:rgba(217,168,78,.6) transparent}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--u-gold),var(--u-gold2));border-radius:8px}
+@media(hover:none){html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-card:hover,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabProducts .sbp-results .product-detail-item:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-card,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .product-detail-item,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .btn-add-detail::after{animation:none!important;transition:none!important}}
+</style>
