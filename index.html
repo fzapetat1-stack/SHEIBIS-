@@ -6719,7 +6719,7 @@ function renderCatalogos() {
                             <div class="product-detail-info">
                                 <div class="product-detail-name">${p.nombre}</div>
                                 <div class="product-detail-desc">${p.desc}</div>
-                                ${(() => { const before=Number(p.precioAntes)||0, current=Number(p.precio)||0, d=before>current?((before-current)/before)*100:0; return d>0 ? `<div class="product-price-row"><span class="product-price-before">Q ${before.toFixed(2)}</span><span class="product-price-current">Q ${current.toFixed(2)}</span><span class="product-discount-text">Ahorras ${d.toFixed(0)}%</span></div>` : `<div class="product-price-row"><span class="product-price-current">Q ${current.toFixed(2)}</span></div>`; })()}
+                                ${(() => { const before=Number(p.precioAntes)||0, current=Number(p.precio)||0, d=before>current?((before-current)/before)*100:0; return d>0 ? `<div class="product-price-row"><span class="product-price-before">Q ${before.toFixed(2)}</span><span class="product-price-current">Q ${current.toFixed(2)}</span></div>` : `<div class="product-price-row"><span class="product-price-current">Q ${current.toFixed(2)}</span></div>`; })()}
                                 ${p.agotado ? `<div class="sheibis-out-badge" role="status"><span class="so-ic" aria-hidden="true"></span><span class="so-tx"><b>Agotado</b><small>Sin existencias por ahora</small></span></div>` : `
                                 <div class="product-detail-actions">
                                     <div class="qty-control-detail">
@@ -10612,7 +10612,16 @@ function renderCatalogosPro(){
 }
 function filterProducts(products){var min=sbpState.min,max=sbpState.max,mode=sbpState.mode;var list=products.filter(function(p){var price=num(p.precio);if((min>10&&price<min)||price>max)return false;if(mode==='recommended')return p.recomendado===true||p.destacado===true||productScore(p)>0;if(mode==='offers')return productDiscount(p)>0&&!p.ofertaOculta;if(mode==='new')return productIsNew(p);if(mode==='bestsellers')return num(p.ventas)>0;return true;});
  list.sort(function(a,b){if(sbpState.sort==='priceAsc')return num(a.precio)-num(b.precio);if(sbpState.sort==='priceDesc')return num(b.precio)-num(a.precio);if(sbpState.sort==='new')return (productIsNew(b)?1:0)-(productIsNew(a)?1:0)||num(b.id)-num(a.id);if(sbpState.sort==='sales')return num(b.ventas)-num(a.ventas)||productScore(b)-productScore(a);if(sbpState.sort==='discount')return productDiscount(b)-productDiscount(a);return productScore(b)-productScore(a)||num(b.id)-num(a.id);});return list;}
-function productMarkup(p){var qty=quantities[p.id]||1,main=(Array.isArray(p.imagenes)&&p.imagenes.length?p.imagenes[0]:p.imagen),has=!!main,before=num(p.precioAntes),current=num(p.precio),disc=productDiscount(p),stars=num(p.valoracion);var badges='';if(p.recomendado||p.destacado)badges+='<span class="sbp-product-badge recommended">★ Recomendado</span>';if(num(p.ventas)>0)badges+='<span class="sbp-product-badge hot">🔥 Más vendido</span>';if(productIsNew(p))badges+='<span class="sbp-product-badge new">✦ Nuevo</span>';if(disc>0)badges+='<span class="sbp-product-badge offer">-'+disc.toFixed(0)+'%</span>';var rating=stars>0?'<span class="sbp-rating">'+('★'.repeat(Math.round(stars)))+' '+stars.toFixed(1)+'</span>':'';return '<div class="product-detail-item '+(p.agotado?'sheibis-out':'')+'" data-id="'+safe(p.id)+'"><div class="product-detail-image sheibis-product-clickable" data-product-id="'+safe(p.id)+'" role="button" tabindex="0" aria-label="Ampliar imagen de '+safe(p.nombre)+'" onclick="sheibisOpenProductImage('+Number(p.id)+',0)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();sheibisOpenProductImage('+Number(p.id)+',0)}">'+(disc>0?'<span class="product-discount-badge">-'+disc.toFixed(0)+'%</span>':'')+(has?'<img src="'+safe(main)+'" alt="'+safe(p.nombre)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="icon-placeholder"><i class="fas '+safe(p.icono||'fa-star')+'"></i></span>')+'</div><div class="product-detail-info"><div class="sbp-product-topline"><div class="sbp-badges">'+badges+'</div>'+rating+'</div>'+(p.tienda?'<div style="display:inline-flex;align-items:center;gap:5px;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#E7F6EE;color:#0B6B3A;font:700 .68rem Plus Jakarta Sans,system-ui,sans-serif">Vendido por '+safe(p.tienda)+'</div>':'')+'<div class="product-detail-name">'+safe(p.nombre)+'</div><div class="product-detail-desc">'+safe(p.desc||'')+'</div>'+(disc>0?'<div class="product-price-row"><span class="product-price-before">Q '+before.toFixed(2)+'</span><span class="product-price-current">Q '+current.toFixed(2)+'</span><span class="product-discount-text">Ahorras '+disc.toFixed(0)+'%</span></div>':'<div class="product-price-row"><span class="product-price-current">Q '+current.toFixed(2)+'</span></div>')+(p.agotado?'<div class="sheibis-out-badge" role="status"><span class="so-ic" aria-hidden="true"></span><span class="so-tx"><b>Agotado</b><small>Sin existencias por ahora</small></span></div>':'<div class="product-detail-actions"><div class="qty-control-detail"><button class="qty-btn-detail" onclick="changeQtyDetail('+Number(p.id)+',-1)"><i class="fas fa-minus"></i></button><span class="qty-display-detail" id="qty-detail-'+Number(p.id)+'">'+qty+'</span><button class="qty-btn-detail" onclick="changeQtyDetail('+Number(p.id)+',1)"><i class="fas fa-plus"></i></button></div><button class="btn-add-detail" onclick="addToCartDetail('+Number(p.id)+')"><i class="fas fa-plus"></i> Agregar</button></div>')+'</div></div>';}
+function sbpStockLine_(p){
+  var n=null;
+  try{var inv=JSON.parse(localStorage.getItem('sheibis_inventory_master_v1')||'{}'),r=inv[String(p.id)];if(r&&isFinite(Number(r.stock)))n=Math.max(0,Math.floor(Number(r.stock)))}catch(e){}
+  if(p.agotado)return '<div class="sbp-stock out"><i class="fas fa-box-open"></i> 0 disponibles</div>';
+  if(n===null)return '';
+  if(n<=0)return '<div class="sbp-stock out"><i class="fas fa-box-open"></i> 0 disponibles</div>';
+  if(n<=5)return '<div class="sbp-stock low"><i class="fas fa-bolt"></i> ¡Quedan solo '+n+'!</div>';
+  return '<div class="sbp-stock ok"><i class="fas fa-box"></i> '+n+' disponibles</div>';
+}
+function productMarkup(p){var qty=quantities[p.id]||1,main=(Array.isArray(p.imagenes)&&p.imagenes.length?p.imagenes[0]:p.imagen),has=!!main,before=num(p.precioAntes),current=num(p.precio),disc=productDiscount(p),stars=num(p.valoracion);var badges='';if(p.recomendado||p.destacado)badges+='<span class="sbp-product-badge recommended">★ Recomendado</span>';if(num(p.ventas)>0)badges+='<span class="sbp-product-badge hot">🔥 Más vendido</span>';if(productIsNew(p))badges+='<span class="sbp-product-badge new">✦ Nuevo</span>';if(disc>0)badges+='<span class="sbp-product-badge offer">-'+disc.toFixed(0)+'%</span>';var rating=stars>0?'<span class="sbp-rating">'+('★'.repeat(Math.round(stars)))+' '+stars.toFixed(1)+'</span>':'';return '<div class="product-detail-item '+(p.agotado?'sheibis-out':'')+'" data-id="'+safe(p.id)+'"><div class="product-detail-image sheibis-product-clickable" data-product-id="'+safe(p.id)+'" role="button" tabindex="0" aria-label="Ampliar imagen de '+safe(p.nombre)+'" onclick="sheibisOpenProductImage('+Number(p.id)+',0)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();sheibisOpenProductImage('+Number(p.id)+',0)}">'+(has?'<img src="'+safe(main)+'" alt="'+safe(p.nombre)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="icon-placeholder"><i class="fas '+safe(p.icono||'fa-star')+'"></i></span>')+'</div><div class="product-detail-info"><div class="sbp-product-topline"><div class="sbp-badges">'+badges+'</div>'+rating+'</div>'+(p.tienda?'<div style="display:inline-flex;align-items:center;gap:5px;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#E7F6EE;color:#0B6B3A;font:700 .68rem Plus Jakarta Sans,system-ui,sans-serif">Vendido por '+safe(p.tienda)+'</div>':'')+'<div class="product-detail-name">'+safe(p.nombre)+'</div><div class="product-detail-desc">'+safe(p.desc||'')+'</div>'+(disc>0?'<div class="product-price-row"><span class="product-price-before">Q '+before.toFixed(2)+'</span><span class="product-price-current">Q '+current.toFixed(2)+'</span></div>':'<div class="product-price-row"><span class="product-price-current">Q '+current.toFixed(2)+'</span></div>')+sbpStockLine_(p)+(p.agotado?'<div class="sheibis-out-badge" role="status"><span class="so-ic" aria-hidden="true"></span><span class="so-tx"><b>Agotado</b><small>Sin existencias por ahora</small></span></div>':'<div class="product-detail-actions"><div class="qty-control-detail"><button class="qty-btn-detail" onclick="changeQtyDetail('+Number(p.id)+',-1)"><i class="fas fa-minus"></i></button><span class="qty-display-detail" id="qty-detail-'+Number(p.id)+'">'+qty+'</span><button class="qty-btn-detail" onclick="changeQtyDetail('+Number(p.id)+',1)"><i class="fas fa-plus"></i></button></div><button class="btn-add-detail" onclick="addToCartDetail('+Number(p.id)+')"><i class="fas fa-plus"></i> Agregar</button></div>')+'</div></div>';}
 function renderCategoryProducts(){var cat=getCategories().find(function(c){return String(c.id)===String(sbpState.category)});if(!cat)return;var all=getProducts().filter(function(p){return String(p.categoria)===String(cat.id)}),bounds=priceBounds(all);if(!isFinite(sbpState.max)||sbpState.max>bounds.max)sbpState.max=bounds.max;if(sbpState.min<10)sbpState.min=10;if(sbpState.min>sbpState.max)sbpState.min=10;var list=filterProducts(all);var host=document.getElementById('productList');if(!host)return;var kids=childCats(cat.id),subs=kids.length?subsMarkup(cat,kids):'';if(kids.length&&!all.length){host.innerHTML=subs;return;}var head=''+(cat.descripcion?'<p class="sbp-desc-only">'+safe(cat.descripcion)+'</p>':'')+'<div class="sbp-results">'+(list.length?list.map(productMarkup).join(''):'<div class="sbp-empty"><i class="fas fa-filter"></i><br><strong>Aún no hay productos en este catálogo.</strong></div>')+'</div>';
 host.innerHTML=subs+head;}
 window.SBP={setMode:function(mode){sbpState.mode=mode;renderCategoryProducts()},setSort:function(sort){sbpState.sort=sort;renderCategoryProducts()},setPrice:function(value,which){sbpState.min=10;sbpState.max=Math.max(10,num(value,10));var m=document.getElementById('sbpMaxValue'),all=getProducts().filter(function(p){return String(p.categoria)===String(sbpState.category)}),bd=priceBounds(all);if(m)m.textContent='Q '+sbpState.max.toFixed(0)+(sbpState.max>=bd.max?'+':'');if(window.__sbpRaf)return;window.__sbpRaf=requestAnimationFrame(function(){window.__sbpRaf=0;var list=filterProducts(all),r=document.querySelector('#productList .sbp-results'),c=document.querySelector('.sbp-toolbar-count');if(c)c.innerHTML='Mostrando <b>'+list.length+'</b> de '+all.length;if(r)r.innerHTML=list.length?list.map(productMarkup).join(''):'<div class="sbp-empty"><i class="fas fa-filter"></i><br><strong>No encontramos productos con esos filtros.</strong><br>Prueba ampliando el precio máximo o seleccionando Todos.</div>'})}};
@@ -21964,7 +21973,7 @@ function isAdmin(){return !!(window.SB_ADMIN&&window.SB_ADMIN.adminActive)}
 
 /* ---------- datos compartidos ---------- */
 var D={color:'#111111',grad:false,color2:'#c9a227',angle:90,font:'',weight:700,italic:false,upper:false,size:100,spacing:0,
-  shadow:'none',shadowColor:'#000000',frame:'none',frameColor:'#111111',bgColor:'#ffe066',bw:2,radius:8};
+  shadow:'none',shadowColor:'#000000',frame:'none',frameColor:'#111111',bgColor:'#ffe066',bw:2,radius:8,align:''};
 var cache=lsGet(LSK,{});
 var store={
   styles:unpack(cache.textStyles),
@@ -22122,6 +22131,12 @@ function cssOf(s){
       case 'card':o['background-color']=bg;o['border-radius']=(r+4)+'px';o['padding']='.35em .85em';o['box-shadow']='0 8px 20px rgba(0,0,0,.2)';o['border']='1px solid '+hexA(fc,.25);break;
     }
   }
+  /* Alineación del título: izquierda / centro / derecha (vacío = la que trae el diseño) */
+  var al=s.align;
+  if(al==='left'||al==='center'||al==='right'){
+    o['text-align']=al;
+    if(o['width']==='fit-content'){o['margin-left']=al==='left'?'0':'auto';o['margin-right']=al==='right'?'0':'auto'}
+  }
   return o;
 }
 function cssText(o){return Object.keys(o).map(function(k){return k+':'+o[k]}).join(';')}
@@ -22134,7 +22149,7 @@ function applyEl(el,style){
   el.__sbtsP=[];el.__sbts=sig;
   if(!style)return;
   var o=cssOf(style);
-  if(o['width']==='fit-content'){
+  if(o['width']==='fit-content'&&!style.align){
     var ta='';try{ta=getComputedStyle(el).textAlign}catch(e){}
     if(ta==='center'){o['margin-left']='auto';o['margin-right']='auto'}
     else if(ta==='right'||ta==='end'){o['margin-left']='auto';o['margin-right']='0'}
@@ -22352,6 +22367,7 @@ var TS_HTML=function(){
      '<div class="sbts-ctl">'+
       '<label class="full">Tipo de letra<select data-f="font">'+FONTS.map(function(f){return '<option value="'+esc(f[0])+'">'+esc(f[1])+'</option>'}).join('')+'</select></label>'+
       '<label>Color de la letra<input type="color" data-f="color"></label>'+
+      '<label>Alinear el título<select data-f="align"><option value="">Automática</option><option value="left">⬅ Izquierda</option><option value="center">↔ Centro</option><option value="right">➡ Derecha</option></select></label>'+
       '<label class="chk"><input type="checkbox" data-f="grad"> Letra con degradado</label>'+
       '<label data-grad>Segundo color<input type="color" data-f="color2"></label>'+
       '<label data-grad>Dirección<input type="range" min="0" max="360" step="15" data-f="angle"><em data-o="angle"></em></label>'+
@@ -22440,7 +22456,7 @@ function tsBind(sec){
     var bg=t.closest&&t.closest('#sbtsBgs button');
     if(bg){UI.bg=bg.dataset.b;previewPresets();$$('#sbtsBgs button').forEach(function(b){b.classList.toggle('on',b===bg)});tsPrev();return}
     var pre=t.closest&&t.closest('.sbts-pre');
-    if(pre){UI.cur=clone(PRESETS[+pre.dataset.i].s);if(UI.cur.frame==='none')UI.cur.frame='none';tsSyncCtl();return}
+    if(pre){var keepAl=UI.cur.align;UI.cur=clone(PRESETS[+pre.dataset.i].s);if(keepAl)UI.cur.align=keepAl;if(UI.cur.frame==='none')UI.cur.frame='none';tsSyncCtl();return}
     if(t.id==='sbtsAllVis'){var q=UI.q.trim().toLowerCase();targets().forEach(function(x){if(!q||(x.name+' '+x.sub).toLowerCase().indexOf(q)>=0)UI.sel[x.key]=true});tsRefreshList();tsPrev();return}
     if(t.id==='sbtsNone'){UI.sel={};tsRefreshList();tsPrev();return}
     if(t.id==='sbtsApply')return tsApply(selKeys());
@@ -29232,4 +29248,23 @@ html body #sbqHost .sbq-all:hover{border-color:rgba(255,255,255,.4)!important;co
   html body #sbqHost .sbq-t{border-radius:22px}
 }
 @media(prefers-reduced-motion:reduce){html body #sbqHost .sbq-t::after{display:none}html body #sbqHost .sbq-t:not(.sbq-out):not(.sbq-bump){animation-duration:.01ms!important}}
+</style>
+
+<style id="sbCardFixFinal">
+/* ===== Tarjeta de producto: precio siempre visible + stock, sin descuento repetido ===== */
+html body .product-detail-item .product-price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+html body:not(#cpa):not(#cpb) .product-detail-item .product-price-before{color:#8a8a93!important;-webkit-text-fill-color:#8a8a93!important;text-decoration:line-through;font-size:.95rem;font-weight:700;opacity:1!important}
+/* El precio actual estaba "transparente" por dos estilos que se contradicen: lo dejamos sólido y legible */
+html body:not(#cpa):not(#cpb) .product-detail-item .product-price-current{
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  color:#10272A!important;-webkit-text-fill-color:#10272A!important;opacity:1!important;font-weight:800!important}
+html body:not(#cpa):not(#cpb) .product-detail-item.sheibis-out .product-price-current{
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  color:#3d3d44!important;-webkit-text-fill-color:#3d3d44!important;opacity:1!important}
+html body:not(#cpa):not(#cpb) .product-detail-item.sheibis-out .product-price-before{opacity:1!important}
+html body .product-detail-item .sbp-stock{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:5px 12px;border-radius:999px;font:700 .74rem/1.2 'Plus Jakarta Sans',system-ui,sans-serif;align-self:flex-start}
+html body .product-detail-item .sbp-stock i{font-size:.72rem}
+html body .product-detail-item .sbp-stock.ok{background:#E7F6EE;color:#0B6B3A}
+html body .product-detail-item .sbp-stock.low{background:#FFF1DB;color:#9A5B00}
+html body .product-detail-item .sbp-stock.out{background:#F1F1F3;color:#5f5f68}
 </style>
