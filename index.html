@@ -16504,15 +16504,7 @@ function markCards(){
       if(im){if(nn){if(im.getAttribute('data-alt0')===null)im.setAttribute('data-alt0',im.getAttribute('alt')||'');im.setAttribute('alt','')}
              else if(im.getAttribute('data-alt0')!==null){im.setAttribute('alt',im.getAttribute('data-alt0'));im.removeAttribute('data-alt0')}}
       if(nn)card.setAttribute('aria-label','Abrir catálogo');
-      if(on){
-        var w=card.parentNode;
-        if(!(w&&w.classList&&w.classList.contains('sb-adult-wrap'))){
-          w=document.createElement('div');w.className='sb-adult-wrap';
-          card.parentNode.insertBefore(w,card);w.appendChild(card);
-          var cap=document.createElement('div');cap.className='sb-adult-cap';
-          cap.innerHTML='<b>+18</b><span>Contenido para adultos</span>';
-          w.appendChild(cap)}}
-      else unwrap(card)}})}
+      unwrap(card)}})}
 var obsT=null;
 function watchGrid(){
   var g=document.getElementById('catalogGrid');if(!g||g===obsT||!window.MutationObserver)return;
@@ -27452,6 +27444,8 @@ html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .sbp
 html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card.catalog-card-visible.catalog-only-category .catalog-name{display:flex!important;align-items:center;justify-content:center;align-self:center!important;width:auto!important;max-width:100%;min-height:0!important;box-sizing:border-box!important;margin:14px auto 10px!important;padding:9px 18px!important;border-radius:999px!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere;background:linear-gradient(135deg,#F2D9A0,#B98B3E)!important;color:#10272A!important;-webkit-text-fill-color:#10272A!important;font:800 clamp(.8rem,1.1vw,.98rem)/1.2 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:.8px!important;text-transform:uppercase!important;text-shadow:none!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card.catalog-card-visible.catalog-only-category.sb-adult-card .catalog-name{filter:blur(8px)!important;-webkit-user-select:none;user-select:none}
 html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card.catalog-card-visible.catalog-only-category.sb-noname .catalog-name{display:none!important}
+html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) .catalog-grid .catalog-card.catalog-card-visible.catalog-only-category.sb-adult-card .catalog-image-frame::after{display:none!important;content:none!important}
+.sb-adult-cap,.sb-adult-tag{display:none!important}
 </style>
 </body></html>'}
     function drawPrev(){
