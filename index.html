@@ -29508,3 +29508,14 @@ html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tab
   html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabProducts .sbp-subcats .catalog-grid,html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabProducts .sbp-results{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 }
 </style>
+
+<style id="sbV14MobileCats">
+/* Teléfono: catálogos del inicio más grandes (2 por fila, tarjeta alta) */
+@media(max-width:700px){
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;padding:0 6px!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid ..catalog-card.catalog-card-visible.catalog-only-category{padding:10px!important;border-radius:26px!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid ..catalog-card.catalog-card-visible.catalog-only-category .catalog-image-frame{aspect-ratio:3/4!important;height:auto!important;border-radius:18px!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid ..catalog-card.catalog-card-visible.catalog-only-category .catalog-name{font-size:1.05rem!important;padding:10px 12px!important;margin:12px auto 6px!important}
+  html body:not(#pm):not(#pm2):not(#cpa):not(#cpb):not(#zz):not(#zq):not(#zr) #tabCatalogs .catalog-grid ..catalog-card.catalog-card-visible.catalog-only-category .catalog-open-label{font-size:.82rem!important;padding:9px 14px!important}
+}
+</style>
