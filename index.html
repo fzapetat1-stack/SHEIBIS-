@@ -78,7 +78,10 @@
 </script>
 
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#10272A">
+<meta name="theme-color" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SHEIBIS">
@@ -117,12 +120,12 @@ html.sb-boot.sb-intro-on::before{display:none}
 .sbi-w{position:relative;display:flex;justify-content:center;font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(2.3rem,11.5vw,6rem);letter-spacing:.24em;margin-right:-.24em;overflow:hidden;padding:.05em .1em}
 .sbi-w span{display:inline-block;opacity:0;transform:translate3d(0,60%,0) scale(.9);color:#fff;text-shadow:0 0 28px rgba(255,255,255,.35);animation:sbiLetter 1.4s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes sbiLetter{to{opacity:1;transform:none}}
-.sbi-ln{display:flex;align-items:center;gap:12px;margin:24px auto 18px;width:min(74vw,380px);opacity:0;transform:scaleX(.2);animation:sbiLn 1.5s 3.2s cubic-bezier(.2,.8,.2,1) forwards}
+.sbi-ln{display:flex;align-items:center;gap:12px;margin:24px auto 18px;width:min(74vw,380px);opacity:0;transform:scaleX(.2);animation:sbiLn 1.2s 1.9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes sbiLn{to{opacity:1;transform:none}}
 .sbi-ln i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85))}
 .sbi-ln i:last-child{background:linear-gradient(90deg,rgba(255,255,255,.85),transparent)}
 .sbi-ln b{width:7px;height:7px;background:#fff;transform:rotate(45deg);box-shadow:0 0 14px rgba(255,255,255,.8)}
-.sbi-tag{font-size:clamp(.6rem,2.4vw,.82rem);letter-spacing:.55em;margin-right:-.55em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0;transform:translate3d(0,12px,0);animation:sbiTag 1.3s 3.9s ease forwards}
+.sbi-tag{font-size:clamp(.6rem,2.4vw,.82rem);letter-spacing:.55em;margin-right:-.55em;text-transform:uppercase;color:rgba(255,255,255,.7);opacity:0;transform:translate3d(0,12px,0);animation:sbiTag 1.1s 2.3s ease forwards}
 @keyframes sbiTag{to{opacity:1;transform:none}}
 #sbIntro .sbi-cnt{position:absolute;left:0;right:0;bottom:calc(7vh + env(safe-area-inset-bottom,0px));z-index:4;text-align:center;opacity:0;animation:sbiTag 1s .5s ease forwards}
 .sbi-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.4rem,5vw,2rem);letter-spacing:.12em;font-variant-numeric:tabular-nums}
@@ -133,25 +136,39 @@ html.sb-boot.sb-intro-on::before{display:none}
 #sbIntro .sbi-skip{position:absolute;right:18px;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;font-size:.68rem;letter-spacing:.24em;color:rgba(255,255,255,.5);text-transform:uppercase;opacity:0;animation:sbiTag .8s 1.4s ease forwards;padding:8px 4px}
 @media(prefers-reduced-motion:reduce){.sbi-ring,.sbi-p,.sbi-v,.sbi-h{display:none}.sbi-w span,.sbi-ln,.sbi-tag{animation-delay:0s!important;animation-duration:.4s!important}}
 </style>
+<style id="sb-intro-logo">
+#sbIntro .sbi-logo{display:none;position:relative;margin:0 auto}
+#sbIntro.has-logo .sbi-logo{display:block}
+#sbIntro.has-logo .sbi-w{display:none}
+#sbIntro .sbi-logo img{display:block;width:min(74vw,340px);height:auto;border-radius:22px;background:#000;opacity:0;transform:scale(.82) translateZ(0);filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.7),0 0 70px rgba(255,255,255,.12);animation:sbiLogoIn 1.5s .35s cubic-bezier(.2,.8,.2,1) forwards,sbiLogoFloat 4s 1.9s ease-in-out infinite}
+#sbIntro .sbi-logo::after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sbiShine 1.6s 1.7s ease forwards;pointer-events:none}
+@keyframes sbiLogoIn{to{opacity:1;transform:none;filter:none}}
+@keyframes sbiLogoFloat{50%{transform:translateY(-6px)}}
+@keyframes sbiShine{to{transform:translateX(120%)}}
+#sbIntro.has-logo .sbi-ln{margin-top:30px}
+</style>
+
 <script id="sb-boot-js">
 (function(){
   var h=document.documentElement,seen=false,force=/[?&]intro(=|&|$)/.test(location.search);
   try{seen=sessionStorage.getItem('sb_intro_seen')==='1'}catch(e){}
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var MIN=RM?1500:6400,intro=force||!seen,o=null,loaded=false,minDone=false,gone=false,skip=false,t0=Date.now();
+  var MIN=RM?1200:4400,intro=force||!seen,o=null,loaded=false,minDone=false,gone=false,skip=false,t0=Date.now();
   h.classList.add('sb-boot','sbl-loader');
   if(intro){
     h.classList.add('sb-intro-on');
     o=document.createElement('div');o.id='sbIntro';o.setAttribute('aria-hidden','true');o.style.setProperty('--tot',(MIN/1000-.3)+'s');
-    var L='SHEIBIS'.split('').map(function(c,i){return '<span style="animation-delay:'+(1.2+i*.2)+'s">'+c+'</span>'}).join('');
+    var L='SHEIBIS'.split('').map(function(c,i){return '<span style="animation-delay:'+(.6+i*.13)+'s">'+c+'</span>'}).join('');
     var D='';for(var i=0;i<26;i++){D+='<b class="sbi-p" style="left:'+(6+Math.random()*88)+'%;top:'+(35+Math.random()*60)+'%;--x:'+(Math.round(Math.random()*60-30))+'px;--d:'+(2.6+Math.random()*2.4).toFixed(1)+'s;--t:'+(Math.random()*3).toFixed(1)+'s"></b>'}
     o.innerHTML='<div class="sbi-l"></div><div class="sbi-r"></div><div class="sbi-fx"><div class="sbi-vig"></div><div class="sbi-glow"></div><div class="sbi-ring"></div><div class="sbi-v"></div><div class="sbi-h"></div>'+D+'</div>'+
-      '<div class="sbi-c"><div class="sbi-w">'+L+'</div><div class="sbi-ln"><i></i><b></b><i></i></div><div class="sbi-tag">Belleza · Estilo · Tú</div></div>'+
+      '<div class="sbi-c"><div class="sbi-logo"><img id="sbiLogoImg" alt="SHEIBIS"></div><div class="sbi-w">'+L+'</div><div class="sbi-ln"><i></i><b></b><i></i></div><div class="sbi-tag">Belleza · Estilo · Tú</div><div class="sbi-st" id="sbiSt">Iniciando</div></div>'+
       '<div class="sbi-cnt"><div class="sbi-n"><span id="sbiN">0</span><small>/ 100</small></div><div class="sbi-bar"><i></i></div></div><div class="sbi-skip">Saltar</div>';
     o.classList.add('sbl-loader');[].forEach.call(o.querySelectorAll('*'),function(e){e.classList.add('sbl-loader')}); /* esquiva la regla html.sb-lite * que apaga animaciones */
     h.appendChild(o);
+    (function(){var n=0,t=setInterval(function(){var m=document.getElementById('sbLogoMaster'),i=o.querySelector('#sbiLogoImg');
+      if(m&&m.src&&i){clearInterval(t);i.onload=function(){o.classList.add('has-logo')};i.src=m.src}else if(++n>80)clearInterval(t)},40)})();
     var nEl=o.querySelector('#sbiN'),iv=setInterval(function(){
-      var x=Math.min(1,(Date.now()-t0)/(MIN-300)),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;nEl.textContent=Math.round(e*100);if(x>=1)clearInterval(iv)},70);
+      var x=Math.min(1,(Date.now()-t0)/(MIN-300)),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;nEl.textContent=Math.round(e*100);var st=document.getElementById('sbiSt');if(st)st.textContent=e<.3?'Iniciando':e<.6?'Cargando catálogo':e<.9?'Preparando tu experiencia':'¡Listo!';if(x>=1)clearInterval(iv)},70);
     o.addEventListener('click',function(){skip=true;minDone=true;check()});
     setTimeout(function(){minDone=true;check()},MIN);
   }
@@ -176,8 +193,8 @@ html.sb-boot.sb-intro-on::before{display:none}
 })();
 </script>
 
-    <meta id="sbVp" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <script>(function(){var m=document.getElementById("sbVp");function ap(){try{var s=Math.min(screen.width,screen.height),port=window.matchMedia("(orientation: portrait)").matches;m.setAttribute("content",(s<=600&&port)?"width=490, user-scalable=yes":"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes")}catch(e){}}ap();window.addEventListener("orientationchange",function(){setTimeout(ap,250)})})();</script>
+    <meta id="sbVp" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <script>(function(){var m=document.getElementById("sbVp");function ap(){try{var s=Math.min(screen.width,screen.height),port=window.matchMedia("(orientation: portrait)").matches;m.setAttribute("content",(s<=600&&port)?"width=490, user-scalable=yes, viewport-fit=cover":"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover")}catch(e){}}ap();window.addEventListener("orientationchange",function(){setTimeout(ap,250)})})();</script>
     <title>SHEIBIS · Tienda Oficial</title>
     <!-- Font Awesome 6 Pro -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
@@ -27542,7 +27559,41 @@ function renderPromo(el,force){
       $('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();
       drawSend();
     }
-    function frameDoc(html){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0}img{max-width:100%}</style></head><body>'+html+'</body></html>'}
+    function frameDoc(html){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0}img{max-width:100%}</style></head><body>'+html+'
+<style id="sb-pro-top">
+/* Franja superior NEGRA (barra de estado iPhone/Android) */
+html{background-color:#000!important}
+html body{padding-top:env(safe-area-inset-top,0px)}
+#sbTopBlack{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),2px);background:#000;z-index:2147483647;pointer-events:none}
+/* Intro: estado de carga */
+#sbIntro .sbi-st{margin-top:14px;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55);opacity:0;animation:sbiTag .8s 2.6s ease forwards}
+#sbIntro .sbi-skip{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 16px;backdrop-filter:blur(6px)}
+</style>
+<script>(function(){function m(){var d=document.getElementById('sbTopBlack');if(!d){d=document.createElement('div');d.id='sbTopBlack';(document.body||document.documentElement).appendChild(d)}
+document.querySelectorAll('meta[name="theme-color"]').forEach(function(e){e.setAttribute('content','#000000')})}
+if(document.body)m();else document.addEventListener('DOMContentLoaded',m);window.addEventListener('load',m);setTimeout(m,1500)})();</script>
+
+<style id="sb-login-cool">
+/* LOGIN · versión oscura "cool" (teal profundo + vidrio + dorado) — gana a los diseños anteriores */
+html body:not(#x):not(#y) #authContainer{background:radial-gradient(900px 520px at 50% -10%,rgba(46,125,116,.45),transparent 62%),radial-gradient(700px 480px at 100% 100%,rgba(201,162,92,.14),transparent 60%),#07171a!important}
+html body:not(#x):not(#y) .auth-box{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;-webkit-backdrop-filter:blur(26px) saturate(1.4)!important;backdrop-filter:blur(26px) saturate(1.4)!important;border:1px solid rgba(226,190,120,.35)!important;border-radius:32px!important;box-shadow:0 40px 90px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)!important;color:#fff!important}
+html body:not(#x):not(#y) .auth-box .auth-logo h2,html body:not(#x):not(#y) .auth-box .auth-logo h2 *:not(img){color:#fff!important;letter-spacing:.2em!important;font-weight:800!important}
+html body:not(#x):not(#y) .auth-box .auth-logo p{color:rgba(255,255,255,.6)!important}
+html body:not(#x):not(#y) .auth-box .auth-logo img{box-shadow:0 0 0 1px rgba(226,190,120,.5),0 14px 36px rgba(0,0,0,.6)!important}
+html body:not(#x):not(#y) .auth-tabs{background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+html body:not(#x):not(#y) .auth-tab{color:rgba(255,255,255,.65)!important;background:transparent!important}
+html body:not(#x):not(#y) .auth-tab.active{background:linear-gradient(135deg,#e6c887,#b98a3e)!important;color:#1a1204!important;box-shadow:0 8px 20px rgba(185,138,62,.35)!important}
+html body:not(#x):not(#y) .auth-box .input-group input{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}
+html body:not(#x):not(#y) .auth-box .input-group input::placeholder{color:rgba(255,255,255,.5)!important}
+html body:not(#x):not(#y) .auth-box .input-group input:focus{border-color:#e2be78!important;box-shadow:0 0 0 3px rgba(226,190,120,.18)!important}
+html body:not(#x):not(#y) .auth-box .input-group i{color:rgba(255,255,255,.75)!important}
+html body:not(#x):not(#y) .auth-box .btn-auth{background:linear-gradient(135deg,#e6c887,#b98a3e)!important;color:#1a1204!important;border:0!important;box-shadow:0 14px 30px -8px rgba(185,138,62,.55)!important}
+html body:not(#x):not(#y) .auth-box .link-gold,html body:not(#x):not(#y) .auth-box .auth-links span{color:#f0d9a2!important}
+html body:not(#x):not(#y) .auth-box .auth-divider span{background:transparent!important;color:rgba(255,255,255,.55)!important}
+html body:not(#x):not(#y) .auth-box .auth-divider::before,html body:not(#x):not(#y) .auth-box .auth-divider::after{background:rgba(255,255,255,.15)!important}
+html body:not(#x):not(#y) .auth-box label,html body:not(#x):not(#y) .auth-box .sb-tc label{color:rgba(255,255,255,.8)!important}
+</style>
+</body></html>'}
     function drawPrev(){
       clearTimeout(prevT);
       prevT=setTimeout(function(){
