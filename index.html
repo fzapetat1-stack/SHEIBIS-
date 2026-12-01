@@ -21490,14 +21490,19 @@ body:not(.sb-in-app) #pmFavBtn{display:none!important}
   }
   function openPanel(){build();render();document.getElementById('pmFavOv').classList.add('on');var x=document.querySelector('#pmFavOv .pmf-x');if(x)x.focus()}
   function closePanel(){var ov=document.getElementById('pmFavOv');if(ov)ov.classList.remove('on')}
-  document.addEventListener('keydown',function(e){
+  /* El corazón SOLO marca/desmarca favorito: se intercepta en window (captura)
+     para que ningún otro script de la tarjeta abra el producto. */
+  function isHeart(e){return e.target&&e.target.closest&&e.target.closest('.pmf-heart')}
+  ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend'].forEach(function(t){
+    window.addEventListener(t,function(e){if(isHeart(e))e.stopPropagation()},true);
+  });
+  window.addEventListener('keydown',function(e){
     if(e.key==='Escape')closePanel();
-    var h=e.target&&e.target.closest&&e.target.closest('.pmf-heart');
-    if(h&&(e.key==='Enter'||e.key===' '))e.stopPropagation();
+    if(isHeart(e)&&(e.key==='Enter'||e.key===' '))e.stopPropagation();
   },true);
-  document.addEventListener('click',function(e){
-    var h=e.target&&e.target.closest&&e.target.closest('.pmf-heart');if(!h)return;
-    e.preventDefault();e.stopPropagation();
+  window.addEventListener('click',function(e){
+    var h=isHeart(e);if(!h)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     var card=h.closest('[data-id]'),s=card&&snap(card);if(!s)return;
     var k=idx(s.id);if(k>-1)favs.splice(k,1);else favs.unshift(s);
     save();syncHearts();launcher();
