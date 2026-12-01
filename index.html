@@ -29909,7 +29909,7 @@ html body button,html body input,html body select,html body textarea{font-family
   function close(){el.classList.remove('on');el.setAttribute('aria-hidden','true');document.documentElement.style.overflow=prevOv}
   window.sbOpenGuide=function(){open('view')};
   window.sbOpenTerms=function(onAccept){open('reg',onAccept)};
-  if(!accepted())setTimeout(function(){open('first')},500);
+  /* Los términos ya NO se muestran solos al entrar: solo aparecen al registrarse (casilla del formulario) o desde el menú. */
 })();
 </script>
 <style id="sbTcRegCss">
