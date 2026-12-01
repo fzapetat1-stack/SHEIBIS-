@@ -27628,6 +27628,16 @@ html body:not(#x):not(#y):not(#z):not(#w):not(#v) .auth-box .auth-logo h2,html b
 html body:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .auth-box .auth-logo h2,html body:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .auth-box .auth-logo h2 *:not(img){font-size:2.7rem!important;line-height:1.15!important;margin:2px 0 10px!important}
 </style>
 <style id="sb-intro-fast">#sbIntro .sbi-w span{animation-duration:.8s!important}#sbIntro .sbi-w span:nth-child(1){animation-delay:0.17s!important}#sbIntro .sbi-w span:nth-child(2){animation-delay:0.24s!important}#sbIntro .sbi-w span:nth-child(3){animation-delay:0.31s!important}#sbIntro .sbi-w span:nth-child(4){animation-delay:0.38s!important}#sbIntro .sbi-w span:nth-child(5){animation-delay:0.45s!important}#sbIntro .sbi-w span:nth-child(6){animation-delay:0.52s!important}#sbIntro .sbi-w span:nth-child(7){animation-delay:0.59s!important}#sbIntro .sbi-w span:nth-child(8){animation-delay:0.66s!important}#sbIntro .sbi-ln{animation-delay:.9s!important}#sbIntro .sbi-tag{animation-delay:1.2s!important}#sbIntro .sbi-cnt{animation-delay:.2s!important}</style>
+<style id="sb-intro-cool">
+#sbIntro .sbi-w span,#sbIntro.has-logo .sbi-w span{background:linear-gradient(180deg,#ffffff 0%,#e8e8ee 35%,#8f8f9a 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 18px rgba(255,255,255,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.6));padding:0 .04em}
+#sbIntro .sbi-w,#sbIntro.has-logo .sbi-w{font-size:clamp(3.4rem,16vw,6rem)!important;line-height:1.25!important;position:relative}
+#sbIntro .sbi-w::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);mix-blend-mode:overlay;transform:translateX(-130%);animation:sbiCoolShine 1.6s 1.5s ease forwards;pointer-events:none}
+@keyframes sbiCoolShine{to{transform:translateX(130%)}}
+#sbIntro .sbi-ln b{background:#fff!important;box-shadow:0 0 14px rgba(255,255,255,.8)}
+#sbIntro .sbi-ln i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)!important}
+#sbIntro .sbi-tag{font-family:'Playfair Display',Georgia,serif!important;font-style:italic;font-size:.95rem!important;letter-spacing:.38em!important;text-transform:uppercase;color:rgba(255,255,255,.72)!important;margin-top:18px!important}
+#sbIntro{background:radial-gradient(120% 90% at 50% 42%,#26262c 0%,#0d0d10 52%,#000 100%)!important}
+</style>
 </body></html>'}
     function drawPrev(){
       clearTimeout(prevT);
