@@ -84,6 +84,32 @@
 <meta name="apple-mobile-web-app-title" content="SHEIBIS">
 <link rel="apple-touch-icon" href="icon-192.png">
     <meta charset="UTF-8" />
+<!-- SHEIBIS · ANTI-PARPADEO: oculta todo hasta que la página termine de cargar -->
+<style id="sb-boot-css">
+html.sb-boot{background:#040405!important}
+html.sb-boot body>*:not(#sbIntro){visibility:hidden!important}
+html.sb-boot::before{content:"SHEIBIS";position:fixed;inset:0;z-index:2147483500;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#17171b,#040405 70%);color:#fff;font:500 clamp(1.8rem,9vw,3.4rem)/1 'Cormorant Garamond','Playfair Display',Georgia,serif;letter-spacing:.3em;text-indent:.3em;animation:sbBootP 1.6s ease-in-out infinite;transition:opacity .5s ease}
+html.sb-boot.sb-boot-out::before{opacity:0}
+@keyframes sbBootP{0%,100%{opacity:.35}50%{opacity:1}}
+</style>
+<script id="sb-boot-js">
+(function(){
+  var h=document.documentElement;h.classList.add('sb-boot');
+  var gone=false;
+  function release(){
+    if(gone)return;gone=true;
+    h.classList.add('sb-boot-out');
+    setTimeout(function(){h.classList.remove('sb-boot','sb-boot-out')},520);
+  }
+  function ready(){
+    var f=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1500)})]):Promise.resolve();
+    f.then(function(){requestAnimationFrame(function(){requestAnimationFrame(release)})});
+  }
+  if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
+  setTimeout(release,9000); /* seguro: nunca se queda trabada */
+})();
+</script>
+
     <meta id="sbVp" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <script>(function(){var m=document.getElementById("sbVp");function ap(){try{var s=Math.min(screen.width,screen.height),port=window.matchMedia("(orientation: portrait)").matches;m.setAttribute("content",(s<=600&&port)?"width=490, user-scalable=yes":"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes")}catch(e){}}ap();window.addEventListener("orientationchange",function(){setTimeout(ap,250)})})();</script>
     <title>SHEIBIS · Tienda Oficial</title>
@@ -3777,21 +3803,21 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
     BANNER CORPORATIVO
     ================================================================ -->
     <div class="banner-container show" id="bannerContainer">
-        <div class="banner-box">
-            <div class="banner-text">
-                <h3>✦ SHEIBIS</h3>
-                <p>Regístrate ahora y comienza a acumular puntos para obtener productos exclusivos</p>
-            </div>
-            <div class="banner-buttons">
-                <button class="banner-btn banner-btn-primary" onclick="showAuth('login')">
-                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
-                </button>
-                <button class="banner-btn banner-btn-secondary" onclick="showAuth('register')">
-                    <i class="fas fa-user-plus"></i> Registrarme
-                </button>
-                <button class="banner-btn" style="grid-column:1 / -1; margin-top:0.35rem; border:1px solid rgba(0,0,0,0.15); background:rgba(0,0,0,0.04); color:#111111;" onclick="enterAsGuest()">
-                    <i class="fas fa-user-secret"></i> Ingresar como invitado
-                </button>
+        <div class="sbh">
+            <canvas class="sbh-cv"></canvas>
+            <div class="sbh-spot"></div>
+            <div class="sbh-ring"></div>
+            <div class="sbh-main">
+                <div class="sbh-eye sbh-in" style="--i:0">✦ &nbsp;TIENDA OFICIAL&nbsp; ✦</div>
+                <div class="sbh-t sbh-in" style="--i:1" role="heading" aria-level="1">SHEIBIS</div>
+                <div class="sbh-ln sbh-in" style="--i:2"><i></i><b></b><i></i></div>
+                <p class="sbh-p sbh-in" style="--i:3">Regístrate ahora y comienza a acumular puntos para obtener productos exclusivos</p>
+                <div class="sbh-chips sbh-in" style="--i:4"><span>Acumula puntos</span><span>Productos exclusivos</span><span>Compra fácil</span></div>
+                <div class="sbh-cta sbh-in" style="--i:5">
+                    <button type="button" class="sbh-btn sbh-b1" onclick="showAuth('login')"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</button>
+                    <button type="button" class="sbh-btn sbh-b2" onclick="showAuth('register')"><i class="fas fa-user-plus"></i> Crear mi cuenta</button>
+                </div>
+                <button type="button" class="sbh-guest sbh-in" style="--i:6" onclick="enterAsGuest()">Explorar como invitado <span>→</span></button>
             </div>
         </div>
     </div>
@@ -30135,10 +30161,78 @@ body.sbi-lock{overflow:hidden!important}
     if(done)return;done=true;
     try{sessionStorage.setItem('sb_intro_seen','1')}catch(e){}
     nEl.textContent='100';bEl.style.width='100%';
-    o.classList.add('open');
+    o.classList.add('open');document.body.classList.add('sbh-go');
     setTimeout(function(){cancelAnimationFrame(raf);removeEventListener('resize',size);document.body.classList.remove('sbi-lock');if(o.parentNode)o.parentNode.removeChild(o)},1900);
   }
   o.addEventListener('click',end);
   setTimeout(end,TOTAL);
+})();
+</script>
+<!-- SHEIBIS · PORTADA DE INICIO (hero) -->
+<style id="sb-hero-css">
+html body #bannerContainer.show{display:block!important;position:fixed!important;inset:0!important;z-index:9990!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;overflow:hidden!important;background:#040405!important}
+#bannerContainer .sbh{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:grid;place-items:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 90% at 50% 38%,#1a1a1f 0%,#0a0a0c 55%,#040405 100%);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;--mx:50%;--my:40%}
+#bannerContainer .sbh-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bannerContainer .sbh-spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,255,255,.11),transparent 60%)}
+#bannerContainer .sbh::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 80% at 50% 50%,transparent 45%,rgba(0,0,0,.6))}
+#bannerContainer .sbh-ring{position:absolute;left:50%;top:50%;width:min(86vmin,760px);height:min(86vmin,760px);margin:calc(min(86vmin,760px)/-2) 0 0 calc(min(86vmin,760px)/-2);border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,255,255,.55) 84%,transparent 100%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));opacity:.5;animation:sbhSpin 16s linear infinite}
+@keyframes sbhSpin{to{transform:rotate(360deg)}}
+#bannerContainer .sbh-main{position:relative;z-index:3;width:min(100%,640px);text-align:center;display:flex;flex-direction:column;align-items:center}
+/* entrada escalonada: espera a que la intro abra el telón */
+#bannerContainer .sbh-in{opacity:0;transform:translateY(26px);filter:blur(10px)}
+body.sbh-go #bannerContainer .sbh-in{animation:sbhIn 1.3s calc(.15s + var(--i)*.16s) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sbhIn{to{opacity:1;transform:none;filter:blur(0)}}
+#bannerContainer .sbh-eye{font-size:.72rem;letter-spacing:.5em;margin-right:-.5em;color:rgba(255,255,255,.6);text-transform:uppercase}
+#bannerContainer .sbh-t{margin:14px 0 0;font-family:var(--pm-serif,'Cormorant Garamond','Playfair Display',Georgia,serif);font-weight:500;font-size:clamp(3rem,15vw,7.2rem);line-height:1.05;letter-spacing:.24em;margin-right:-.24em;background:linear-gradient(100deg,#8a8a93 25%,#fff 45%,#e8e8ec 55%,#8a8a93 75%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+body.sbh-go #bannerContainer .sbh-t{animation:sbhIn 1.3s .31s cubic-bezier(.2,.8,.2,1) forwards,sbhShine 7s 1.8s ease-in-out infinite}
+@keyframes sbhShine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+#bannerContainer .sbh-ln{display:flex;align-items:center;gap:12px;width:min(70vw,340px);margin:22px 0 20px}
+#bannerContainer .sbh-ln i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85))}
+#bannerContainer .sbh-ln i:last-child{background:linear-gradient(90deg,rgba(255,255,255,.85),transparent)}
+#bannerContainer .sbh-ln b{width:7px;height:7px;background:#fff;transform:rotate(45deg);box-shadow:0 0 14px rgba(255,255,255,.8)}
+#bannerContainer .sbh-p{margin:0;max-width:470px;font-size:clamp(.92rem,3.6vw,1.08rem);line-height:1.7;color:rgba(255,255,255,.72)}
+#bannerContainer .sbh-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+#bannerContainer .sbh-chips span{padding:8px 15px;border-radius:99px;font-size:.74rem;letter-spacing:.06em;color:rgba(255,255,255,.82);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#bannerContainer .sbh-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px;width:100%}
+html body #bannerContainer .sbh-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:210px;height:56px;padding:0 30px;border-radius:99px!important;font:700 .95rem 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:.04em;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s,border-color .35s!important}
+html body #bannerContainer .sbh-b1{background:#fff!important;color:#0a0a0c!important;border:0!important;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 18px 44px -10px rgba(255,255,255,.35)!important}
+html body #bannerContainer .sbh-b1::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(0,0,0,.14),transparent);transform:skewX(-20deg);animation:sbhBtn 4.5s 2.6s ease-in-out infinite}
+@keyframes sbhBtn{0%{left:-90px}40%,100%{left:130%}}
+html body #bannerContainer .sbh-b2{background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body #bannerContainer .sbh-btn:hover{transform:translateY(-3px) scale(1.02)}
+html body #bannerContainer .sbh-b2:hover{background:rgba(255,255,255,.14)!important;border-color:#fff!important}
+html body #bannerContainer .sbh-btn:active{transform:scale(.97)}
+html body #bannerContainer .sbh-guest{margin-top:26px;background:none!important;border:0!important;box-shadow:none!important;color:rgba(255,255,255,.62)!important;font:600 .85rem 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:.1em;cursor:pointer;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;transition:color .3s,letter-spacing .3s!important}
+html body #bannerContainer .sbh-guest span{display:inline-block;transition:transform .3s}
+html body #bannerContainer .sbh-guest:hover{color:#fff!important;letter-spacing:.14em}
+html body #bannerContainer .sbh-guest:hover span{transform:translateX(5px)}
+html body #bannerContainer :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:520px){html body #bannerContainer .sbh-btn{width:100%;min-width:0}#bannerContainer .sbh-cta{gap:12px}#bannerContainer .sbh-eye{letter-spacing:.34em;margin-right:-.34em}}
+@media(prefers-reduced-motion:reduce){#bannerContainer .sbh-ring,#bannerContainer .sbh-t,html body #bannerContainer .sbh-b1::after{animation:none!important}body.sbh-go #bannerContainer .sbh-in{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script id="sb-hero-js">
+(function(){
+  'use strict';
+  var bc=document.getElementById('bannerContainer');if(!bc)return;
+  var hero=bc.querySelector('.sbh'),cv=bc.querySelector('.sbh-cv');if(!hero||!cv)return;
+  /* si no hay intro (ya la vio), la portada entra de inmediato */
+  if(!document.getElementById('sbIntro'))document.body.classList.add('sbh-go');
+  /* foco de luz que sigue al dedo / mouse */
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+  /* partículas suaves */
+  var cx=cv.getContext('2d'),W=0,H=0,P=[],dpr=Math.min(window.devicePixelRatio||1,2),RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  function mk(){return{x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.6,vx:(Math.random()-.5)*.1,vy:-(.04+Math.random()*.22),a:.2+Math.random()*.6,ph:Math.random()*6.28}}
+  function init(){size();P=[];var n=Math.round(Math.min(80,W*H/16000));for(var i=0;i<n;i++)P.push(mk())}
+  init();addEventListener('resize',init);
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(document.hidden||!bc.classList.contains('show'))return;
+    if(!W||!H)init();
+    cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+      cx.fillStyle='rgba(255,255,255,'+(p.a*(.55+.45*Math.sin(t/700+p.ph)))+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+  }
+  if(!RM)requestAnimationFrame(loop);
 })();
 </script>
