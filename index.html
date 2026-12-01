@@ -28024,7 +28024,7 @@ html body:not(#pm) .sb-ads-row.sb-fila>.sbAdsG[data-st="vertical"]{flex-basis:20
   /* ====== PIE DE PÁGINA · edita aquí tus redes y tu correo ====== */
   var C=window.SB_FOOTER=Object.assign({
     email:'',                       /* ej: 'info@tutienda.com' (si lo dejas vacío no se muestra) */
-    social:{instagram:'',facebook:'',tiktok:'',x:'',youtube:''},   /* pega aquí el enlace completo de cada red */
+    social:{instagram:'',facebook:'https://www.facebook.com/share/14yd1xsCdzR/?mibextid=wwXIfr',tiktok:'',x:'',youtube:''},   /* pega aquí el enlace completo de cada red */
     accent:'#e5282f'
   },window.SB_FOOTER||{});
   var PAGES={
@@ -29945,5 +29945,98 @@ html body button,html body input,html body select,html body textarea{font-family
     if(window.sbOpenTerms)window.sbOpenTerms(function(){box.checked=true;flag(false)});
     else if(window.sbOpenGuide)window.sbOpenGuide();
   });
+})();
+</script>
+<style id="sbV34Clean">
+/* v34 · sin franja inferior · un solo botón de WhatsApp · nada de eso en la pantalla de bienvenida */
+html body #sbBottomNav{display:none!important}
+html body{padding-bottom:0!important}
+html body .sbhm-wa,html body #sbhmWa{display:none!important}
+html body #sbBubble{right:14px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+</style>
+<style id="sbV34Worker">
+/* ===== v34 · Cuenta de trabajador · diseño profesional (negro, verde profundo y dorado) ===== */
+html body #sbRoleChoice,html body #sbWorkerAuth,html body #sbWorkerPerms{background:radial-gradient(1200px 600px at 50% -10%,rgba(217,168,78,.14),transparent 60%),rgba(3,12,13,.92)!important}
+html body .sbw-modal{width:min(720px,96vw)!important;padding:34px!important;border-radius:28px!important;color:#eef5f2!important;
+  background:linear-gradient(160deg,#0f2b2e 0%,#09191b 100%)!important;border:1px solid rgba(242,217,160,.26)!important;
+  box-shadow:0 40px 120px -20px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)!important}
+html body .sbw-kicker{color:#F2D9A0!important;font:800 .62rem 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:.22em!important}
+html body .sbw-head h2{color:#fff!important;font:800 1.7rem/1.15 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:-.01em}
+html body .sbw-head p{color:#a9c2bb!important;font-size:.84rem!important}
+html body .sbw-close{width:40px!important;height:40px!important;border-radius:50%!important;color:#F2D9A0!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(242,217,160,.28)!important;font-size:1.2rem}
+html body .sbw-role{padding:26px 22px!important;border-radius:22px!important;color:#fff!important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(242,217,160,.2)!important}
+html body .sbw-role:hover{border-color:#D9A84E!important;box-shadow:0 22px 50px -18px rgba(217,168,78,.45)!important;transform:translateY(-3px)}
+html body .sbw-role i{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin-bottom:16px!important;font-size:1.35rem!important;color:#10272A!important;background:linear-gradient(135deg,#F2D9A0,#D9A84E)}
+html body .sbw-role h3{color:#fff!important;font-size:1.05rem!important}
+html body .sbw-role p{color:#a9c2bb!important;font-size:.78rem!important}
+html body .sbw-badge{color:#F2D9A0!important;background:rgba(217,168,78,.14)!important;border:1px solid rgba(217,168,78,.4)!important;font:800 .52rem 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:.12em}
+html body .sbw-role-note{color:#a9c2bb!important;background:rgba(217,168,78,.08)!important;border:1px solid rgba(217,168,78,.24)!important;font-size:.76rem!important;border-radius:14px!important}
+html body .sbw-role-note b{color:#F2D9A0}
+html body .sbw-auth-switch{padding:5px!important;border-radius:16px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(242,217,160,.2)!important}
+html body .sbw-auth-switch button{color:#a9c2bb!important;padding:12px!important;border-radius:12px!important;font:800 .84rem 'Plus Jakarta Sans',system-ui,sans-serif!important}
+html body .sbw-auth-switch button.active{color:#10272A!important;background:linear-gradient(135deg,#F2D9A0,#D9A84E)!important;box-shadow:0 10px 22px -10px rgba(217,168,78,.9)}
+html body .sbw-form{gap:14px!important}
+html body .sbw-field label{color:#F2D9A0!important;font:800 .66rem 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:.12em}
+html body .sbw-field input{padding:14px 16px!important;border-radius:14px!important;color:#fff!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.14)!important;font-size:.95rem!important}
+html body .sbw-field input::placeholder{color:#6f8a84}
+html body .sbw-field input:focus{border-color:#D9A84E!important;box-shadow:0 0 0 3px rgba(217,168,78,.22)!important}
+html body .sbw-status{font-size:.8rem!important;color:#a9c2bb!important}
+html body .sbw-status.err{color:#ff8f84!important}html body .sbw-status.ok{color:#8be0b4!important}
+html body .sbw-actions{margin-top:20px!important;gap:10px!important}
+html body .sbw-btn{padding:14px 20px!important;border-radius:14px!important;font:800 .88rem 'Plus Jakarta Sans',system-ui,sans-serif!important;color:#eef5f2!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(242,217,160,.25)!important}
+html body .sbw-btn.primary{flex:1;color:#10272A!important;border:0!important;background:linear-gradient(135deg,#F2D9A0,#D9A84E)!important;box-shadow:0 14px 28px -12px rgba(217,168,78,.9)}
+html body .sbw-btn.muted{color:#cfe0db!important}
+
+/* Tarjeta de cuenta del trabajador (dentro del panel) */
+#sbWorkerCard{display:none}
+body.sbw-worker-session #sbWorkerCard{display:block;margin:0 0 16px}
+.sbwc{position:relative;overflow:hidden;border-radius:22px;padding:20px;color:#eef5f2;
+  background:radial-gradient(500px 220px at 100% 0,rgba(217,168,78,.2),transparent 65%),linear-gradient(160deg,#0f2b2e,#08181a);
+  border:1px solid rgba(242,217,160,.28);box-shadow:0 22px 50px -24px rgba(0,0,0,.8)}
+.sbwc-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sbwc-av{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:800 1.5rem 'Plus Jakarta Sans',system-ui,sans-serif;color:#10272A;background:linear-gradient(135deg,#F2D9A0,#D9A84E);box-shadow:0 12px 26px -10px rgba(217,168,78,.9)}
+.sbwc-id{flex:1;min-width:0}
+.sbwc-role{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:800 .6rem 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.14em;color:#F2D9A0;background:rgba(217,168,78,.14);border:1px solid rgba(217,168,78,.4)}
+.sbwc-name{margin:7px 0 2px;font:800 1.3rem/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;overflow-wrap:anywhere}
+.sbwc-sub{font-size:.8rem;color:#a9c2bb;overflow-wrap:anywhere}
+.sbwc-out{flex:none;border:1px solid rgba(242,217,160,.3);background:rgba(255,255,255,.06);color:#F2D9A0;border-radius:13px;padding:11px 16px;font:800 .8rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.sbwc-out:active{transform:scale(.97)}
+.sbwc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 14px}
+.sbwc-st{padding:12px;border-radius:15px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);text-align:center}
+.sbwc-st b{display:block;font:800 1.15rem 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff}
+.sbwc-st span{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#a9c2bb}
+.sbwc-st.ok b{color:#8be0b4}.sbwc-st.wait b{color:#F2D9A0}
+.sbwc-h{margin:0 0 8px;font:800 .64rem 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2D9A0}
+.sbwc-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sbwc-chip{padding:6px 11px;border-radius:999px;font:700 .7rem 'Plus Jakarta Sans',system-ui,sans-serif}
+.sbwc-chip.on{color:#10272A;background:linear-gradient(135deg,#F2D9A0,#D9A84E)}
+.sbwc-chip.off{color:#7f9a93;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.16);text-decoration:line-through}
+.sbwc-note{margin-top:12px;padding:11px 13px;border-radius:13px;font-size:.76rem;line-height:1.5;color:#F2D9A0;background:rgba(217,168,78,.1);border:1px solid rgba(217,168,78,.3)}
+@media(max-width:560px){.sbwc{padding:16px}.sbwc-out{width:100%}.sbwc-name{font-size:1.1rem}html body .sbw-modal{padding:22px!important}}
+</style>
+<script id="sbV34WorkerJs">
+(function(){
+  var LAB={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+  function labels(){return window.SHEIBIS_ROLES_LABELS||LAB}
+  function ini(n){var p=String(n||'?').trim().split(/\s+/).slice(0,2);return p.map(function(x){return x.charAt(0).toUpperCase()}).join('')||'T'}
+  var last='';
+  function render(){
+    var box=document.querySelector('#sbAdminPanel .sb-box');if(!box)return;
+    var w=window.SHEIBIS_WORKER,host=document.getElementById('sbWorkerCard');
+    if(!document.body.classList.contains('sbw-worker-session')||!w){return}
+    if(!host){host=document.createElement('div');host.id='sbWorkerCard';var head=box.querySelector('.sb-head');if(head&&head.nextSibling)box.insertBefore(host,head.nextSibling);else box.appendChild(host)}
+    var L=labels(),keys=Object.keys(L),p=w.permissions||{},on=keys.filter(function(k){return p[k]===true});
+    var name=w.name||w.username||'Trabajador',pending=!on.length;
+    var html='<div class="sbwc"><div class="sbwc-top"><div class="sbwc-av">'+esc(ini(name))+'</div><div class="sbwc-id"><span class="sbwc-role"><i class="fas fa-user-gear"></i> TRABAJADOR</span><div class="sbwc-name">'+esc(name)+'</div><div class="sbwc-sub">@'+esc(w.username||'')+(w.email?' · '+esc(w.email):'')+'</div></div><button type="button" class="sbwc-out" data-sbwc-out><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button></div>'
+     +'<div class="sbwc-stats"><div class="sbwc-st '+(pending?'wait':'ok')+'"><b>'+(pending?'Pendiente':'Activa')+'</b><span>Cuenta</span></div><div class="sbwc-st"><b>'+on.length+'/'+keys.length+'</b><span>Permisos</span></div><div class="sbwc-st"><b>'+(w.createdAt?new Date(w.createdAt).toLocaleDateString('es-GT',{day:'2-digit',month:'short',year:'numeric'}):'—')+'</b><span>Desde</span></div></div>'
+     +'<h4 class="sbwc-h">Módulos autorizados</h4><div class="sbwc-chips">'+keys.map(function(k){return '<span class="sbwc-chip '+(p[k]===true?'on':'off')+'">'+esc(L[k])+'</span>'}).join('')+'</div>'
+     +(pending?'<div class="sbwc-note"><i class="fas fa-hourglass-half"></i> Tu cuenta está pendiente de aprobación. El administrador debe habilitarte los módulos para que puedas trabajar.</div>':'')+'</div>';
+    if(html!==last||!host.firstChild){host.innerHTML=html;last=html}
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sbwc-out]');if(b&&window.SHEIBIS_ROLES&&SHEIBIS_ROLES.logoutWorker)SHEIBIS_ROLES.logoutWorker()});
+  if(window.MutationObserver)new MutationObserver(function(){last='';render()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  setInterval(function(){if(document.body.classList.contains('sbw-worker-session')&&!document.hidden)render()},4000);
+  setTimeout(render,1200);
 })();
 </script>
