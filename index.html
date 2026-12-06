@@ -961,14 +961,6 @@ html.sb-boot.sb-intro-on::before{display:none}
         .auth-links .link-gold:hover {
             opacity: 1;
         }
-
-        /* ---- Google Sign-In ---- */
-        .sb-google-wrap{display:flex;justify-content:center;margin:0.2rem 0 0.9rem;min-height:44px}
-        .sb-google-or{display:flex;align-items:center;gap:.8rem;margin:.2rem 0 .9rem;color:var(--text-muted);font-size:.6rem;letter-spacing:2px;opacity:.7}
-        .sb-google-or::before,.sb-google-or::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--text-muted),transparent)}
-        .sb-google-fallback{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#3c4043;font:600 .85rem Inter,Arial,sans-serif;cursor:pointer}
-        .sb-google-fallback:disabled{opacity:.6;cursor:wait}
-        .sb-google-fallback svg{width:18px;height:18px}
         .auth-divider {
             display: flex;
             align-items: center;
@@ -4059,8 +4051,6 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
                 <button type="submit" class="btn-auth" id="loginBtn">
                     <i class="fas fa-arrow-right"></i> Iniciar Sesión
                 </button>
-                <div class="sb-google-or"><span>O CON GOOGLE</span></div>
-                <div class="sb-google-wrap" data-sb-google="login"><button type="button" class="sb-google-fallback" onclick="sbGoogleSignIn()"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.2 7-10.3 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continuar con Google</button></div>
                 <div class="auth-divider"><span>O CONTINÚA COMO</span></div>
                 <div class="auth-links">
                     <span onclick="switchAuthTab('register')" class="link-gold">Registrarse</span>
@@ -4092,8 +4082,6 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
                 <button type="submit" class="btn-auth" id="registerBtn">
                     <i class="fas fa-user-plus"></i> Crear Cuenta
                 </button>
-                <div class="sb-google-or"><span>O CON GOOGLE</span></div>
-                <div class="sb-google-wrap" data-sb-google="register"><button type="button" class="sb-google-fallback" onclick="sbGoogleSignIn()"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.2 7-10.3 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continuar con Google</button></div>
                 <div class="auth-divider"><span>O CONTINÚA COMO</span></div>
                 <div class="auth-links">
                     <span onclick="switchAuthTab('login')" class="link-gold">Iniciar Sesión</span>
@@ -4116,6 +4104,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
             <span class="brand-top"><img class="sb-top-logo" alt="SHEIBIS" src="data:image/jpeg;base64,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"></span>
         </div>
         <div class="top-bar-center">
+            <a href="#" class="top-nav-link sbrw-nav" onclick="sbOpenRecompensas(); return false;"><i class="fas fa-gift"></i>RECOMPENSAS</a>
             <a href="#" class="top-nav-link active" onclick="goHome(); return false;">EXPLORAR</a>
             <a href="#" class="top-nav-link" onclick="sbOpenNegocios(); return false;">INICIA TU NEGOCIO</a>
         </div>
@@ -4512,8 +4501,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleClientId: 'PEGA_AQUI_TU_CLIENT_ID.apps.googleusercontent.com',
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbxXb_JRBK0rLgQyHenXi8thX7bzTsMWSsE_B0LyooWeQ0I7_UJoRtzIbc1G5vUDXHHb/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -4995,70 +4983,6 @@ function saveSession() {
             showWelcomeNotification(currentUser.nombre);
             startSheibisTrackingAutoRefresh();
         }
-
-
-        /* ================= GOOGLE SIGN-IN (Google Identity Services) ================= */
-        (function(){
-            let gisReady = false, loading = false;
-            function clientId(){ const v = String(CONFIG.googleClientId||'').trim(); return (!v || v.includes('PEGA_AQUI')) ? '' : v; }
-            function showErr(msg){
-                const loginVisible = document.getElementById('loginForm').classList.contains('active');
-                const el = document.getElementById(loginVisible ? 'loginError' : 'registerError');
-                el.textContent = msg; el.classList.add('show');
-            }
-            async function onCredential(resp){
-                if (!resp || !(resp.credential || resp.accessToken)) return;
-                const loginVisible = document.getElementById('loginForm').classList.contains('active');
-                const tcBox = document.getElementById('registerTerms');
-                const btns = document.querySelectorAll('.sb-google-fallback'); btns.forEach(b=>b.disabled=true);
-                try {
-                    const result = await apiRequest('googleLogin', {
-                        credential: resp.credential || '', accessToken: resp.accessToken || '',
-                        acepto: !loginVisible ? !!(tcBox && tcBox.checked) : undefined,
-                        terminosVersion: window.SB_TERMS_VERSION || '2026-10-31'
-                    });
-                    const user = result.user;
-                    if (!user || !user.id) throw new Error('No se recibió el usuario.');
-                    currentUser = { ...user, isGuest:false, tipoUsuario:'CLIENTE', puntos: Number(user.puntos)||0 };
-                    userPoints = Number(currentUser.puntos)||0;
-                    try { userOrders = JSON.parse(currentUser.orders||'[]'); if(!Array.isArray(userOrders)) userOrders=[]; } catch { userOrders=[]; }
-                    saveSession();
-                    try { document.getElementById('loginForm').reset(); document.getElementById('registerForm').reset(); } catch(_){}
-                    showAuthSuccess();
-                    try { registrarAccesoAutomatico(); } catch(_){}
-                } catch (err) {
-                    showErr('❌ ' + (err.message || 'No se pudo iniciar con Google.'));
-                    console.error('Google login error:', err);
-                } finally { btns.forEach(b=>b.disabled=false); }
-            }
-            let tokenClient = null;
-            function init(){
-                if (!window.google || !google.accounts || !google.accounts.oauth2) return;
-                tokenClient = google.accounts.oauth2.initTokenClient({
-                    client_id: clientId(),
-                    scope: 'openid email profile',
-                    prompt: 'select_account',
-                    callback: function(r){
-                        if (r && r.access_token) onCredential({ accessToken: r.access_token });
-                        else if (r && r.error && r.error !== 'popup_closed') showErr('❌ Google: ' + r.error);
-                    },
-                    error_callback: function(e){ if (e && e.type !== 'popup_closed') showErr('❌ No se pudo abrir Google (' + (e.type||'error') + ').'); }
-                });
-                gisReady = true;
-            }
-            function load(){
-                if (!clientId() || loading) return; loading = true;
-                const sc = document.createElement('script');
-                sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.defer = true;
-                sc.onload = init; document.head.appendChild(sc);
-            }
-            window.sbGoogleSignIn = function(){
-                if (!clientId()) { showErr('⚠️ Falta configurar el Client ID de Google (CONFIG.googleClientId).'); return; }
-                if (gisReady && tokenClient) tokenClient.requestAccessToken({ prompt: 'select_account' });
-                else { load(); showErr('⏳ Cargando Google… intenta de nuevo en un segundo.'); }
-            };
-            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
-        })();
 
         window.handleLogout = function() {
             if(sheibisTrackingTimer) clearInterval(sheibisTrackingTimer);
@@ -6283,7 +6207,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec
+     https://script.google.com/macros/s/AKfycbxXb_JRBK0rLgQyHenXi8thX7bzTsMWSsE_B0LyooWeQ0I7_UJoRtzIbc1G5vUDXHHb/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -14780,7 +14704,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbxXb_JRBK0rLgQyHenXi8thX7bzTsMWSsE_B0LyooWeQ0I7_UJoRtzIbc1G5vUDXHHb/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -17437,7 +17361,7 @@ kbd{font:600 .7rem Plus Jakarta Sans,system-ui,sans-serif;border:1px solid #DADA
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbxXb_JRBK0rLgQyHenXi8thX7bzTsMWSsE_B0LyooWeQ0I7_UJoRtzIbc1G5vUDXHHb/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -18715,6 +18639,381 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)chec
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else setTimeout(check,600);
 })();
 
+</script>
+
+<script id="sb-recompensas">
+/* ===== SHEIBIS · RECOMPENSAS: página completa (mismo estilo que Horarios de atención) ===== */
+(function(){
+if(window.SB_RECOMPENSAS)return;
+var st=document.createElement('style');st.textContent=
+"#sbRewards{position:fixed;inset:0;z-index:2147483400;display:none;overflow-y:auto;overflow-x:hidden;background:#0b0b0d;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}"
++"#sbRewards.on{display:block}#sbRewards *{box-sizing:border-box}"
++"html body #sbRewards .sbrp-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);background:#000;border-bottom:1px solid #1f1f23}"
++"html body #sbRewards .sbrp-top strong{font:800 1.05rem 'Sora','Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#fff}"
++"html body #sbRewards .sbrp-back{padding:10px 16px;border-radius:99px;border:1px solid #38383e;background:#000;color:#fff;font:700 .8rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}"
++"html body #sbRewards .sbrp-wrap{max-width:1280px;margin:0 auto;padding:28px 16px 60px}"
++"html body #sbRewards h1{margin:0 0 20px;font:800 clamp(1.5rem,3.5vw,2.2rem)/1.2 'Sora','Plus Jakarta Sans',sans-serif;color:#fff!important;text-align:left}"
++"html body #sbRewards .sbrp-card{display:grid;grid-template-columns:1.15fr 1fr 1fr;background:#000;color:#fff;border:1px solid #26262b;border-radius:20px;overflow:hidden}"
++"html body #sbRewards .sbrp-col{padding:clamp(20px,2.4vw,30px);min-width:0}"
++"html body #sbRewards .sbrp-col+.sbrp-col{border-left:1px solid #1f1f23}"
++"html body #sbRewards .sbrp-k{display:block;font-size:.62rem;font-weight:800;letter-spacing:.2em;color:#9d9da6;margin:0 0 14px}"
++"html body #sbRewards .sbrp-badge{display:inline-flex;align-items:baseline;gap:10px;padding:12px 24px;border-radius:99px;border:1px solid #2f7a4f;background:#0c1d14;color:#3ddc84;font:800 clamp(1.8rem,3vw,2.6rem)/1 'Sora','Plus Jakarta Sans',sans-serif}"
++"html body #sbRewards .sbrp-badge small{font-size:.9rem;letter-spacing:.1em;opacity:.8}"
++"html body #sbRewards .sbrp-msg{margin:14px 0 20px;font-size:.92rem;line-height:1.55;color:#e4e4e7}"
++"html body #sbRewards .sbrp-cl{font-size:.74rem;font-weight:700;color:#9d9da6;margin:0 0 8px}"
++"html body #sbRewards .sbrp-units{display:flex;gap:8px}"
++"html body #sbRewards .sbrp-unit{flex:1;max-width:100px;text-align:center;background:#0d0d0f;border:1px solid #26262b;border-radius:14px;padding:12px 4px 9px}"
++"html body #sbRewards .sbrp-unit b{display:block;font:800 clamp(1.5rem,2.6vw,2rem)/1 'Sora','Plus Jakarta Sans',sans-serif;color:#fff;font-variant-numeric:tabular-nums}"
++"html body #sbRewards .sbrp-unit span{display:block;margin-top:6px;font-size:.58rem;font-weight:800;letter-spacing:.12em;color:#8d8d96;text-transform:uppercase}"
++"html body #sbRewards .sbrp-bar{height:6px;border-radius:9px;background:#1c1c20;margin:18px 0 8px;overflow:hidden}"
++"html body #sbRewards .sbrp-bar i{display:block;height:100%;width:0;background:#3ddc84;border-radius:9px;transition:width .9s ease}"
++"html body #sbRewards .sbrp-clock{font-size:.74rem;color:#8d8d96}"
++"html body #sbRewards .sbrp-btn{width:100%;margin-top:18px;padding:13px 16px;border-radius:99px;border:1px solid #38383e;background:#000;color:#fff;font:800 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}"
++"html body #sbRewards .sbrp-btn.main{background:#fff;color:#000;border-color:#fff}"
++"html body #sbRewards .sbrp-btn[disabled]{opacity:.4;cursor:default}"
++"html body #sbRewards .sbrp-row{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:11px;font-size:.85rem;line-height:1.5;color:#c9c9d1}"
++"html body #sbRewards .sbrp-row b{color:#fff;font-weight:700}html body #sbRewards .sbrp-row i{color:#3ddc84;margin-top:3px;width:16px;text-align:center}"
++"html body #sbRewards .sbrp-row.hl{background:#141418;box-shadow:inset 3px 0 0 #fff}"
++"html body #sbRewards .sbrp-next{margin-top:20px;border-top:1px solid #1f1f23;padding-top:16px}"
++"html body #sbRewards .sbrp-ev{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:.82rem;color:#e4e4e7}"
++"html body #sbRewards .sbrp-ev em{flex:none;width:62px;text-align:center;font-style:normal;font-weight:800;font-size:.68rem;padding:6px 0;border-radius:9px;background:#17171a;color:#fff;text-transform:uppercase}"
++"html body #sbRewards .sbrp-ev em.m{color:#ff8a65}html body #sbRewards .sbrp-ev em.p{color:#3ddc84}"
++"html body #sbRewards .sbrp-ev small{display:block;color:#8d8d96;font-size:.72rem}"
++"html body #sbRewards .sbrp-empty{font-size:.84rem;color:#8d8d96;padding:6px 0}"
++"html body #sbRewards .sbrp-guest{text-align:center;max-width:420px;margin:0 auto;padding:30px 0}"
++"@media(max-width:1080px){html body #sbRewards .sbrp-card{grid-template-columns:1fr 1fr}html body #sbRewards .sbrp-col:first-child{grid-column:1/-1;border-bottom:1px solid #1f1f23}html body #sbRewards .sbrp-col:nth-child(2){border-left:0}}"
++"@media(max-width:720px){html body #sbRewards .sbrp-card{grid-template-columns:1fr}html body #sbRewards .sbrp-col+.sbrp-col{border-left:0;border-top:1px solid #1f1f23}html body #sbRewards .sbrp-col:first-child{border-bottom:0}}"
++"html body #sbRewards .sbrp-sec{margin-top:26px}"
++"html body #sbRewards .sbrp-sech{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}"
++"html body #sbRewards .sbrp-sech h2{margin:0;font:800 clamp(1.15rem,2.4vw,1.5rem)/1.2 'Sora','Plus Jakarta Sans',sans-serif;color:#fff}"
++"html body #sbRewards .sbrp-sech p{margin:4px 0 0;font-size:.82rem;color:#9d9da6}"
++"html body #sbRewards .sbrp-lock{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.06em;border:1px solid #38383e;color:#c9c9d1;background:#000}"
++"html body #sbRewards .sbrp-lock.ok{border-color:#2f7a4f;color:#3ddc84;background:#0c1d14}"
++"html body #sbRewards .sbrp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}"
++"html body #sbRewards .sbrp-pr{background:#000;border:1px solid #26262b;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}"
++"html body #sbRewards .sbrp-pr:hover{transform:translateY(-4px);border-color:#4a4a52}"
++"html body #sbRewards .sbrp-pr.off{opacity:.55}"
++"html body #sbRewards .sbrp-img{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 30% 20%,#1d1d22,#0d0d0f);display:grid;place-items:center;color:#3a3a42;font-size:2.6rem}"
++"html body #sbRewards .sbrp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
++"html body #sbRewards .sbrp-cost{position:absolute;left:12px;top:12px;z-index:1;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);border:1px solid #3a3a42;font:800 .78rem 'Sora','Plus Jakarta Sans',sans-serif;color:#ffd666}"
++"html body #sbRewards .sbrp-left{position:absolute;right:12px;top:12px;z-index:1;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.78);font-size:.66rem;font-weight:800;color:#c9c9d1}"
++"html body #sbRewards .sbrp-pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}"
++"html body #sbRewards .sbrp-pb h3{margin:0;font:800 1rem/1.25 'Sora','Plus Jakarta Sans',sans-serif;color:#fff}"
++"html body #sbRewards .sbrp-pb p{margin:0;font-size:.8rem;line-height:1.5;color:#9d9da6;flex:1}"
++"html body #sbRewards .sbrp-pb .sbrp-btn{margin-top:10px;padding:11px 14px}"
++"html body #sbRewards .sbrp-mini{height:4px;border-radius:9px;background:#1c1c20;overflow:hidden;margin-top:8px}html body #sbRewards .sbrp-mini i{display:block;height:100%;background:#ffd666;border-radius:9px}"
++"html body #sbRewards .sbrp-cl2{display:grid;gap:8px}"
++"html body #sbRewards .sbrp-claim{display:flex;gap:12px;align-items:center;background:#000;border:1px solid #26262b;border-radius:14px;padding:10px 14px}"
++"html body #sbRewards .sbrp-claim .t{flex:1;min-width:0;font-size:.85rem;color:#fff;font-weight:700}html body #sbRewards .sbrp-claim small{display:block;color:#8d8d96;font-weight:500;font-size:.72rem}"
++"html body #sbRewards .sbrp-st{font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:99px;background:#17171a;color:#ffd666;text-transform:uppercase}"
++"html body #sbRewards .sbrp-st.Entregado{color:#3ddc84}html body #sbRewards .sbrp-st.Cancelado{color:#ff8a65}"
++"html body #sbRewards .sbrp-cf{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}"
++"html body #sbRewards .sbrp-cfb{background:#000;border:1px solid #38383e;border-radius:22px;max-width:380px;width:100%;padding:24px;text-align:center;color:#fff}"
++"html body #sbRewards .sbrp-cfb h3{margin:0 0 8px;font:800 1.15rem 'Sora','Plus Jakarta Sans',sans-serif}html body #sbRewards .sbrp-cfb p{margin:0 0 6px;font-size:.88rem;color:#c9c9d1;line-height:1.5}"
++".sbrw-nav{font-weight:800!important}.sbrw-nav i{margin-right:6px;color:#E3B341}";
+document.head.appendChild(st);
+
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function isUser(){try{return !!(currentUser&&currentUser.id!=null&&!currentUser.isGuest)}catch(e){return false}}
+function cfg(k,d){try{return Number(CONFIG[k])||d}catch(e){return d}}
+function orders(){try{return Array.isArray(userOrders)?userOrders:[]}catch(e){return[]}}
+function fmt(d){try{var x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('es-GT',{day:'2-digit',month:'short'}).replace('.','')}catch(e){return''}}
+
+var ov=document.createElement('div');ov.id='sbRewards';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Recompensas');
+ov.innerHTML='<div class="sbrp-top"><strong>SHEIBIS</strong><button type="button" class="sbrp-back" id="sbrpBack">← Volver a la tienda</button></div><div class="sbrp-wrap"><h1>Recompensas</h1><div id="sbrpIn"></div></div>';
+function mount(){if(!document.body.contains(ov))document.body.appendChild(ov)}
+function close(){ov.classList.remove('on');document.body.style.overflow=''}
+ov.querySelector('#sbrpBack').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+
+function render(){
+  var box=ov.querySelector('#sbrpIn');if(!box)return;
+  if(!isUser()){
+    box.innerHTML='<div class="sbrp-card"><div class="sbrp-col" style="grid-column:1/-1"><div class="sbrp-guest"><span class="sbrp-k" style="text-align:center">RECOMPENSAS SHEIBIS</span><p class="sbrp-msg">Cada compra suma puntos y los puntos se cambian por productos gratis. Inicia sesión o crea tu cuenta para empezar a acumular.</p>'
+      +'<button class="sbrp-btn main" id="sbrpLogin" type="button">Iniciar sesión</button><button class="sbrp-btn" id="sbrpReg" type="button">Crear mi cuenta</button></div></div></div>';
+    box.querySelector('#sbrpLogin').onclick=function(){close();try{showAuth('login')}catch(e){}};
+    box.querySelector('#sbrpReg').onclick=function(){close();try{showAuth('register')}catch(e){}};
+    return}
+  var T=cfg('pointsThreshold',10),maxF=cfg('maxFreeProductsPerOrder',2),p=Number(userPoints)||0,os=orders();
+  var avail=Math.min(Math.floor(p/T),maxF),rest=p%T,pct=(avail>0&&rest===0)?100:Math.round(rest/T*100),need=(rest===0&&avail>0)?0:T-rest;
+  var earned=0,spent=0,redeemed=0;
+  os.forEach(function(o){earned+=parseInt(o.pointsEarned,10)||0;var s=parseInt(o.pointsSpent,10)||0;spent+=s;redeemed+=Math.round(s/T)});
+  var hist=os.slice().reverse().slice(0,10).map(function(o){
+    var e=parseInt(o.pointsEarned,10)||0,s=parseInt(o.pointsSpent,10)||0,n=esc(o.orderNumber||o.orderId||'');
+    return (e?'<div class="sbrp-ev"><em class="p">+'+e+' pts</em><span>Pedido #'+n+'<small>'+esc(fmt(o.date))+'</small></span></div>':'')
+      +(s?'<div class="sbrp-ev"><em class="m">−'+s+' pts</em><span>Canje de producto gratis<small>Pedido #'+n+' · '+esc(fmt(o.date))+'</small></span></div>':'')}).join('');
+  box.innerHTML='<div class="sbrp-card">'
+    +'<div class="sbrp-col"><span class="sbrp-k">TUS PUNTOS</span><div class="sbrp-badge">'+p+'<small>PTS</small></div>'
+    +'<p class="sbrp-msg">'+(avail>0?'¡Tienes <b>'+avail+' producto'+(avail>1?'s':'')+' gratis</b> disponible'+(avail>1?'s':'')+'! Elígelo y agrégalo a tu próximo pedido.':'Te faltan <b>'+need+' puntos</b> para tu próximo producto gratis.')+'</p>'
+    +'<div class="sbrp-cl">Progreso al siguiente premio</div><div class="sbrp-units"><div class="sbrp-unit"><b>'+earned+'</b><span>Ganados</span></div><div class="sbrp-unit"><b>'+redeemed+'</b><span>Canjeados</span></div><div class="sbrp-unit"><b>'+os.length+'</b><span>Pedidos</span></div></div>'
+    +'<div class="sbrp-bar"><i id="sbrpFill" style="width:0"></i></div><div class="sbrp-clock">'+((avail>0&&rest===0)?T:rest)+' de '+T+' puntos</div>'
+    +'<button class="sbrp-btn main" id="sbrpRedeem" type="button"'+(avail>0?'':' disabled')+'>'+(avail>0?'Canjear mi producto gratis':'Aún no tienes premios para canjear')+'</button></div>'
+    +'<div class="sbrp-col"><span class="sbrp-k">CÓMO FUNCIONA</span>'
+    +'<div class="sbrp-row hl"><i class="fas fa-bag-shopping"></i><span>Ganas <b>1 punto</b> por cada producto que compras.</span></div>'
+    +'<div class="sbrp-row"><i class="fas fa-gift"></i><span>Cada <b>'+T+' puntos</b> te dan <b>1 producto gratis</b> (hasta '+maxF+' por pedido).</span></div>'
+    +'<div class="sbrp-row"><i class="fas fa-truck-fast"></i><span>Agrega tu premio al carrito y envía el pedido: los puntos se descuentan al enviarlo.</span></div>'
+    +'<div class="sbrp-next"><span class="sbrp-k">GANA MÁS</span><button class="sbrp-btn" id="sbrpInv" type="button" style="margin-top:0">Invita amigos y gana puntos</button><button class="sbrp-btn" id="sbrpRef" type="button">Actualizar mis puntos</button></div></div>'
+    +'<div class="sbrp-col"><span class="sbrp-k">HISTORIAL DE PUNTOS</span>'+(hist||'<div class="sbrp-empty">Aún no tienes movimientos. ¡Haz tu primer pedido y empieza a sumar!</div>')+'</div></div>';
+  box.insertAdjacentHTML('beforeend','<div class="sbrp-sec" id="sbrpShop"></div>');shop();
+  setTimeout(function(){var f=document.getElementById('sbrpFill');if(f)f.style.width=pct+'%'},60);
+  var r=box.querySelector('#sbrpRedeem');if(r)r.onclick=function(){if(avail>0){close();try{SB_REWARD.open(false)}catch(e){}}};
+  box.querySelector('#sbrpInv').onclick=function(){close();try{window.__sbrNoMenu=true;SBX.openRef()}catch(e){}finally{window.__sbrNoMenu=false}};
+  box.querySelector('#sbrpRef').onclick=function(){var b=this;b.disabled=true;b.textContent='Actualizando...';
+    Promise.resolve().then(function(){return window.refreshPoints&&window.refreshPoints()}).catch(function(){}).then(function(){render()})}}
+
+
+/* ---------- catálogo de premios (los crea el administrador) ---------- */
+var SH={items:null,mine:{},claims:null,min:40,err:''};
+function call(a,pl){return apiRequest(a,pl||{},{timeout:30000})}
+function toast(m,t,i){try{showToast(m,{title:t||'Recompensas',icon:i||'fa-gift',duration:4500})}catch(e){}}
+function loadShop(){
+  var uid=String(currentUser.id);
+  return Promise.all([call('rewardsList',{userId:uid}),call('rewardMyClaims',{userId:uid})]).then(function(r){
+    SH.items=r[0].items||[];SH.mine=r[0].mine||{};SH.min=Number(r[0].minPoints)||40;SH.claims=r[1].items||[];SH.err=''})
+  .catch(function(e){SH.err=(e&&e.message)||'No se pudieron cargar las recompensas.';if(!SH.items)SH.items=[];if(!SH.claims)SH.claims=[]})}
+function shop(){
+  var el=document.getElementById('sbrpShop');if(!el)return;
+  if(!SH.items){el.innerHTML='<div class="sbrp-empty">Cargando recompensas…</div>';loadShop().then(function(){if(ov.classList.contains('on'))shop()});return}
+  var p=Number(userPoints)||0,can=p>=SH.min;
+  var html='<div class="sbrp-sech"><div><h2>Premios para reclamar</h2><p>Reúne '+SH.min+' puntos o más y cámbialos por premios especiales.</p></div>'
+    +'<span class="sbrp-lock'+(can?' ok':'')+'">'+(can?'✓ YA PUEDES RECLAMAR':'🔒 TE FALTAN '+(SH.min-p)+' PTS PARA DESBLOQUEAR')+'</span></div>';
+  if(SH.err)html+='<div class="sbrp-empty" style="margin-bottom:10px">'+esc(SH.err)+'</div>';
+  if(!SH.items.length&&!SH.err)html+='<div class="sbrp-card"><div class="sbrp-col" style="grid-column:1/-1"><div class="sbrp-empty">Pronto habrá premios disponibles. ¡Sigue acumulando puntos!</div></div></div>';
+  else html+='<div class="sbrp-grid">'+SH.items.map(function(r){
+    var out=!r.ilimitado&&r.disponibles<=0,used=Number(SH.mine[r.id])||0,lim=r.limiteUsuario>0&&used>=r.limiteUsuario,short=p<r.puntos,locked=p<SH.min;
+    var label=out?'Agotado':lim?'Ya lo reclamaste':locked?'Desde '+SH.min+' pts':short?'Te faltan '+(r.puntos-p)+' pts':'Reclamar';
+    var dis=out||lim||locked||short;
+    var pct=Math.max(0,Math.min(100,Math.round(p/r.puntos*100)));
+    return '<div class="sbrp-pr'+(out?' off':'')+'"><div class="sbrp-img"><span class="sbrp-cost">★ '+r.puntos+' pts</span>'
+      +(r.ilimitado?'':'<span class="sbrp-left">'+(out?'AGOTADO':'Quedan '+r.disponibles)+'</span>')
+      +'<i class="fas fa-gift"></i>'+(r.imagen?'<img src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div>'
+      +'<div class="sbrp-pb"><h3>'+esc(r.nombre)+'</h3><p>'+esc(r.descripcion)+'</p>'+(dis&&!out&&!lim?'<div class="sbrp-mini"><i style="width:'+pct+'%"></i></div>':'')
+      +'<button class="sbrp-btn'+(dis?'':' main')+'" data-rw="'+esc(r.id)+'" type="button"'+(dis?' disabled':'')+'>'+label+'</button></div></div>'}).join('')+'</div>';
+  if(SH.claims&&SH.claims.length)html+='<div class="sbrp-sech" style="margin-top:26px"><div><h2>Mis reclamos</h2><p>Te avisaremos por WhatsApp o correo cuando tu premio esté listo.</p></div></div><div class="sbrp-cl2">'
+    +SH.claims.slice(0,15).map(function(c){return '<div class="sbrp-claim"><div class="t">'+esc(c.premio)+'<small>'+esc(fmt(c.fecha))+' · −'+c.puntos+' pts'+(c.nota?' · '+esc(c.nota):'')+'</small></div><span class="sbrp-st '+esc(c.estado)+'">'+esc(c.estado)+'</span></div>'}).join('')+'</div>';
+  el.innerHTML=html;
+  Array.prototype.forEach.call(el.querySelectorAll('[data-rw]'),function(b){b.onclick=function(){confirmClaim(b.getAttribute('data-rw'))}})}
+function confirmClaim(id){
+  var r=(SH.items||[]).filter(function(x){return x.id===id})[0];if(!r)return;
+  var d=document.createElement('div');d.className='sbrp-cf';
+  d.innerHTML='<div class="sbrp-cfb"><h3>¿Reclamar este premio?</h3><p><b>'+esc(r.nombre)+'</b></p><p>Se descontarán <b>'+r.puntos+' puntos</b> de tu cuenta ('+(Number(userPoints)||0)+' → '+((Number(userPoints)||0)-r.puntos)+').</p><button class="sbrp-btn main" id="sbrpYes" type="button">Sí, reclamar</button><button class="sbrp-btn" id="sbrpNo" type="button">Cancelar</button></div>';
+  ov.appendChild(d);
+  d.onclick=function(e){if(e.target===d)d.remove()};
+  d.querySelector('#sbrpNo').onclick=function(){d.remove()};
+  d.querySelector('#sbrpYes').onclick=function(){var b=this;b.disabled=true;b.textContent='Reclamando…';
+    call('rewardClaim',{userId:String(currentUser.id),rewardId:id}).then(function(res){
+      try{userPoints=Number(res.pointsAfter)||0;currentUser.puntos=userPoints;saveSession();pointsDisplay.textContent=userPoints;menuUserPoints.textContent='✦ '+userPoints+' puntos'}catch(e){}
+      d.remove();try{SB_REWARD.confetti()}catch(e){}
+      toast('¡Listo! Reclamaste «'+res.premio+'». Te contactaremos para entregártelo.','¡Premio reclamado!','fa-gift');
+      SH.items=null;render()})
+    .catch(function(e){d.remove();toast((e&&e.message)||'No se pudo reclamar.','No se pudo reclamar','fa-circle-exclamation');SH.items=null;render()})}}
+
+function open(){
+  mount();try{var m=document.getElementById('menuPanel');if(m&&m.classList.contains('open'))toggleMenu()}catch(e){}
+  SH.items=null;render();ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0;
+  if(isUser()){try{if(typeof refreshPointsSilently==='function')refreshPointsSilently().then(function(){if(ov.classList.contains('on'))render()}).catch(function(){})}catch(e){}}}
+window.SB_RECOMPENSAS={open:open,close:close};
+window.sbOpenRecompensas=open;
+
+function addMenu(){var p=document.getElementById('menuPanel');if(!p||document.getElementById('sbrwMenu'))return;
+  var a=p.querySelector('.menu-danger-item');if(!a)return;
+  var d=document.createElement('div');d.className='menu-item';d.id='sbrwMenu';d.innerHTML='<i class="fas fa-gift"></i><span>Recompensas</span>';d.onclick=open;a.parentNode.insertBefore(d,a)}
+setInterval(addMenu,1500);addMenu();
+})();
+</script>
+
+<style id="sb-rewards-admin-css">
+.sbrwa{color:#111;font-family:'Plus Jakarta Sans',system-ui,sans-serif}.sbrwa *{box-sizing:border-box}
+.sbrwa-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sbrwa-kpi{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.sbrwa-kpi i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#111;color:#fff;flex:none}
+.sbrwa-kpi b{display:block;font-size:1.5rem;line-height:1}.sbrwa-kpi span{display:block;font-size:.72rem;color:#666;margin-top:3px;font-weight:600}
+.sbrwa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.sbrwa-btn{border:1px solid rgba(17,17,17,.16);background:#fff;color:#111;border-radius:12px;padding:0 16px;height:42px;font:700 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sbrwa-btn:hover{box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}.sbrwa-btn:disabled{opacity:.55;cursor:wait}
+.sbrwa-btn.pri{background:#111;color:#fff;border-color:#111}.sbrwa-btn.danger{color:#b91c1c;border-color:rgba(185,28,28,.35)}.sbrwa-btn.sm{height:34px;padding:0 12px;font-size:.74rem;border-radius:10px}
+.sbrwa-tabs{display:flex;gap:6px;margin-bottom:16px}.sbrwa-tab{border:1px solid rgba(17,17,17,.14);background:#fff;color:#444;border-radius:999px;padding:8px 16px;font:700 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.sbrwa-tab.on{background:#111;color:#fff;border-color:#111}
+.sbrwa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sbrwa-empty{grid-column:1/-1;text-align:center;padding:46px 18px;background:#fff;border:1px dashed rgba(17,17,17,.25);border-radius:20px;color:#555}.sbrwa-empty i{font-size:2.2rem;color:#111;display:block;margin-bottom:10px}
+.sbrwa-card{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -22px rgba(0,0,0,.35)}
+.sbrwa-card.off{opacity:.6}
+.sbrwa-img{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#f1f1f2,#e4e4e7);display:grid;place-items:center;font-size:2.4rem;color:#a1a1aa}.sbrwa-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sbrwa-pts{position:absolute;left:10px;top:10px;z-index:1;background:#111;color:#ffd666;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.78rem}
+.sbrwa-st{position:absolute;right:10px;top:10px;z-index:1;background:#fff;border-radius:99px;padding:5px 10px;font-weight:800;font-size:.66rem;letter-spacing:.06em;color:#15803d}.sbrwa-st.p{color:#b45309}
+.sbrwa-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.sbrwa-b h4{margin:0;font-size:1rem}.sbrwa-b p{margin:0;font-size:.8rem;color:#555;line-height:1.45;flex:1}
+.sbrwa-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;color:#666;font-weight:600;margin-top:4px}
+.sbrwa-act{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sbrwa-list{display:grid;gap:10px}
+.sbrwa-row{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sbrwa-row .th{width:46px;height:46px;border-radius:12px;background:#f1f1f2;overflow:hidden;display:grid;place-items:center;color:#a1a1aa;flex:none}.sbrwa-row .th img{width:100%;height:100%;object-fit:cover}
+.sbrwa-row .t{flex:1 1 200px;min-width:0;font-weight:700;font-size:.88rem}.sbrwa-row .t small{display:block;color:#666;font-weight:500;font-size:.74rem;margin-top:2px;word-break:break-word}
+.sbrwa-chip{font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:99px;background:#fef3c7;color:#b45309;text-transform:uppercase}.sbrwa-chip.Entregado{background:#dcfce7;color:#15803d}.sbrwa-chip.Cancelado{background:#fee2e2;color:#b91c1c}
+.sbrwa-md{position:fixed;inset:0;z-index:2147483300;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px}.sbrwa-md.on{display:flex}
+.sbrwa-box{background:#fff;color:#111;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.sbrwa-box h3{margin:0 0 4px;font-size:1.15rem}.sbrwa-box .sub{margin:0 0 14px;color:#666;font-size:.82rem}
+.sbrwa-box label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:#444;margin:12px 0 5px}
+.sbrwa-box input,.sbrwa-box textarea{width:100%;border:1px solid rgba(17,17,17,.18);border-radius:12px;padding:11px 12px;font:600 .88rem 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111}
+.sbrwa-box textarea{min-height:76px;resize:vertical}.sbrwa-box .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbrwa-box .hint{font-size:.7rem;color:#777;margin-top:4px;font-weight:500}.sbrwa-box .err{color:#b91c1c;font-size:.8rem;min-height:1.2em;margin:10px 0 0;font-weight:700}
+.sbrwa-box .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.sbrwa-prev{margin-top:8px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f1f1f2;display:none}.sbrwa-prev img{width:100%;height:100%;object-fit:cover}
+.sbrwa-sw{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.84rem;font-weight:700}.sbrwa-sw input{width:auto}
+@media(max-width:720px){.sbrwa-kpis{grid-template-columns:repeat(2,1fr)}.sbrwa-box .two{grid-template-columns:1fr}}
+</style>
+<script id="sb-rewards-admin-js">
+(function(){
+'use strict';
+if(window.__sbRewardsAdmin)return;window.__sbRewardsAdmin=true;
+var KEY_SS='sb_age_key',MIN=40;
+var S={items:[],claims:[],tab:'items',loaded:false};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function say(m,t,ic){try{showToast(m,{title:t||'Recompensas',icon:ic||'fa-gift',duration:4200})}catch(e){alert(m)}}
+function getKey(){try{return sessionStorage.getItem(KEY_SS)||''}catch(e){return''}}
+function setKey(k){try{sessionStorage.setItem(KEY_SS,k)}catch(e){}}
+function clearKey(){try{sessionStorage.removeItem(KEY_SS)}catch(e){}}
+function main(){return document.querySelector('#sbAdminPanel .sb-ultra-main')}
+function sec(){return document.getElementById('sbV11Rewards')}
+async function call(a,p){var r=await apiRequest(a,Object.assign({adminKey:getKey()},p||{}),{timeout:45000});if(r&&r.ok===false)throw new Error(r.error||'Error');return r}
+function friendly(e){var m=String(e&&e.message||e||'');
+  if(/autorizado/i.test(m)){clearKey();return 'Contraseña de administrador incorrecta o vencida.'}
+  if(/no reconocida|unknown|acci[oó]n/i.test(m))return 'Tu Apps Script aún no tiene el código de recompensas: pega el archivo actualizado y publica una nueva versión.';
+  return m||'Error inesperado.'}
+function fmt(iso){try{return new Date(iso).toLocaleString('es-GT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+
+/* ---------- ventana modal ---------- */
+var md=null;
+function modal(){if(!md){md=document.createElement('div');md.className='sbrwa-md';md.innerHTML='<div class="sbrwa-box"></div>';md.addEventListener('mousedown',function(e){if(e.target===md)md.classList.remove('on')});document.body.appendChild(md)}return md}
+function closeModal(){if(md)md.classList.remove('on')}
+
+/* ---------- carga ---------- */
+async function load(){
+  try{var r=await call('rewardAdminList');S.items=r.items||[];S.claims=r.claims||[];S.loaded=true;render()}
+  catch(e){var g=document.getElementById('sbrwaBody');if(g)g.innerHTML='<div class="sbrwa-empty"><i class="fas fa-triangle-exclamation"></i>'+esc(friendly(e))+'</div>'}}
+
+function shell(){
+  var s=sec();if(!s)return;
+  s.innerHTML='<div class="sbrwa"><div class="sbrwa-kpis" id="sbrwaKpis"></div>'
+   +'<div class="sbrwa-bar"><button class="sbrwa-btn pri" id="sbrwaNew"><i class="fas fa-plus"></i> Agregar recompensa</button><button class="sbrwa-btn" id="sbrwaRef"><i class="fas fa-rotate"></i> Actualizar</button></div>'
+   +'<div class="sbrwa-tabs"><button class="sbrwa-tab" data-t="items">Premios</button><button class="sbrwa-tab" data-t="claims">Reclamos</button></div><div id="sbrwaBody"></div></div>';
+  s.querySelector('#sbrwaNew').onclick=function(){edit(null)};
+  s.querySelector('#sbrwaRef').onclick=load;
+  Array.prototype.forEach.call(s.querySelectorAll('.sbrwa-tab'),function(b){b.onclick=function(){S.tab=b.dataset.t;render()}})}
+
+function render(){
+  var s=sec();if(!s)return;
+  var act=S.items.filter(function(x){return x.activo}).length,pend=S.claims.filter(function(c){return c.estado==='Pendiente'}).length,ent=S.claims.filter(function(c){return c.estado==='Entregado'}).length;
+  var spent=S.claims.filter(function(c){return c.estado!=='Cancelado'}).reduce(function(a,c){return a+c.puntos},0);
+  var k=s.querySelector('#sbrwaKpis');if(k)k.innerHTML=
+    '<div class="sbrwa-kpi"><i class="fas fa-gift"></i><div><b>'+act+'</b><span>Premios activos</span></div></div>'
+   +'<div class="sbrwa-kpi"><i class="fas fa-hourglass-half"></i><div><b>'+pend+'</b><span>Reclamos pendientes</span></div></div>'
+   +'<div class="sbrwa-kpi"><i class="fas fa-circle-check"></i><div><b>'+ent+'</b><span>Entregados</span></div></div>'
+   +'<div class="sbrwa-kpi"><i class="fas fa-star"></i><div><b>'+spent+'</b><span>Puntos canjeados</span></div></div>';
+  Array.prototype.forEach.call(s.querySelectorAll('.sbrwa-tab'),function(b){b.classList.toggle('on',b.dataset.t===S.tab);if(b.dataset.t==='claims')b.textContent='Reclamos'+(pend?' ('+pend+')':'')});
+  var body=s.querySelector('#sbrwaBody');if(!body)return;
+  if(S.tab==='claims'){
+    body.innerHTML=S.claims.length?'<div class="sbrwa-list">'+S.claims.map(function(c){
+      return '<div class="sbrwa-row"><div class="th">'+(c.imagen?'<img src="'+esc(c.imagen)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'<i class="fas fa-gift"></i>')+'</div>'
+       +'<div class="t">'+esc(c.premio)+'<small>'+esc(c.nombre)+' · '+esc(c.email)+'<br>'+esc(fmt(c.fecha))+' · '+c.puntos+' pts</small></div>'
+       +'<span class="sbrwa-chip '+esc(c.estado)+'">'+esc(c.estado)+'</span>'
+       +(c.estado==='Pendiente'?'<button class="sbrwa-btn sm pri" data-c="'+esc(c.id)+'" data-e="Entregado">Marcar entregado</button><button class="sbrwa-btn sm danger" data-c="'+esc(c.id)+'" data-e="Cancelado">Cancelar y devolver puntos</button>':'')+'</div>'}).join('')+'</div>'
+     :'<div class="sbrwa-grid"><div class="sbrwa-empty"><i class="fas fa-inbox"></i>Aún no hay reclamos.</div></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('[data-c]'),function(b){b.onclick=function(){setClaim(b.dataset.c,b.dataset.e,b)}});return}
+  body.innerHTML='<div class="sbrwa-grid">'+(S.items.length?S.items.map(function(r){
+    return '<div class="sbrwa-card'+(r.activo?'':' off')+'"><div class="sbrwa-img"><span class="sbrwa-pts">★ '+r.puntos+' pts</span><span class="sbrwa-st'+(r.activo?'':' p')+'">'+(r.activo?'ACTIVO':'PAUSADO')+'</span><i class="fas fa-gift"></i>'+(r.imagen?'<img src="'+esc(r.imagen)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div>'
+     +'<div class="sbrwa-b"><h4>'+esc(r.nombre)+'</h4><p>'+esc(r.descripcion)+'</p><div class="sbrwa-meta"><span><i class="fas fa-box"></i> '+(r.ilimitado?'Stock ilimitado':r.disponibles+' de '+r.stock+' disponibles')+'</span><span><i class="fas fa-hand"></i> '+r.reclamados+' reclamados</span>'+(r.limiteUsuario?'<span><i class="fas fa-user"></i> Máx. '+r.limiteUsuario+' por cliente</span>':'')+'</div>'
+     +'<div class="sbrwa-act"><button class="sbrwa-btn sm" data-ed="'+esc(r.id)+'"><i class="fas fa-pen"></i> Editar</button><button class="sbrwa-btn sm" data-tg="'+esc(r.id)+'">'+(r.activo?'Pausar':'Activar')+'</button><button class="sbrwa-btn sm danger" data-del="'+esc(r.id)+'"><i class="fas fa-trash"></i></button></div></div></div>'}).join('')
+   :'<div class="sbrwa-empty"><i class="fas fa-gift"></i>Aún no has creado recompensas.<br>Pulsa «Agregar recompensa» para crear la primera.</div>')+'</div>';
+  Array.prototype.forEach.call(body.querySelectorAll('[data-ed]'),function(b){b.onclick=function(){edit(b.dataset.ed)}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-tg]'),function(b){b.onclick=function(){toggle(b.dataset.tg,b)}});
+  Array.prototype.forEach.call(body.querySelectorAll('[data-del]'),function(b){b.onclick=function(){del(b.dataset.del,b)}})}
+
+async function toggle(id,b){var r=S.items.filter(function(x){return x.id===id})[0];if(!r)return;b.disabled=true;
+  try{await call('rewardAdminToggle',{id:id,activo:!r.activo});say(r.activo?'Recompensa pausada.':'Recompensa activada.');await load()}catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
+async function del(id,b){var r=S.items.filter(function(x){return x.id===id})[0];if(!r||!confirm('¿Eliminar «'+r.nombre+'»? Los reclamos ya hechos se conservan.'))return;b.disabled=true;
+  try{await call('rewardAdminDelete',{id:id});say('Recompensa eliminada.','Recompensas','fa-trash');await load()}catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
+async function setClaim(id,estado,b){
+  if(estado==='Cancelado'&&!confirm('Se cancelará el reclamo y se devolverán los puntos al cliente. ¿Continuar?'))return;
+  b.disabled=true;try{await call('rewardClaimStatus',{id:id,estado:estado});say(estado==='Entregado'?'Marcado como entregado.':'Reclamo cancelado y puntos devueltos.');await load()}catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
+
+/* ---------- imagen: se reduce y comprime para guardarla en la hoja ---------- */
+function shrink(file){return new Promise(function(res,rej){
+  var fr=new FileReader();fr.onerror=function(){rej(new Error('No se pudo leer la imagen.'))};
+  fr.onload=function(){var im=new Image();im.onerror=function(){rej(new Error('Archivo de imagen no válido.'))};
+    im.onload=function(){var q=.82,w=520,out='';
+      for(var tries=0;tries<8;tries++){var sc=Math.min(1,w/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);
+        if(out.length<42000)break;q-=.1;w=Math.round(w*.85)}
+      out.length<48000?res(out):rej(new Error('La imagen es muy pesada. Prueba con otra.'))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+/* ---------- formulario agregar / editar ---------- */
+function edit(id){
+  var r=id?S.items.filter(function(x){return x.id===id})[0]:null;
+  var m=modal(),bx=m.firstChild;
+  bx.innerHTML='<h3>'+(r?'Editar recompensa':'Nueva recompensa')+'</h3><p class="sub">Los clientes con '+MIN+' puntos o más podrán reclamarla.</p>'
+   +'<label>NOMBRE</label><input id="rwN" maxlength="80" placeholder="Ej: Kit de belleza SHEIBIS" value="'+esc(r?r.nombre:'')+'">'
+   +'<label>DESCRIPCIÓN</label><textarea id="rwD" maxlength="600" placeholder="¿Qué incluye este premio?">'+esc(r?r.descripcion:'')+'</textarea>'
+   +'<div class="two"><div><label>COSTO EN PUNTOS</label><input id="rwP" type="number" min="'+MIN+'" step="1" value="'+(r?r.puntos:MIN)+'"><div class="hint">Mínimo '+MIN+' puntos.</div></div>'
+   +'<div><label>STOCK</label><input id="rwS" type="number" min="0" step="1" value="'+(r?r.stock:0)+'"><div class="hint">0 = sin límite.</div></div></div>'
+   +'<div class="two"><div><label>LÍMITE POR CLIENTE</label><input id="rwL" type="number" min="0" step="1" value="'+(r?r.limiteUsuario:0)+'"><div class="hint">0 = sin límite.</div></div>'
+   +'<div><label>ORDEN</label><input id="rwO" type="number" step="1" value="'+(r?r.orden:0)+'"><div class="hint">Menor número aparece primero.</div></div></div>'
+   +'<label>IMAGEN</label><input id="rwF" type="file" accept="image/*"><div class="hint">Sube una foto o pega un enlace (https://…) abajo.</div>'
+   +'<input id="rwU" style="margin-top:8px" placeholder="https://…" value="'+esc(r&&/^https?:/.test(r.imagen)?r.imagen:'')+'">'
+   +'<div class="sbrwa-prev" id="rwPrev"><img alt=""></div>'
+   +'<label class="sbrwa-sw"><input type="checkbox" id="rwA" '+((!r||r.activo)?'checked':'')+'> Visible para los clientes</label>'
+   +'<p class="err" id="rwE"></p><div class="foot"><button class="sbrwa-btn" id="rwC">Cancelar</button><button class="sbrwa-btn pri" id="rwG">'+(r?'Guardar cambios':'Crear recompensa')+'</button></div>';
+  m.classList.add('on');
+  var img=r?r.imagen:'',prev=bx.querySelector('#rwPrev');
+  function showPrev(){if(img){prev.style.display='block';prev.firstChild.src=img}else prev.style.display='none'}showPrev();
+  bx.querySelector('#rwF').onchange=async function(){var f=this.files[0];if(!f)return;try{img=await shrink(f);bx.querySelector('#rwU').value='';showPrev()}catch(e){bx.querySelector('#rwE').textContent=e.message}};
+  bx.querySelector('#rwU').oninput=function(){img=this.value.trim();showPrev()};
+  bx.querySelector('#rwC').onclick=closeModal;
+  bx.querySelector('#rwG').onclick=async function(){
+    var er=bx.querySelector('#rwE');er.textContent='';
+    var nombre=bx.querySelector('#rwN').value.trim(),pts=parseInt(bx.querySelector('#rwP').value,10);
+    if(!nombre){er.textContent='Escribe el nombre.';return}
+    if(!(pts>=MIN)){er.textContent='El costo mínimo es de '+MIN+' puntos.';return}
+    var b=this;b.disabled=true;b.textContent='Guardando…';
+    try{await call('rewardAdminSave',{reward:{id:r?r.id:'',nombre:nombre,descripcion:bx.querySelector('#rwD').value.trim(),puntos:pts,stock:parseInt(bx.querySelector('#rwS').value,10)||0,limiteUsuario:parseInt(bx.querySelector('#rwL').value,10)||0,orden:parseInt(bx.querySelector('#rwO').value,10)||0,imagen:img,activo:bx.querySelector('#rwA').checked}});
+      closeModal();say(r?'Recompensa actualizada.':'Recompensa creada.');await load()}
+    catch(e){er.textContent=friendly(e);b.disabled=false;b.textContent=r?'Guardar cambios':'Crear recompensa'}}}
+
+/* ---------- contraseña + sección en el panel ---------- */
+function ask(err){
+  if(document.body.classList.contains('sbw-worker-session')){say('Esta sección es solo para el administrador.','Recompensas','fa-lock');return}
+  var m=modal(),bx=m.firstChild;
+  bx.innerHTML='<h3>Recompensas</h3><p class="sub">Escribe tu contraseña de administrador para continuar.</p><input type="password" id="rwPw" autocomplete="current-password" placeholder="Contraseña"><p class="err" id="rwPe">'+esc(err||'')+'</p><div class="foot"><button class="sbrwa-btn" id="rwPc">Cancelar</button><button class="sbrwa-btn pri" id="rwPg">Entrar</button></div>';
+  m.classList.add('on');var pw=bx.querySelector('#rwPw'),go=bx.querySelector('#rwPg');setTimeout(function(){pw.focus()},50);
+  bx.querySelector('#rwPc').onclick=closeModal;
+  async function submit(){if(!pw.value)return;go.disabled=true;go.textContent='Verificando…';
+    try{var r=await apiRequest('rewardAdminList',{adminKey:pw.value},{timeout:45000});
+      if(r&&r.ok){setKey(pw.value);closeModal();openSection(r)}else{go.disabled=false;go.textContent='Entrar';bx.querySelector('#rwPe').textContent='Contraseña incorrecta.'}}
+    catch(e){go.disabled=false;go.textContent='Entrar';var mm=friendly(e);bx.querySelector('#rwPe').textContent=/Contraseña/.test(mm)?'Contraseña incorrecta.':mm}}
+  go.onclick=submit;pw.onkeydown=function(e){if(e.key==='Enter')submit()}}
+function hideAll(){var p=document.getElementById('sbAdminPanel');if(!p)return;
+  p.classList.remove('workspace-products','workspace-inventory','workspace-merchandising');
+  p.querySelectorAll('.sb-v11-section').forEach(function(x){x.classList.remove('active');x.style.display='none'});
+  ['sbProductAdminContent','sbInventoryView','sbPrintTools','sbAutomationCenter'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none'})}
+function openSection(first){
+  var m=main();if(!m)return;hideAll();
+  document.querySelectorAll('#sbAdminPanel .sb-ultra-item').forEach(function(b){b.classList.toggle('active',b.hasAttribute('data-sb-rwa'))});
+  var s=sec();if(!s){s=document.createElement('section');s.id='sbV11Rewards';s.className='sb-v11-section';m.appendChild(s)}
+  s.style.display='block';s.classList.add('active');
+  var old=document.getElementById('sbWorkspaceTitle');if(old)old.remove();
+  var d=document.createElement('div');d.id='sbWorkspaceTitle';d.className='sb-workspace-title';
+  d.innerHTML='<div><h1><i class="fas fa-gift" style="margin-right:8px"></i>Recompensas</h1><p>Agrega premios que tus clientes pueden reclamar al juntar '+MIN+' puntos o más.</p></div><div class="sb-workspace-status"><i class="fas fa-lock"></i> ACCESO PROTEGIDO</div>';
+  m.prepend(d);shell();
+  if(first&&first.items){S.items=first.items;S.claims=first.claims||[];S.loaded=true;render()}else load()}
+function entry(){
+  if(document.body.classList.contains('sbw-worker-session')){say('Esta sección es solo para el administrador.','Recompensas','fa-lock');return}
+  if(getKey())openSection(null);else ask()}
+function inject(){
+  var sb=document.getElementById('sbUltraSidebar');if(!sb||sb.querySelector('[data-sb-rwa]'))return;
+  var anchor=sb.querySelector('[data-sb-cup]')||sb.querySelector('[data-sb-auth]')||sb.querySelector('[data-ultra-action="users"]');if(!anchor)return;
+  var b=document.createElement('button');b.type='button';b.className='sb-ultra-item';b.setAttribute('data-sb-rwa','1');
+  b.innerHTML='<i class="fas fa-gift"></i><span><b>Recompensas</b><small style="display:block;color:#555555;font-size:9px">Premios por puntos (desde '+MIN+')</small></span>';
+  b.onclick=entry;anchor.parentNode.insertBefore(b,anchor.nextSibling)}
+setInterval(inject,800);inject();
+})();
 </script>
 
 <script id="sb-negocios-launcher">
@@ -20440,7 +20739,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbxXb_JRBK0rLgQyHenXi8thX7bzTsMWSsE_B0LyooWeQ0I7_UJoRtzIbc1G5vUDXHHb/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -22005,6 +22304,7 @@ html body .btn-add-detail{position:relative;overflow:hidden;border:0!important;b
  function toast(m,t,ic){try{showToast(m,{title:t||'SHEIBIS',icon:ic||'fa-circle-check',duration:5500})}catch(e){alert(m)}}
  function call(a,p){return apiRequest(a,p||{},{timeout:25000})}
  function sub(){var s=0;try{cart.forEach(function(i){if(!i.gratis)s+=Number(i.precio||0)*Number(i.cantidad||0)})}catch(e){}return s}
+ SBX.openRef=function(){openRef()};
  SBX.disc=function(){var c=SBX.coupon;if(!c)return 0;var s=sub();if(s<c.minimo||s<=0)return 0;return Math.max(0,Math.min(s,Math.round((c.tipo==='porcentaje'?s*c.valor/100:c.valor)*100)/100))};
  SBX.clearCoupon=function(){SBX.coupon=null;var i=$('#sbxCpIn');if(i){i.value='';i.disabled=false}var b=$('#sbxCpBtn');if(b)b.textContent='Aplicar';SBX.refresh()};
  SBX.refresh=function(){var st=$('#sbxCpStatus');if(!st)return;var c=SBX.coupon,t=$('#cartTotal');
@@ -22022,7 +22322,7 @@ html body .btn-add-detail{position:relative;overflow:hidden;border:0!important;b
  /* MODAL */
  function modal(html){var m=$('#sbxMd');if(!m){m=document.createElement('div');m.id='sbxMd';m.onclick=function(e){if(e.target===m)m.classList.remove('on')};document.body.appendChild(m)}m.innerHTML='<div class="sbref-card" role="dialog" aria-modal="true" aria-label="Invita y gana"><button type="button" class="sbref-close" aria-label="Cerrar" onclick="document.getElementById(\'sbxMd\').classList.remove(\'on\')"><i class="fas fa-xmark"></i></button>'+html+'</div>';m.classList.add('on')}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function openRef(){var u=user();try{toggleMenu()}catch(e){}if(!u)return toast('Inicia sesión para invitar amigos y ganar puntos.','Cuenta requerida','fa-user-lock');
+ function openRef(){var u=user();try{if(!window.__sbrNoMenu)toggleMenu()}catch(e){}if(!u)return toast('Inicia sesión para invitar amigos y ganar puntos.','Cuenta requerida','fa-user-lock');
   call('referralInfo',{userId:u.id}).then(function(r){var link=location.href.split(/[?#]/)[0]+'?ref='+r.code,msg='¡Te invito a SHEIBIS! Usa mi código '+r.code+' y ganamos '+r.bonus+' puntos cada uno cuando hagas tu primera compra: '+link;
    modal('<div class="sbref-ico"><i class="fas fa-gift"></i></div><h3 class="sbref-title">Invita y gana</h3><p class="sbref-sub">Tú y tu amigo ganan <b>'+r.bonus+' puntos</b> cuando él haga su primera compra.</p>'
    +'<div class="sbref-label">Tu código</div><button type="button" class="sbref-code" id="sbxRc" title="Toca para copiar"><span>'+esc(r.code)+'</span><i class="fas fa-copy"></i></button>'
