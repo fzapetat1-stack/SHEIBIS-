@@ -4338,19 +4338,6 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
                 <div class="points-earn"><i class="fas fa-star"></i> Puntos a ganar: <span id="pointsToEarn">0</span></div>
                 <div class="points-total">Total: <span id="pointsTotalAfter">0</span></div>
             </div>
-            <div class="progress-container">
-                <div class="progress-info">
-                    <span class="progress-label">🏆 Progreso hacia <span>10 pts</span></span>
-                    <span class="progress-label" id="progressText">0%</span>
-                </div>
-                <div class="progress-bar-track">
-                    <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
-                </div>
-                <div style="display:flex; justify-content:space-between; margin-top:4px;">
-                    <span class="progress-badge" id="progressBadge">⚡ 0 pts</span>
-                    <span class="progress-badge" id="progressReward">✦ 10 pts → Producto Gratis</span>
-                </div>
-            </div>
         </div>
         <div class="cart-total">Total: Q<span id="cartTotal">0.00</span></div>
         <div class="cart-actions">
@@ -4506,9 +4493,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
             splashDelay: 250,
-            pointsThreshold: 10,
             minPriceForPoints: 60,
-            maxFreeProductsPerOrder: 2,
         };
 
         // ================================================================
@@ -4591,10 +4576,6 @@ var PRODUCTOS = window.PRODUCTOS = [
         const userAvatar = $('#userAvatar');
         const pointsToEarn = $('#pointsToEarn');
         const pointsTotalAfter = $('#pointsTotalAfter');
-        const progressFill = $('#progressFill');
-        const progressText = $('#progressText');
-        const progressBadge = $('#progressBadge');
-        const progressReward = $('#progressReward');
         const toastNotification = $('#toastNotification');
         const toastMessage = $('#toastMessage');
         const loginError = $('#loginError');
@@ -7040,41 +7021,6 @@ function renderCatalogos() {
             return { points: totalItems, totalItems: totalItems };
         }
 
-        function calculateFreeProducts(points) {
-            const freeProducts = Math.floor(points / CONFIG.pointsThreshold);
-            return Math.min(freeProducts, CONFIG.maxFreeProductsPerOrder);
-        }
-
-        function updateProgressBar(currentPoints, pointsToAdd = 0) {
-            const totalPoints = currentPoints + pointsToAdd;
-            const threshold = CONFIG.pointsThreshold;
-            const progress = Math.min((totalPoints % threshold) / threshold * 100, 100);
-            const freeProducts = calculateFreeProducts(totalPoints);
-
-            progressFill.style.width = progress + '%';
-            progressText.textContent = Math.round(progress) + '%';
-
-            if (totalPoints % threshold === 0 && totalPoints > 0) {
-                progressBadge.textContent = `🏆 ${totalPoints} pts - ¡Recompensa lista!`;
-                progressBadge.classList.add('complete');
-                progressFill.classList.add('complete');
-            } else {
-                progressBadge.textContent = `⚡ ${totalPoints} pts`;
-                progressBadge.classList.remove('complete');
-                progressFill.classList.remove('complete');
-            }
-
-            if (freeProducts > 0) {
-                progressReward.textContent = `✦ ${freeProducts} producto${freeProducts > 1 ? 's' : ''} gratis`;
-                progressReward.style.color = '#22c55e';
-                progressReward.style.borderColor = 'rgba(34,197,94,0.2)';
-            } else {
-                const next = threshold - (totalPoints % threshold);
-                progressReward.textContent = `🎯 ${next} pts para producto gratis`;
-                progressReward.style.color = 'var(--gold)';
-                progressReward.style.borderColor = 'var(--border-gold)';
-            }
-        }
 
         // ================================================================
         // 15. SOLICITAR APROBACIÓN — WHATSAPP
@@ -7083,18 +7029,17 @@ function renderCatalogos() {
   if(!currentUser||currentUser.isGuest===true){showToast('Como INVITADO puedes explorar y usar el carrito. Para realizar un pedido debes crear una cuenta.',{title:'Cuenta requerida',icon:'fa-user-lock',duration:5500});showAuth('login');return;}
   if(!Array.isArray(cart)||!cart.length){showToast('Tu carrito está vacío.',{title:'Carrito vacío',icon:'fa-cart-shopping',duration:3500});return;}
   const btn=document.querySelector('.btn-whatsapp');if(btn&&btn.disabled)return;
-  const orderItems=cart.map(function(i){return{id:String(i.gratis&&i.realId!=null?i.realId:i.id),nombre:String(i.nombre||''),cantidad:Math.floor(Number(i.cantidad||0)),precio:Number(i.precio||0),gratis:!!i.gratis};}).filter(function(i){return i.id&&i.cantidad>0;});
-  const freeIds=[];orderItems.forEach(function(i){if(i.gratis)for(let n=0;n<i.cantidad;n++)freeIds.push(i.id);});const freeK=freeIds.length;
+  const orderItems=cart.map(function(i){return{id:String(i.id),nombre:String(i.nombre||''),cantidad:Math.floor(Number(i.cantidad||0)),precio:Number(i.precio||0)};}).filter(function(i){return i.id&&i.cantidad>0;});
   if(!orderItems.length){showToast('La cantidad del pedido no es válida.',{title:'Carrito inválido',icon:'fa-circle-exclamation',duration:5000});return;}
   const subtotal0=orderItems.reduce(function(s,i){return s+i.precio*i.cantidad;},0), total=Math.max(0,subtotal0-((window.SBX&&SBX.coupon)?SBX.disc():0)), points=calculatePointsForOrder(orderItems).points, now=new Date();
   const orderId='SHE-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
-  const before=Number(userPoints)||0, after=before-freeK*CONFIG.pointsThreshold+points, paymentEl=document.getElementById('cartPaymentMethod'), paymentMethod=paymentEl?String(paymentEl.value||'Efectivo'):'Efectivo';
-  const details=orderItems.map(function(i,n){return `  ${n+1}. ${i.nombre} x${i.cantidad} → ${i.gratis?'🎁 GRATIS (canje de puntos)':'Q'+(i.precio*i.cantidad).toFixed(2)}`;}).join('\n');
-  const message=`🛍️ *SOLICITUD DE PEDIDO - SHEIBIS* 🛍️\n────────────────────\n📋 *Cliente:* ${currentUser.nombre}\n🆔 *Pedido:* ${orderId}\n📅 *Fecha:* ${now.toLocaleString('es-GT')}\n────────────────────\n📦 *Detalle del Pedido*\n${details}\n────────────────────\n💰 *TOTAL: Q${total.toFixed(2)}*\n💳 *Método de Pago:* ${paymentMethod}\n⭐ *Puntos generados:* ${points} pts (pendientes de aprobación)${freeK?`\n🎁 *Canje:* ${freeK} producto(s) gratis (-${freeK*CONFIG.pointsThreshold} pts)`:''}\n────────────────────`;
+  const before=Number(userPoints)||0, after=before+points, paymentEl=document.getElementById('cartPaymentMethod'), paymentMethod=paymentEl?String(paymentEl.value||'Efectivo'):'Efectivo';
+  const details=orderItems.map(function(i,n){return `  ${n+1}. ${i.nombre} x${i.cantidad} → Q${(i.precio*i.cantidad).toFixed(2)}`;}).join('\n');
+  const message=`🛍️ *SOLICITUD DE PEDIDO - SHEIBIS* 🛍️\n────────────────────\n📋 *Cliente:* ${currentUser.nombre}\n🆔 *Pedido:* ${orderId}\n📅 *Fecha:* ${now.toLocaleString('es-GT')}\n────────────────────\n📦 *Detalle del Pedido*\n${details}\n────────────────────\n💰 *TOTAL: Q${total.toFixed(2)}*\n💳 *Método de Pago:* ${paymentMethod}\n⭐ *Puntos generados:* ${points} pts (pendientes de aprobación)\n────────────────────`;
   /* WhatsApp Business: se abre al instante, sin esperas ni redirecciones intermedias */
   /* SHEIBIS FIX: WhatsApp se abre más abajo, después de guardar el pedido y vaciar el carrito */
   const original=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.dataset.originalText=original;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Registrando pedido...';}
-  const orderData={orderId:orderId,orderNumber:orderId,userId:currentUser.id,nombre:currentUser.nombre||'',email:currentUser.email||'',date:now.toISOString(),total:total.toFixed(2),items:orderItems,itemsText:details,detalles:details,metodoPago:paymentMethod,status:'Pedido recibido',estadoPaquete:1,pointsEarned:points,pointsBefore:before,pointsAfter:after,reward:freeK?{ids:freeIds}:undefined,pointsSpent:freeK*CONFIG.pointsThreshold};
+  const orderData={orderId:orderId,orderNumber:orderId,userId:currentUser.id,nombre:currentUser.nombre||'',email:currentUser.email||'',date:now.toISOString(),total:total.toFixed(2),items:orderItems,itemsText:details,detalles:details,metodoPago:paymentMethod,status:'Pedido recibido',estadoPaquete:1,pointsEarned:points,pointsBefore:before,pointsAfter:after};
   /* SHEIBIS FIX: guardar pedido pendiente + vaciar carrito al instante + abrir WhatsApp */
   const __pend=Object.assign({},orderData,(window.SBX&&SBX.coupon&&SBX.disc()>0)?{cupon:SBX.coupon.code}:{});
   try{localStorage.setItem('sheibis_pending_order_v1',JSON.stringify({order:__pend,t:Date.now()}));}catch(_){}
@@ -7110,7 +7055,6 @@ function renderCatalogos() {
     userOrders=[...(Array.isArray(userOrders)?userOrders:[]),orderData];currentUser.orders=JSON.stringify(userOrders);currentUser.totalOrders=Number(currentUser.totalOrders||0)+1;currentUser.puntos=finalPoints;currentUser.estadoPaquete='1';userPoints=finalPoints;
     try{await apiRequest('updateUser',{id:currentUser.id,fields:{orders:JSON.stringify(userOrders),totalOrders:Number(currentUser.totalOrders||0),puntos:finalPoints,estadoPaquete:1}},{timeout:15000});}catch(e){console.warn('SHEIBIS: perfil pendiente',e);}
     saveSession();menuBadgeOrders.textContent=userOrders.length;menuUserPoints.textContent=`✦ ${userPoints} puntos`;pointsDisplay.textContent=userPoints;cart=[];if(window.SBX)SBX.clearCoupon();updateCartUI();cartEl.classList.remove('active');showToast(`Pedido ${orderId} registrado correctamente.${finalEarned>0?' Tus '+finalEarned+' puntos quedan PENDIENTES hasta que el administrador verifique tu compra.':''}`,{title:'Compra confirmada',icon:'fa-circle-check',duration:6000});try{(result&&result.soldItems||[]).forEach(function(s){if(Number(s.stockAfter)<=0)showToast('"'+(s.nombre||'Un producto')+'" se acaba de AGOTAR.',{title:'Producto agotado',icon:'fa-box-open',duration:6500});});}catch(_){}
-    if(freeK){setTimeout(function(){location.reload();},2800);}
   }catch(error){
     console.error('SHEIBIS · Error en Solicitar Aprobación:',error);
     try{localStorage.removeItem('sheibis_pending_order_v1');}catch(_){}
@@ -7136,16 +7080,15 @@ function renderCatalogos() {
                     `;
                 pointsToEarn.textContent = '0';
                 pointsTotalAfter.textContent = userPoints;
-                updateProgressBar(userPoints);
             } else {
                 cartItemsEl.innerHTML = cart.map(item => {
                     total += item.precio * item.cantidad;
                     count += item.cantidad;
                     return `
                             <div class="cart-item">
-                                <div class="item-name">${item.gratis&&(item.imagen||(item.imagenes&&item.imagenes[0]))?'<img class="sbr-thumb" src="'+(item.imagen||item.imagenes[0])+'" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':''}${item.nombre} x${item.cantidad}${item.gratis?'<span class="sbr-tag">GRATIS</span>':''}</div>
+                                <div class="item-name">${item.nombre} x${item.cantidad}</div>
                                 <div>
-                                    <span class="item-price">${item.gratis?'GRATIS':'Q'+(item.precio * item.cantidad).toFixed(2)}</span>
+                                    <span class="item-price">Q${(item.precio * item.cantidad).toFixed(2)}</span>
                                     <button class="item-remove" onclick="removeFromCart(${item.id},'${item.varianteId||''}')"><i class="fas fa-times"></i></button>
                                 </div>
                             </div>
@@ -7153,9 +7096,7 @@ function renderCatalogos() {
                 }).join('');
                 const { points } = calculatePointsForOrder(cart);
                 pointsToEarn.textContent = points;
-                const freeK = cart.filter(function(x){return x&&x.gratis;}).length;
-                pointsTotalAfter.textContent = Math.max(0, userPoints + points - freeK * CONFIG.pointsThreshold);
-                updateProgressBar(userPoints, points);
+                pointsTotalAfter.textContent = userPoints + points;
             }
             cartTotalEl.textContent = total.toFixed(2);
             cartCountEl.textContent = count;
@@ -18495,377 +18436,318 @@ window.gxIc=ic;
 
 <\/script></body></html>
 </script>
-<script id="sb-reward-js">
-/* ===== SHEIBIS · CANJE DE PUNTOS: confeti + producto GRATIS =====
-   Al llegar a 10 puntos (y a cada múltiplo de 10): confeti y ventana con productos GRATIS
-   de precio parecido al promedio de lo que el cliente ya compró (el servidor lo valida).
-   Al enviar el pedido con un producto gratis, la página se reinicia y vuelve a mostrar precios. */
-(function(){
-if(window.SB_REWARD)return;
-var R=window.SB_REWARD={info:null,loading:null};
-var STEP=10;
-function uid(){try{return(currentUser&&currentUser.id!=null&&currentUser.isGuest!==true)?String(currentUser.id):''}catch(e){return''}}
-function pts(){try{return Number(userPoints)||0}catch(e){return 0}}
-function maxFree(){try{return Number(CONFIG.maxFreeProductsPerOrder)||2}catch(e){return 2}}
-function kAvail(){return Math.min(Math.floor(pts()/STEP),maxFree())}
-function inCart(){try{return cart.filter(function(i){return i&&i.gratis})}catch(e){return[]}}
-function q2(n){return'Q'+(Number(n)||0).toFixed(2)}
-function imgOf(p){var u=String((Array.isArray(p.imagenes)&&p.imagenes.length?p.imagenes[0]:p.imagen)||'').trim();if(!u)return'';
-  u=u.replace(/^\/\//,'https://').replace(/^http:\/\//i,'https://');
-  var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/);if(m)return'https://lh3.googleusercontent.com/d/'+m[1]+'=w800';return u}
-function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function toast(m,t,i){try{showToast(m,{title:t||'Puntos SHEIBIS',icon:i||'fa-gift',duration:5000})}catch(e){}}
-
-/* ---------- estilos ---------- */
-var st=document.createElement('style');st.textContent=
-'.sbr-ov{position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(3px)}'
-+'.sbr-box{background:#fff;color:#111;border-radius:24px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:inherit;animation:sbrPop .45s cubic-bezier(.2,1.25,.3,1)}'
-+'@keyframes sbrPop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}'
-+'.sbr-hd{text-align:center}.sbr-ic{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:1.6rem}'
-+'.sbr-hd h2{margin:0 0 6px;font-size:1.35rem}.sbr-hd p{margin:0;color:#555;font-size:.9rem;line-height:1.5}'
-+'.sbr-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 10px}'
-+'.sbr-c{position:relative;border:1.5px solid #E4E4E4;border-radius:16px;padding:14px 12px;text-align:center;background:#FAFAFA}'
-+'.sbr-c.on{border-color:#15803D;background:#F0FBF4}.sbr-c i.pi{font-size:1.5rem;color:#555;margin-bottom:6px;display:block}'
-+'.sbr-n{font-weight:700;font-size:.85rem;line-height:1.25;min-height:2.5em}'
-+'.sbr-free{display:inline-block;margin:8px 0 2px;background:#15803D;color:#fff;font-weight:900;letter-spacing:.12em;font-size:.82rem;padding:5px 14px;border-radius:999px}'
-+'.sbr-old{display:block;color:#888;text-decoration:line-through;font-size:.78rem;margin-bottom:8px}'
-+'.sbr-b{width:100%;border:0;border-radius:12px;padding:10px;font:800 .8rem inherit;background:#111;color:#fff;cursor:pointer}.sbr-b:disabled{background:#BBB;cursor:default}'
-+'.sbr-b.ghost{background:#fff;color:#111;border:1.5px solid #DDD}.sbr-row{display:flex;gap:8px;margin-top:10px}.sbr-row .sbr-b{flex:1}'
-+'.sbr-note{font-size:.74rem;color:#777;text-align:center;margin-top:10px;line-height:1.45}'
-+'.sbr-pill{position:fixed;left:14px;bottom:92px;z-index:2147483000;display:none;align-items:center;gap:8px;border:0;border-radius:999px;background:#15803D;color:#fff;font:800 .8rem inherit;padding:11px 16px;box-shadow:0 10px 28px rgba(21,128,61,.45);cursor:pointer;animation:sbrPulse 2s infinite}'
-+'@keyframes sbrPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}'
-+'.sbr-cartbtn{display:none;width:100%;margin:8px 0;border:1.5px dashed #15803D;background:#F0FBF4;color:#14672F;border-radius:12px;padding:10px;font:800 .78rem inherit;cursor:pointer}'
-+'.item-name .sbr-tag{display:inline-block;margin-left:6px;background:#15803D;color:#fff;border-radius:999px;font-size:.6rem;font-weight:900;letter-spacing:.1em;padding:2px 8px}'
-+'@media(prefers-reduced-motion:reduce){.sbr-pill,.sbr-box{animation:none}}';
-document.head.appendChild(st);
-
-/* ---------- confeti ---------- */
-function confetti(){
-  var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
-  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147483600;pointer-events:none';
-  document.body.appendChild(cv);
-  var dpr=Math.min(2,window.devicePixelRatio||1),W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr,c=cv.getContext('2d');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,N=reduce?60:190,cols=['#FFD700','#FF4D6D','#4DA3FF','#2ECC71','#B388FF','#FF9F1C','#FFFFFF','#00D4C8'],P=[];
-  for(var i=0;i<N;i++){var left=i%2===0;P.push({x:(left?0.12:0.88)*W+(Math.random()-.5)*60*dpr,y:H*0.62,vx:(left?1:-1)*(3+Math.random()*9)*dpr,vy:-(9+Math.random()*13)*dpr,w:(6+Math.random()*7)*dpr,h:(9+Math.random()*9)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,col:cols[i%cols.length],t:0})}
-  var t0=performance.now(),DUR=reduce?2500:4800;
-  (function frame(now){var e=now-t0;c.clearRect(0,0,W,H);
-    P.forEach(function(p){p.vy+=.32*dpr;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
-      c.save();c.globalAlpha=Math.max(0,Math.min(1,(DUR-e)/900));c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()});
-    if(e<DUR)requestAnimationFrame(frame);else cv.remove()})(t0)}
-R.confetti=confetti;
-
-/* ---------- datos del servidor ---------- */
-function loadInfo(){
-  var u=uid();if(!u)return Promise.resolve(null);
-  if(R.loading)return R.loading;
-  R.loading=apiRequest('getRewardInfo',{userId:u}).then(function(r){R.info={avg:Number(r.avg)||0,cap:55,points:Number(r.points)||0};return R.info}).catch(function(){return R.info=null}).then(function(x){R.loading=null;return x});
-  return R.loading}
-function options(){
-  var i=R.info;if(!i)return[];
-  var ops=(window.PRODUCTOS||[]).filter(function(p){var pr=Number(p.precio)||0;return p&&!p.agotado&&pr>0&&pr<=55&&isFinite(Number(p.id))&&!(window.sbAdult&&window.sbAdult.hides(p))})
-    .sort(function(a,b){return (Number(b.precio)||0)-(Number(a.precio)||0)});
-  /* mezcla categorías: uno de cada catálogo por vuelta, para no mostrar solo un tipo de producto */
-  var g={},ks=[],out=[];ops.forEach(function(p){var k=String(p.categoria);if(!g[k]){g[k]=[];ks.push(k)}g[k].push(p)});
-  while(out.length<12&&ks.some(function(k){return g[k].length})){ks.forEach(function(k){if(out.length<12&&g[k].length)out.push(g[k].shift())})}
-  return out}
-
-/* ---------- elegir producto gratis ---------- */
-function pick(id){
-  var k=kAvail();if(!k){toast('Aún no tienes puntos suficientes para un producto gratis.');return false}
-  if(inCart().length>=k){toast('Ya elegiste '+(k===1?'tu producto gratis':'tus '+k+' productos gratis')+'. Quítalo del carrito si quieres cambiarlo.');return false}
-  var p=(window.PRODUCTOS||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!p||p.agotado)return false;
-  if(R.info&&Number(p.precio)>R.info.cap){toast('Ese producto supera el valor de tu canje.');return false}
-  cart.push(Object.assign({},p,{id:-Number(p.id),realId:p.id,precioOriginal:p.precio,precio:0,cantidad:1,gratis:true,varianteId:'GRATIS'}));
-  try{updateCartUI()}catch(e){}
-  toast('«'+p.nombre+'» agregado GRATIS a tu carrito. Solicita tu pedido para canjearlo.','¡Producto gratis!');
-  refreshUI();return true}
-
-/* ---------- ventana de opciones ---------- */
-function closePicker(){var o=document.getElementById('sbrOv');if(o)o.remove();document.body.style.overflow=''}
-function openPicker(celebrate){
-  var u=uid();if(!u)return;
-  var k=kAvail();if(!k)return toast('Necesitas 10 puntos para canjear un producto gratis. Tienes '+pts()+'.');
-  closePicker();
-  var ov=document.createElement('div');ov.id='sbrOv';ov.className='sbr-ov';
-  ov.innerHTML='<div class="sbr-box"><div class="sbr-hd"><div class="sbr-ic"><i class="fas fa-gift"></i></div><h2>Cargando tu premio…</h2></div></div>';
-  document.body.appendChild(ov);document.body.style.overflow='hidden';
-  ov.addEventListener('click',function(e){if(e.target===ov)closePicker()});
-  loadInfo().then(function(info){render(ov,info,celebrate)})}
-function render(ov,info,celebrate){
-  if(!document.body.contains(ov))return;
-  var k=kAvail(),ops=options(),chosen=inCart().map(function(i){return String(i.realId)}),have=inCart().length;
-  var head='<div class="sbr-hd"><div class="sbr-ic"><i class="fas fa-gift"></i></div><h2>'+(celebrate?'¡Llegaste a '+pts()+' puntos!':'Tu producto GRATIS')+'</h2><p>Puedes llevarte <b>'+k+' producto'+(k>1?'s':'')+' gratis</b> en tu próximo pedido.'+' Elige entre productos de '+q2(55)+' o menos.'+'</p></div>';
-  var body;
-  if(!info)body='<p class="sbr-note" style="margin:18px 0">No pudimos consultar tu premio ahora. Revisa tu conexión e inténtalo otra vez.</p>';
-  else if(!ops.length)body='<p class="sbr-note" style="margin:18px 0">Por ahora no hay productos disponibles de Q55 o menos. Tus puntos siguen guardados.</p>';
-  else body='<div class="sbr-g">'+ops.map(function(p){var on=chosen.indexOf(String(p.id))>-1;
-    return'<div class="sbr-c'+(on?' on':'')+'">'+(imgOf(p)?'<img class="sbr-img" src="'+esc(imgOf(p))+'" alt="'+esc(p.nombre)+'" referrerpolicy="no-referrer" loading="lazy">':'<i class="pi fas '+(/^fa-/.test(p.icono||'')?esc(p.icono):'fa-gift')+'"></i>')+'<div class="sbr-n">'+esc(p.nombre)+'</div><span class="sbr-free">GRATIS</span><span class="sbr-old">'+q2(p.precio)+'</span><button class="sbr-b" data-pk="'+esc(p.id)+'"'+(on||have>=k?' disabled':'')+'>'+(on?'Elegido ✓':'Elegir gratis')+'</button></div>'}).join('')+'</div>';
-  ov.innerHTML='<div class="sbr-box">'+head+body+'<div class="sbr-row"><button class="sbr-b ghost" id="sbrX">'+(have?'Seguir comprando':'Ahora no')+'</button>'+(have?'<button class="sbr-b" id="sbrCart">Ir al carrito</button>':'')+'</div><p class="sbr-note">Al enviar tu pedido se descuentan '+STEP+' puntos por cada producto gratis y la página se reinicia mostrando los precios normales.</p></div>';
-  ov.querySelector('#sbrX').onclick=closePicker;
-  Array.prototype.forEach.call(ov.querySelectorAll('.sbr-img'),function(im){im.addEventListener('error',function(){if(!im.dataset.t){im.dataset.t='1';im.src='https://images.weserv.nl/?url='+encodeURIComponent(im.getAttribute('src').replace(/^https?:\/\//,''))+'&w=600&output=jpg'}else{var i=document.createElement('i');i.className='pi fas fa-gift';im.replaceWith(i)}})});
-  var cb=ov.querySelector('#sbrCart');if(cb)cb.onclick=function(){closePicker();try{var c=document.getElementById('cart');if(c&&!c.classList.contains('active'))toggleCart()}catch(e){}};
-  Array.prototype.forEach.call(ov.querySelectorAll('[data-pk]'),function(b){b.onclick=function(){if(pick(b.dataset.pk))render(ov,info,false)}})}
-R.open=openPicker;R.pick=pick;
-
-/* ---------- botón flotante + botón dentro del carrito ---------- */
-function ensureUI(){
-  var pill=document.getElementById('sbrPill');
-  if(!pill){pill=document.createElement('button');pill.id='sbrPill';pill.type='button';pill.className='sbr-pill';pill.onclick=function(){openPicker(false)};document.body.appendChild(pill)}
-  var cb=document.getElementById('sbrCartBtn'),sum=document.querySelector('.cart-points-summary');
-  if(!cb&&sum&&sum.parentNode){cb=document.createElement('button');cb.id='sbrCartBtn';cb.type='button';cb.className='sbr-cartbtn';cb.onclick=function(){openPicker(false)};sum.parentNode.insertBefore(cb,sum)}
-  return{pill:pill,cb:cb}}
-function refreshUI(){
-  var el=ensureUI(),k=kAvail(),have=inCart().length,show=!!uid()&&k>0;
-  el.pill.style.display=(show&&have<k)?'inline-flex':'none';
-  var ph='<i class="fas fa-gift"></i> Tienes '+pts()+' pts · ¡Elige tu producto GRATIS!';if(el.pill.__h!==ph){el.pill.__h=ph;el.pill.innerHTML=ph}
-  if(el.cb){el.cb.style.display=show?'block':'none';var ch='<i class="fas fa-gift"></i> '+(have>=k?'Tu producto gratis está en el carrito ✓':'Elegir mi producto GRATIS ('+k+' disponible'+(k>1?'s':'')+')');if(el.cb.__h!==ch){el.cb.__h=ch;el.cb.innerHTML=ch}}}
-
-/* ---------- vigilancia de puntos ---------- */
-function check(){
-  var u=uid();
-  if(!u){refreshUI();return}
-  var p=pts(),lvl=Math.floor(p/STEP),key='sb_reward_seen_'+u,seen=0;
-  try{seen=Number(localStorage.getItem(key))||0}catch(e){}
-  /* si ya no alcanza para los productos gratis del carrito, se quitan */
-  var k=kAvail(),n=0,before=0;
-  try{before=cart.length;cart=cart.filter(function(i){if(!i||!i.gratis)return true;n++;return n<=k});if(cart.length!==before)updateCartUI()}catch(e){}
-  if(lvl<seen){try{localStorage.setItem(key,String(lvl))}catch(e){}seen=lvl}
-  refreshUI();
-  if(lvl>seen&&!document.getElementById('sbrOv')){
-    try{localStorage.setItem(key,String(lvl))}catch(e){}
-    confetti();setTimeout(function(){openPicker(true)},900)}}
-setInterval(check,1500);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else setTimeout(check,600);
-})();
-
-</script>
 
 <script id="sb-recompensas">
-/* ===== SHEIBIS · RECOMPENSAS: página completa (mismo estilo que Horarios de atención) ===== */
+/* ===== SHEIBIS · RECOMPENSAS =====
+   Premios que el administrador crea y el cliente reclama con sus puntos.
+   Se abre desde el menú (☰ → Cuenta → Recompensas) o desde el enlace RECOMPENSAS de arriba. */
 (function(){
 if(window.SB_RECOMPENSAS)return;
 var st=document.createElement('style');st.textContent=
-"#sbRewards{position:fixed;inset:0;z-index:2147483400;display:none;overflow-y:auto;overflow-x:hidden;background:#0b0b0d;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}"
-+"#sbRewards.on{display:block}#sbRewards *{box-sizing:border-box}"
-+"html body #sbRewards .sbrp-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);background:#000;border-bottom:1px solid #1f1f23}"
-+"html body #sbRewards .sbrp-top strong{font:800 1.05rem 'Sora','Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#fff}"
-+"html body #sbRewards .sbrp-back{padding:10px 16px;border-radius:99px;border:1px solid #38383e;background:#000;color:#fff;font:700 .8rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}"
-+"html body #sbRewards .sbrp-wrap{max-width:1280px;margin:0 auto;padding:28px 16px 60px}"
-+"html body #sbRewards h1{margin:0 0 20px;font:800 clamp(1.5rem,3.5vw,2.2rem)/1.2 'Sora','Plus Jakarta Sans',sans-serif;color:#fff!important;text-align:left}"
-+"html body #sbRewards .sbrp-card{display:grid;grid-template-columns:1.15fr 1fr 1fr;background:#000;color:#fff;border:1px solid #26262b;border-radius:20px;overflow:hidden}"
-+"html body #sbRewards .sbrp-col{padding:clamp(20px,2.4vw,30px);min-width:0}"
-+"html body #sbRewards .sbrp-col+.sbrp-col{border-left:1px solid #1f1f23}"
-+"html body #sbRewards .sbrp-k{display:block;font-size:.62rem;font-weight:800;letter-spacing:.2em;color:#9d9da6;margin:0 0 14px}"
-+"html body #sbRewards .sbrp-badge{display:inline-flex;align-items:baseline;gap:10px;padding:12px 24px;border-radius:99px;border:1px solid #2f7a4f;background:#0c1d14;color:#3ddc84;font:800 clamp(1.8rem,3vw,2.6rem)/1 'Sora','Plus Jakarta Sans',sans-serif}"
-+"html body #sbRewards .sbrp-badge small{font-size:.9rem;letter-spacing:.1em;opacity:.8}"
-+"html body #sbRewards .sbrp-msg{margin:14px 0 20px;font-size:.92rem;line-height:1.55;color:#e4e4e7}"
-+"html body #sbRewards .sbrp-cl{font-size:.74rem;font-weight:700;color:#9d9da6;margin:0 0 8px}"
-+"html body #sbRewards .sbrp-units{display:flex;gap:8px}"
-+"html body #sbRewards .sbrp-unit{flex:1;max-width:100px;text-align:center;background:#0d0d0f;border:1px solid #26262b;border-radius:14px;padding:12px 4px 9px}"
-+"html body #sbRewards .sbrp-unit b{display:block;font:800 clamp(1.5rem,2.6vw,2rem)/1 'Sora','Plus Jakarta Sans',sans-serif;color:#fff;font-variant-numeric:tabular-nums}"
-+"html body #sbRewards .sbrp-unit span{display:block;margin-top:6px;font-size:.58rem;font-weight:800;letter-spacing:.12em;color:#8d8d96;text-transform:uppercase}"
-+"html body #sbRewards .sbrp-bar{height:6px;border-radius:9px;background:#1c1c20;margin:18px 0 8px;overflow:hidden}"
-+"html body #sbRewards .sbrp-bar i{display:block;height:100%;width:0;background:#3ddc84;border-radius:9px;transition:width .9s ease}"
-+"html body #sbRewards .sbrp-clock{font-size:.74rem;color:#8d8d96}"
-+"html body #sbRewards .sbrp-btn{width:100%;margin-top:18px;padding:13px 16px;border-radius:99px;border:1px solid #38383e;background:#000;color:#fff;font:800 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}"
-+"html body #sbRewards .sbrp-btn.main{background:#fff;color:#000;border-color:#fff}"
-+"html body #sbRewards .sbrp-btn[disabled]{opacity:.4;cursor:default}"
-+"html body #sbRewards .sbrp-row{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:11px;font-size:.85rem;line-height:1.5;color:#c9c9d1}"
-+"html body #sbRewards .sbrp-row b{color:#fff;font-weight:700}html body #sbRewards .sbrp-row i{color:#3ddc84;margin-top:3px;width:16px;text-align:center}"
-+"html body #sbRewards .sbrp-row.hl{background:#141418;box-shadow:inset 3px 0 0 #fff}"
-+"html body #sbRewards .sbrp-next{margin-top:20px;border-top:1px solid #1f1f23;padding-top:16px}"
-+"html body #sbRewards .sbrp-ev{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:.82rem;color:#e4e4e7}"
-+"html body #sbRewards .sbrp-ev em{flex:none;width:62px;text-align:center;font-style:normal;font-weight:800;font-size:.68rem;padding:6px 0;border-radius:9px;background:#17171a;color:#fff;text-transform:uppercase}"
-+"html body #sbRewards .sbrp-ev em.m{color:#ff8a65}html body #sbRewards .sbrp-ev em.p{color:#3ddc84}"
-+"html body #sbRewards .sbrp-ev small{display:block;color:#8d8d96;font-size:.72rem}"
-+"html body #sbRewards .sbrp-empty{font-size:.84rem;color:#8d8d96;padding:6px 0}"
-+"html body #sbRewards .sbrp-guest{text-align:center;max-width:420px;margin:0 auto;padding:30px 0}"
-+"@media(max-width:1080px){html body #sbRewards .sbrp-card{grid-template-columns:1fr 1fr}html body #sbRewards .sbrp-col:first-child{grid-column:1/-1;border-bottom:1px solid #1f1f23}html body #sbRewards .sbrp-col:nth-child(2){border-left:0}}"
-+"@media(max-width:720px){html body #sbRewards .sbrp-card{grid-template-columns:1fr}html body #sbRewards .sbrp-col+.sbrp-col{border-left:0;border-top:1px solid #1f1f23}html body #sbRewards .sbrp-col:first-child{border-bottom:0}}"
-+"html body #sbRewards .sbrp-sec{margin-top:26px}"
-+"html body #sbRewards .sbrp-sech{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}"
-+"html body #sbRewards .sbrp-sech h2{margin:0;font:800 clamp(1.15rem,2.4vw,1.5rem)/1.2 'Sora','Plus Jakarta Sans',sans-serif;color:#fff}"
-+"html body #sbRewards .sbrp-sech p{margin:4px 0 0;font-size:.82rem;color:#9d9da6}"
-+"html body #sbRewards .sbrp-lock{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.06em;border:1px solid #38383e;color:#c9c9d1;background:#000}"
-+"html body #sbRewards .sbrp-lock.ok{border-color:#2f7a4f;color:#3ddc84;background:#0c1d14}"
-+"html body #sbRewards .sbrp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}"
-+"html body #sbRewards .sbrp-pr{background:#000;border:1px solid #26262b;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}"
-+"html body #sbRewards .sbrp-pr:hover{transform:translateY(-4px);border-color:#4a4a52}"
-+"html body #sbRewards .sbrp-pr.off{opacity:.55}"
-+"html body #sbRewards .sbrp-img{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 30% 20%,#1d1d22,#0d0d0f);display:grid;place-items:center;color:#3a3a42;font-size:2.6rem}"
-+"html body #sbRewards .sbrp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
-+"html body #sbRewards .sbrp-cost{position:absolute;left:12px;top:12px;z-index:1;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);border:1px solid #3a3a42;font:800 .78rem 'Sora','Plus Jakarta Sans',sans-serif;color:#ffd666}"
-+"html body #sbRewards .sbrp-left{position:absolute;right:12px;top:12px;z-index:1;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.78);font-size:.66rem;font-weight:800;color:#c9c9d1}"
-+"html body #sbRewards .sbrp-pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}"
-+"html body #sbRewards .sbrp-pb h3{margin:0;font:800 1rem/1.25 'Sora','Plus Jakarta Sans',sans-serif;color:#fff}"
-+"html body #sbRewards .sbrp-pb p{margin:0;font-size:.8rem;line-height:1.5;color:#9d9da6;flex:1}"
-+"html body #sbRewards .sbrp-pb .sbrp-btn{margin-top:10px;padding:11px 14px}"
-+"html body #sbRewards .sbrp-mini{height:4px;border-radius:9px;background:#1c1c20;overflow:hidden;margin-top:8px}html body #sbRewards .sbrp-mini i{display:block;height:100%;background:#ffd666;border-radius:9px}"
-+"html body #sbRewards .sbrp-cl2{display:grid;gap:8px}"
-+"html body #sbRewards .sbrp-claim{display:flex;gap:12px;align-items:center;background:#000;border:1px solid #26262b;border-radius:14px;padding:10px 14px}"
-+"html body #sbRewards .sbrp-claim .t{flex:1;min-width:0;font-size:.85rem;color:#fff;font-weight:700}html body #sbRewards .sbrp-claim small{display:block;color:#8d8d96;font-weight:500;font-size:.72rem}"
-+"html body #sbRewards .sbrp-st{font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:99px;background:#17171a;color:#ffd666;text-transform:uppercase}"
-+"html body #sbRewards .sbrp-st.Entregado{color:#3ddc84}html body #sbRewards .sbrp-st.Cancelado{color:#ff8a65}"
-+"html body #sbRewards .sbrp-cf{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}"
-+"html body #sbRewards .sbrp-cfb{background:#000;border:1px solid #38383e;border-radius:22px;max-width:380px;width:100%;padding:24px;text-align:center;color:#fff}"
-+"html body #sbRewards .sbrp-cfb h3{margin:0 0 8px;font:800 1.15rem 'Sora','Plus Jakarta Sans',sans-serif}html body #sbRewards .sbrp-cfb p{margin:0 0 6px;font-size:.88rem;color:#c9c9d1;line-height:1.5}"
+"#sbRewards{--i:var(--pro-ink,#0b1210);--m:var(--pro-mute,#6b7873);--p:var(--pro-paper,#f3f5f4);--c:var(--pro-card,#fff);--l:var(--pro-line,#dde3e0);--j:var(--pro-jade,#0e8f6a);--jl:var(--pro-jade-l,#e3f4ee);--b:var(--pro-btn,var(--pro-jade,#0e8f6a));position:fixed;inset:0;z-index:2147483400;display:none;overflow-y:auto;overflow-x:hidden;background:var(--p);color:var(--i);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}"
++"#sbRewards.on{display:block}#sbRewards *{box-sizing:border-box}#sbRewards button{font-family:inherit}"
++"#sbRewards .rw-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px clamp(14px,4vw,32px);background:var(--c);border-bottom:1px solid var(--l)}"
++"#sbRewards .rw-back{width:42px;height:42px;border-radius:13px;border:1px solid var(--l);background:var(--p);color:var(--i);cursor:pointer;font-size:1rem}"
++"#sbRewards .rw-top h1{margin:0;flex:1;font:800 1.15rem 'Sora','Plus Jakarta Sans',sans-serif;color:var(--i)}"
++"#sbRewards .rw-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--jl);color:var(--j);font-weight:800;font-size:.82rem}"
++"#sbRewards .rw-wrap{max-width:1080px;margin:0 auto;padding:20px clamp(14px,4vw,32px) 70px}"
++"#sbRewards .rw-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:22px}"
++"#sbRewards .rw-card{background:var(--c);border:1px solid var(--l);border-radius:22px;padding:22px}"
++"#sbRewards .rw-k{display:block;margin-bottom:10px;font-size:.66rem;font-weight:800;letter-spacing:.16em;color:var(--m);text-transform:uppercase}"
++"#sbRewards .rw-bal{display:flex;align-items:baseline;gap:8px;font:800 clamp(2.6rem,8vw,3.6rem)/1 'Sora','Plus Jakarta Sans',sans-serif;color:var(--i)}"
++"#sbRewards .rw-bal small{font-size:.85rem;letter-spacing:.12em;color:var(--m)}"
++"#sbRewards .rw-goal{margin-top:18px}#sbRewards .rw-goal p{margin:0 0 10px;font-size:.9rem;line-height:1.45}"
++"#sbRewards .rw-bar{height:10px;border-radius:99px;background:var(--p);border:1px solid var(--l);overflow:hidden}"
++"#sbRewards .rw-bar i{display:block;height:100%;width:0;background:var(--j);border-radius:99px;transition:width .9s ease}"
++"#sbRewards .rw-sub{display:flex;justify-content:space-between;margin-top:7px;font-size:.74rem;color:var(--m);font-weight:600}"
++"#sbRewards .rw-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}"
++"#sbRewards .rw-stat{background:var(--p);border-radius:14px;padding:11px 6px;text-align:center}"
++"#sbRewards .rw-stat b{display:block;font:800 1.25rem 'Sora','Plus Jakarta Sans',sans-serif;color:var(--i)}"
++"#sbRewards .rw-stat span{display:block;margin-top:4px;font-size:.58rem;font-weight:800;letter-spacing:.1em;color:var(--m);text-transform:uppercase}"
++"#sbRewards .rw-acts{display:flex;gap:8px;margin-top:16px}#sbRewards .rw-acts .rw-btn{margin:0}"
++"#sbRewards .rw-how summary{list-style:none;cursor:pointer;margin:0;display:flex;justify-content:space-between;align-items:center}#sbRewards .rw-how summary::-webkit-details-marker{display:none}#sbRewards .rw-how[open] summary{margin-bottom:14px}#sbRewards .rw-how[open] summary i{transform:rotate(180deg)}"
++"#sbRewards .rw-steps{display:grid;gap:16px;margin:0;padding:0;list-style:none}"
++"#sbRewards .rw-steps li{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;line-height:1.45;color:var(--i)}"
++"#sbRewards .rw-steps li>i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--jl);color:var(--j);display:grid;place-items:center;font-size:.85rem}"
++"#sbRewards .rw-steps b{display:block}#sbRewards .rw-steps small{color:var(--m);font-size:.78rem}"
++"#sbRewards .rw-tabs{display:flex;gap:6px;margin:0 0 16px;padding:5px;background:var(--c);border:1px solid var(--l);border-radius:16px;overflow-x:auto}"
++"#sbRewards .rw-tab{flex:1;white-space:nowrap;border:0;background:transparent;color:var(--m);padding:11px 14px;border-radius:12px;font-weight:800;font-size:.82rem;cursor:pointer}"
++"#sbRewards .rw-tab.on{background:var(--b);color:#fff}"
++"#sbRewards .rw-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}"
++"#sbRewards .rw-pill{border:1px solid var(--l);background:var(--c);color:var(--i);padding:8px 14px;border-radius:99px;font-weight:700;font-size:.78rem;cursor:pointer}"
++"#sbRewards .rw-pill.on{border-color:var(--j);color:var(--j);background:var(--jl)}"
++"#sbRewards .rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}"
++"#sbRewards .rw-pr{background:var(--c);border:1px solid var(--l);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}"
++"#sbRewards .rw-pr:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}#sbRewards .rw-pr.off{opacity:.6}"
++"#sbRewards .rw-img{position:relative;aspect-ratio:4/3;background:var(--p);display:grid;place-items:center;color:var(--l);font-size:2.6rem;overflow:hidden}"
++"#sbRewards .rw-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
++"#sbRewards .rw-cost{position:absolute;left:10px;top:10px;z-index:1;padding:6px 12px;border-radius:99px;background:#111;color:#ffd666;font-weight:800;font-size:.78rem}"
++"#sbRewards .rw-left{position:absolute;right:10px;top:10px;z-index:1;padding:6px 10px;border-radius:99px;background:var(--c);color:var(--i);font-weight:800;font-size:.64rem}"
++"#sbRewards .rw-pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}"
++"#sbRewards .rw-pb h3{margin:0;font:800 1rem/1.25 'Sora','Plus Jakarta Sans',sans-serif;color:var(--i)}"
++"#sbRewards .rw-pb p{margin:0;font-size:.8rem;line-height:1.5;color:var(--m);flex:1}"
++"#sbRewards .rw-mini{height:6px;border-radius:99px;background:var(--p);overflow:hidden;margin-top:6px}#sbRewards .rw-mini i{display:block;height:100%;background:var(--j);border-radius:99px}"
++"#sbRewards .rw-btn{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--l);background:var(--c);color:var(--i);font-weight:800;font-size:.84rem;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}"
++"#sbRewards .rw-btn.main{background:var(--b);border-color:var(--b);color:#fff}#sbRewards .rw-btn:disabled{opacity:.55;cursor:default}"
++"#sbRewards .rw-list{display:grid;gap:10px}"
++"#sbRewards .rw-row{display:flex;gap:12px;align-items:center;background:var(--c);border:1px solid var(--l);border-radius:16px;padding:12px 14px}"
++"#sbRewards .rw-row .th{width:46px;height:46px;border-radius:12px;background:var(--p);overflow:hidden;display:grid;place-items:center;color:var(--m);flex:none}#sbRewards .rw-row .th img{width:100%;height:100%;object-fit:cover}"
++"#sbRewards .rw-row .t{flex:1;min-width:0;font-weight:700;font-size:.88rem}#sbRewards .rw-row .t small{display:block;margin-top:2px;color:var(--m);font-weight:500;font-size:.74rem}"
++"#sbRewards .rw-pts{font-weight:800;font-size:.9rem;white-space:nowrap}#sbRewards .rw-pts.p{color:var(--j)}#sbRewards .rw-pts.m{color:#d9534f}"
++"#sbRewards .rw-st{font-size:.64rem;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:99px;background:#fef3c7;color:#b45309;text-transform:uppercase;white-space:nowrap}"
++"#sbRewards .rw-st.Entregado{background:var(--jl);color:var(--j)}#sbRewards .rw-st.Cancelado{background:#fee2e2;color:#b91c1c}#sbRewards .rw-st.Enproceso{background:#dbeafe;color:#1d4ed8}"
++"#sbRewards .rw-empty{background:var(--c);border:1px dashed var(--l);border-radius:20px;padding:36px 18px;text-align:center;color:var(--m);font-size:.9rem;line-height:1.55}"
++"#sbRewards .rw-empty>i{display:block;font-size:2rem;margin-bottom:10px;color:var(--j)}#sbRewards .rw-empty .rw-btn{max-width:260px;margin:14px auto 0}"
++"#sbRewards .rw-md{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}"
++"#sbRewards .rw-box{background:var(--c);color:var(--i);border:1px solid var(--l);border-radius:24px;max-width:400px;width:100%;padding:24px 22px;text-align:center;animation:rwPop .35s cubic-bezier(.2,1.2,.3,1)}"
++"@keyframes rwPop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}"
++"#sbRewards .rw-box h3{margin:0 0 8px;font:800 1.2rem 'Sora','Plus Jakarta Sans',sans-serif}#sbRewards .rw-box p{margin:0 0 6px;font-size:.88rem;line-height:1.5;color:var(--m)}#sbRewards .rw-box p b{color:var(--i)}"
++"#sbRewards .rw-box .big{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;background:var(--jl);color:var(--j);display:grid;place-items:center;font-size:1.6rem}"
++"#sbRewards .rw-box .thumb{width:100%;aspect-ratio:16/10;border-radius:16px;object-fit:cover;margin-bottom:14px;background:var(--p)}"
++"#sbRewards .rw-calc{display:flex;justify-content:center;gap:10px;align-items:center;margin:12px 0 4px;font-weight:800}"
++"@media(max-width:820px){#sbRewards .rw-hero{grid-template-columns:1fr}}"
++"@media(max-width:520px){#sbRewards .rw-grid{grid-template-columns:1fr 1fr;gap:10px}#sbRewards .rw-pb{padding:10px 11px 12px}#sbRewards .rw-pb h3{font-size:.88rem}#sbRewards .rw-pb p{font-size:.72rem}#sbRewards .rw-acts{flex-direction:column}}"
 +".sbrw-nav{font-weight:800!important}.sbrw-nav i{margin-right:6px;color:#E3B341}";
 document.head.appendChild(st);
 
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function isUser(){try{return !!(currentUser&&currentUser.id!=null&&!currentUser.isGuest)}catch(e){return false}}
-function cfg(k,d){try{return Number(CONFIG[k])||d}catch(e){return d}}
+function pts(){try{return Math.max(0,Number(userPoints)||0)}catch(e){return 0}}
 function orders(){try{return Array.isArray(userOrders)?userOrders:[]}catch(e){return[]}}
-function fmt(d){try{var x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('es-GT',{day:'2-digit',month:'short'}).replace('.','')}catch(e){return''}}
+function fdate(d){try{var x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('es-GT',{day:'2-digit',month:'short'}).replace('.','')}catch(e){return''}}
+function imgUrl(u){u=String(u||'').trim();if(!u)return'';if(!/^data:/i.test(u)){u=u.replace(/^\/\//,'https://').replace(/^http:\/\//i,'https://');var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/);if(m)return'https://lh3.googleusercontent.com/d/'+m[1]+'=w800'}return u}
+function toast(m,t,i){try{showToast(m,{title:t||'Recompensas',icon:i||'fa-gift',duration:4500})}catch(e){}}
+function setPts(n){try{userPoints=n;currentUser.puntos=n;saveSession()}catch(e){}try{pointsDisplay.textContent=n}catch(e){}try{menuUserPoints.textContent='✦ '+n+' puntos'}catch(e){}}
 
+/* ---------- confeti al reclamar ---------- */
+function confetti(){
+  var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147483600;pointer-events:none';document.body.appendChild(cv);
+  var dpr=Math.min(2,window.devicePixelRatio||1),W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr,c=cv.getContext('2d');
+  var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,N=red?50:160,cols=['#FFD700','#FF4D6D','#4DA3FF','#2ECC71','#B388FF','#FF9F1C','#FFFFFF','#00D4C8'],P=[];
+  for(var i=0;i<N;i++){var left=i%2===0;P.push({x:(left?.12:.88)*W+(Math.random()-.5)*60*dpr,y:H*.62,vx:(left?1:-1)*(3+Math.random()*9)*dpr,vy:-(9+Math.random()*13)*dpr,w:(6+Math.random()*7)*dpr,h:(9+Math.random()*9)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,col:cols[i%cols.length]})}
+  var t0=performance.now(),DUR=red?2200:4200;
+  (function f(now){var e=now-t0;c.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.32*dpr;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.globalAlpha=Math.max(0,Math.min(1,(DUR-e)/900));c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()});if(e<DUR)requestAnimationFrame(f);else cv.remove()})(t0)}
+
+/* ---------- ventana ---------- */
 var ov=document.createElement('div');ov.id='sbRewards';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Recompensas');
-ov.innerHTML='<div class="sbrp-top"><strong>SHEIBIS</strong><button type="button" class="sbrp-back" id="sbrpBack">← Volver a la tienda</button></div><div class="sbrp-wrap"><h1>Recompensas</h1><div id="sbrpIn"></div></div>';
+ov.innerHTML='<div class="rw-top"><button type="button" class="rw-back" id="rwBack" aria-label="Volver a la tienda"><i class="fas fa-arrow-left"></i></button><h1>Recompensas</h1><span class="rw-chip" id="rwChip" style="display:none"></span></div><div class="rw-wrap" id="rwIn"></div>';
+function $(s){return ov.querySelector(s)}
 function mount(){if(!document.body.contains(ov))document.body.appendChild(ov)}
 function close(){ov.classList.remove('on');document.body.style.overflow=''}
-ov.querySelector('#sbrpBack').onclick=close;
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+ov.querySelector('#rwBack').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on')){var m=ov.querySelector('.rw-md');if(m)m.remove();else close()}});
 
-function render(){
-  var box=ov.querySelector('#sbrpIn');if(!box)return;
-  if(!isUser()){
-    box.innerHTML='<div class="sbrp-card"><div class="sbrp-col" style="grid-column:1/-1"><div class="sbrp-guest"><span class="sbrp-k" style="text-align:center">RECOMPENSAS SHEIBIS</span><p class="sbrp-msg">Cada compra suma puntos y los puntos se cambian por productos gratis. Inicia sesión o crea tu cuenta para empezar a acumular.</p>'
-      +'<button class="sbrp-btn main" id="sbrpLogin" type="button">Iniciar sesión</button><button class="sbrp-btn" id="sbrpReg" type="button">Crear mi cuenta</button></div></div></div>';
-    box.querySelector('#sbrpLogin').onclick=function(){close();try{showAuth('login')}catch(e){}};
-    box.querySelector('#sbrpReg').onclick=function(){close();try{showAuth('register')}catch(e){}};
-    return}
-  var T=cfg('pointsThreshold',10),maxF=cfg('maxFreeProductsPerOrder',2),p=Number(userPoints)||0,os=orders();
-  var avail=Math.min(Math.floor(p/T),maxF),rest=p%T,pct=(avail>0&&rest===0)?100:Math.round(rest/T*100),need=(rest===0&&avail>0)?0:T-rest;
-  var earned=0,spent=0,redeemed=0;
-  os.forEach(function(o){earned+=parseInt(o.pointsEarned,10)||0;var s=parseInt(o.pointsSpent,10)||0;spent+=s;redeemed+=Math.round(s/T)});
-  var hist=os.slice().reverse().slice(0,10).map(function(o){
-    var e=parseInt(o.pointsEarned,10)||0,s=parseInt(o.pointsSpent,10)||0,n=esc(o.orderNumber||o.orderId||'');
-    return (e?'<div class="sbrp-ev"><em class="p">+'+e+' pts</em><span>Pedido #'+n+'<small>'+esc(fmt(o.date))+'</small></span></div>':'')
-      +(s?'<div class="sbrp-ev"><em class="m">−'+s+' pts</em><span>Canje de producto gratis<small>Pedido #'+n+' · '+esc(fmt(o.date))+'</small></span></div>':'')}).join('');
-  box.innerHTML='<div class="sbrp-card">'
-    +'<div class="sbrp-col"><span class="sbrp-k">TUS PUNTOS</span><div class="sbrp-badge">'+p+'<small>PTS</small></div>'
-    +'<p class="sbrp-msg">'+(avail>0?'¡Tienes <b>'+avail+' producto'+(avail>1?'s':'')+' gratis</b> disponible'+(avail>1?'s':'')+'! Elígelo y agrégalo a tu próximo pedido.':'Te faltan <b>'+need+' puntos</b> para tu próximo producto gratis.')+'</p>'
-    +'<div class="sbrp-cl">Progreso al siguiente premio</div><div class="sbrp-units"><div class="sbrp-unit"><b>'+earned+'</b><span>Ganados</span></div><div class="sbrp-unit"><b>'+redeemed+'</b><span>Canjeados</span></div><div class="sbrp-unit"><b>'+os.length+'</b><span>Pedidos</span></div></div>'
-    +'<div class="sbrp-bar"><i id="sbrpFill" style="width:0"></i></div><div class="sbrp-clock">'+((avail>0&&rest===0)?T:rest)+' de '+T+' puntos</div>'
-    +'<button class="sbrp-btn main" id="sbrpRedeem" type="button"'+(avail>0?'':' disabled')+'>'+(avail>0?'Canjear mi producto gratis':'Aún no tienes premios para canjear')+'</button></div>'
-    +'<div class="sbrp-col"><span class="sbrp-k">CÓMO FUNCIONA</span>'
-    +'<div class="sbrp-row hl"><i class="fas fa-bag-shopping"></i><span>Ganas <b>1 punto</b> por cada producto que compras.</span></div>'
-    +'<div class="sbrp-row"><i class="fas fa-gift"></i><span>Cada <b>'+T+' puntos</b> te dan <b>1 producto gratis</b> (hasta '+maxF+' por pedido).</span></div>'
-    +'<div class="sbrp-row"><i class="fas fa-truck-fast"></i><span>Agrega tu premio al carrito y envía el pedido: los puntos se descuentan al enviarlo.</span></div>'
-    +'<div class="sbrp-next"><span class="sbrp-k">GANA MÁS</span><button class="sbrp-btn" id="sbrpInv" type="button" style="margin-top:0">Invita amigos y gana puntos</button><button class="sbrp-btn" id="sbrpRef" type="button">Actualizar mis puntos</button></div></div>'
-    +'<div class="sbrp-col"><span class="sbrp-k">HISTORIAL DE PUNTOS</span>'+(hist||'<div class="sbrp-empty">Aún no tienes movimientos. ¡Haz tu primer pedido y empieza a sumar!</div>')+'</div></div>';
-  box.insertAdjacentHTML('beforeend','<div class="sbrp-sec" id="sbrpShop"></div>');shop();
-  setTimeout(function(){var f=document.getElementById('sbrpFill');if(f)f.style.width=pct+'%'},60);
-  var r=box.querySelector('#sbrpRedeem');if(r)r.onclick=function(){if(avail>0){close();try{SB_REWARD.open(false)}catch(e){}}};
-  box.querySelector('#sbrpInv').onclick=function(){close();try{window.__sbrNoMenu=true;SBX.openRef()}catch(e){}finally{window.__sbrNoMenu=false}};
-  box.querySelector('#sbrpRef').onclick=function(){var b=this;b.disabled=true;b.textContent='Actualizando...';
-    Promise.resolve().then(function(){return window.refreshPoints&&window.refreshPoints()}).catch(function(){}).then(function(){render()})}}
+/* ---------- datos ---------- */
+var SH={items:null,mine:{},claims:null,min:40,err:'',tab:'prizes',flt:'all',busy:false,seq:0};
+function call(a,p){return apiRequest(a,p||{},{timeout:30000})}
+function load(){
+  var u=String(currentUser.id),n=++SH.seq;
+  return Promise.all([call('rewardsList',{userId:u}),call('rewardMyClaims',{userId:u})]).then(function(r){
+    if(n!==SH.seq)return;SH.items=r[0].items||[];SH.mine=r[0].mine||{};SH.min=Number(r[0].minPoints)||40;SH.claims=r[1].items||[];SH.err=''})
+  .catch(function(e){if(n!==SH.seq)return;console.warn('SHEIBIS · recompensas:',e);SH.err='No pudimos cargar las recompensas. Revisa tu conexión e inténtalo de nuevo.';if(!SH.items)SH.items=[];if(!SH.claims)SH.claims=[]})}
+function syncPoints(){try{if(typeof refreshPointsSilently==='function')return Promise.resolve(refreshPointsSilently()).catch(function(){})}catch(e){}return Promise.resolve()}
+function reload(){SH.items=null;draw();return Promise.all([load(),syncPoints()]).then(draw)}
+function state(r,p){var out=!r.ilimitado&&r.disponibles<=0,used=Number(SH.mine[r.id])||0,lim=r.limiteUsuario>0&&used>=r.limiteUsuario,short=p<r.puntos;return{out:out,lim:lim,short:short,ok:!out&&!lim&&!short}}
+function events(){
+  var ev=[];
+  orders().forEach(function(o){var e=parseInt(o.pointsEarned,10)||0;if(e>0)ev.push({d:o.date,t:'Pedido #'+(o.orderNumber||o.orderId||''),p:e})});
+  (SH.claims||[]).forEach(function(c){var x=c.estado==='Cancelado';ev.push({d:c.fecha,t:'Premio: '+c.premio,p:x?0:-(Number(c.puntos)||0),s:x?'Devuelto':''})});
+  ev.sort(function(a,b){return String(b.d).localeCompare(String(a.d))});return ev.slice(0,30)}
 
+/* ---------- pintar ---------- */
+function draw(){
+  var box=$('#rwIn'),chip=$('#rwChip');if(!box)return;
+  if(!isUser()){chip.style.display='none';
+    box.innerHTML='<div class="rw-empty" style="max-width:460px;margin:30px auto"><i class="fas fa-gift"></i><b style="color:var(--i);font-size:1.05rem">Recompensas SHEIBIS</b><br>Cada compra suma puntos y los puntos se cambian por premios. Inicia sesión o crea tu cuenta para empezar a acumular.<button class="rw-btn main" data-a="login" type="button">Iniciar sesión</button><button class="rw-btn" data-a="reg" type="button">Crear mi cuenta</button></div>';return}
+  var p=pts();chip.style.display='';chip.innerHTML='<i class="fas fa-star"></i> '+p+' pts';
+  if(!SH.items){box.innerHTML='<div class="rw-empty"><i class="fas fa-spinner fa-spin"></i>Cargando recompensas…</div>';return}
+  var items=SH.items,claims=SH.claims||[],os=orders(),earned=0;
+  os.forEach(function(o){earned+=parseInt(o.pointsEarned,10)||0});
+  var made=claims.filter(function(c){return c.estado!=='Cancelado'}).length;
+  var okN=items.filter(function(r){return state(r,p).ok}).length;
+  var target=items.filter(function(r){var s=state(r,p);return !s.out&&!s.lim&&s.short}).sort(function(a,b){return a.puntos-b.puntos})[0];
+  var goalTxt,goalPct,goalTo='';
+  if(target){goalTxt='Te faltan <b>'+(target.puntos-p)+' puntos</b> para «'+esc(target.nombre)+'».';goalPct=Math.round(p/target.puntos*100);goalTo=target.puntos+' pts'}
+  else if(okN){goalTxt='¡Ya puedes reclamar <b>'+okN+' premio'+(okN>1?'s':'')+'</b>! Elige el que más te guste.';goalPct=100}
+  else if(!items.length){goalTxt='Pronto habrá premios disponibles. ¡Sigue acumulando puntos!';goalPct=0}
+  else{goalTxt='Por ahora no hay premios nuevos para ti. ¡Sigue acumulando puntos!';goalPct=0}
+  var h='<div class="rw-hero"><div class="rw-card"><span class="rw-k">Tus puntos</span><div class="rw-bal">'+p+'<small>PTS</small></div>'
+   +'<div class="rw-goal"><p>'+goalTxt+'</p><div class="rw-bar"><i id="rwFill"></i></div><div class="rw-sub"><span>'+p+' pts</span><span>'+goalTo+'</span></div></div>'
+   +'<div class="rw-stats"><div class="rw-stat"><b>'+earned+'</b><span>Ganados</span></div><div class="rw-stat"><b>'+made+'</b><span>Reclamados</span></div><div class="rw-stat"><b>'+os.length+'</b><span>Pedidos</span></div></div>'
+   +'<div class="rw-acts"><button class="rw-btn" data-a="sync" type="button"><i class="fas fa-rotate"></i> Actualizar puntos</button><button class="rw-btn" data-a="inv" type="button"><i class="fas fa-user-plus"></i> Invitar amigos</button></div></div>'
+   +'<details class="rw-card rw-how"'+(window.innerWidth>820?' open':'')+'><summary class="rw-k">Cómo funciona <i class="fas fa-chevron-down"></i></summary><ul class="rw-steps">'
+   +'<li><i class="fas fa-bag-shopping"></i><span><b>Compra y suma</b><small>Ganas 1 punto por cada producto que compras. Se confirman cuando verificamos tu pedido.</small></span></li>'
+   +'<li><i class="fas fa-gift"></i><span><b>Elige tu premio</b><small>Cada premio tiene su costo en puntos. Desde '+SH.min+' puntos ya puedes reclamar.</small></span></li>'
+   +'<li><i class="fas fa-truck-fast"></i><span><b>Recíbelo</b><small>Al reclamar te contactamos por WhatsApp o correo para entregártelo.</small></span></li></ul></details></div>';
+  h+='<div class="rw-tabs"><button class="rw-tab'+(SH.tab==='prizes'?' on':'')+'" data-tab="prizes" type="button">Premios ('+items.length+')</button><button class="rw-tab'+(SH.tab==='claims'?' on':'')+'" data-tab="claims" type="button">Mis reclamos ('+claims.length+')</button><button class="rw-tab'+(SH.tab==='hist'?' on':'')+'" data-tab="hist" type="button">Historial de puntos</button></div>';
+  if(SH.err)h+='<div class="rw-empty" style="margin-bottom:14px"><i class="fas fa-triangle-exclamation"></i>'+esc(SH.err)+'<button class="rw-btn main" data-a="retry" type="button">Reintentar</button></div>';
+  if(SH.tab==='prizes'){
+    if(!items.length&&!SH.err)h+='<div class="rw-empty"><i class="fas fa-gift"></i>Pronto habrá premios disponibles.<br>¡Sigue acumulando puntos!</div>';
+    else if(items.length){
+      h+='<div class="rw-filters"><button class="rw-pill'+(SH.flt==='all'?' on':'')+'" data-flt="all" type="button">Todos ('+items.length+')</button><button class="rw-pill'+(SH.flt==='ok'?' on':'')+'" data-flt="ok" type="button">Disponibles ahora ('+okN+')</button></div>';
+      var list=items.filter(function(r){return SH.flt==='ok'?state(r,p).ok:true});
+      if(!list.length)h+='<div class="rw-empty"><i class="fas fa-lock"></i>Todavía no alcanzas ningún premio.<br>Mira todos los premios y elige tu meta.</div>';
+      else h+='<div class="rw-grid">'+list.map(function(r){
+        var s=state(r,p),label=s.out?'Agotado':s.lim?'Ya lo reclamaste':s.short?'Te faltan '+(r.puntos-p)+' pts':'Reclamar premio',im=imgUrl(r.imagen);
+        return '<div class="rw-pr'+(s.out?' off':'')+'"><div class="rw-img"><span class="rw-cost">★ '+r.puntos+' pts</span>'+(r.ilimitado?'':'<span class="rw-left">'+(s.out?'AGOTADO':'Quedan '+r.disponibles)+'</span>')+'<i class="fas fa-gift"></i>'+(im?'<img src="'+esc(im)+'" alt="'+esc(r.nombre)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div>'
+          +'<div class="rw-pb"><h3>'+esc(r.nombre)+'</h3><p>'+esc(r.descripcion)+'</p>'+(s.short&&!s.out&&!s.lim?'<div class="rw-mini"><i style="width:'+Math.min(100,Math.round(p/r.puntos*100))+'%"></i></div>':'')
+          +'<button class="rw-btn'+(s.ok?' main':'')+'" data-rw="'+esc(r.id)+'" type="button"'+(s.ok?'':' disabled')+'>'+(s.ok?'<i class="fas fa-gift"></i> ':'')+label+'</button></div></div>'}).join('')+'</div>'}
+  }else if(SH.tab==='claims'){
+    h+=claims.length?'<div class="rw-list">'+claims.slice(0,40).map(function(c){var im=imgUrl(c.imagen);
+      return '<div class="rw-row"><div class="th">'+(im?'<img src="'+esc(im)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'<i class="fas fa-gift"></i>')+'</div><div class="t">'+esc(c.premio)+'<small>'+esc(fdate(c.fecha))+' · −'+c.puntos+' pts'+(c.nota?' · '+esc(c.nota):'')+'</small></div><span class="rw-st '+esc(String(c.estado).replace(/\s+/g,''))+'">'+esc(c.estado)+'</span></div>'}).join('')+'</div>'
+      :'<div class="rw-empty"><i class="fas fa-inbox"></i>Aún no has reclamado premios.<button class="rw-btn main" data-tab="prizes" type="button">Ver premios</button></div>';
+  }else{
+    var ev=events();
+    h+=ev.length?'<div class="rw-list">'+ev.map(function(e){return '<div class="rw-row"><div class="t">'+esc(e.t)+'<small>'+esc(fdate(e.d))+'</small></div>'+(e.s?'<span class="rw-st Entregado">'+e.s+'</span>':'<span class="rw-pts '+(e.p>0?'p':'m')+'">'+(e.p>0?'+':'−')+Math.abs(e.p)+' pts</span>')+'</div>'}).join('')+'</div>'
+      :'<div class="rw-empty"><i class="fas fa-clock-rotate-left"></i>Aún no tienes movimientos.<br>¡Haz tu primer pedido y empieza a sumar!</div>';
+  }
+  box.innerHTML=h;
+  setTimeout(function(){var f=document.getElementById('rwFill');if(f)f.style.width=goalPct+'%'},60)}
 
-/* ---------- catálogo de premios (los crea el administrador) ---------- */
-var SH={items:null,mine:{},claims:null,min:40,err:''};
-function call(a,pl){return apiRequest(a,pl||{},{timeout:30000})}
-function toast(m,t,i){try{showToast(m,{title:t||'Recompensas',icon:i||'fa-gift',duration:4500})}catch(e){}}
-function loadShop(){
-  var uid=String(currentUser.id);
-  return Promise.all([call('rewardsList',{userId:uid}),call('rewardMyClaims',{userId:uid})]).then(function(r){
-    SH.items=r[0].items||[];SH.mine=r[0].mine||{};SH.min=Number(r[0].minPoints)||40;SH.claims=r[1].items||[];SH.err=''})
-  .catch(function(e){SH.err=(e&&e.message)||'No se pudieron cargar las recompensas.';if(!SH.items)SH.items=[];if(!SH.claims)SH.claims=[]})}
-function shop(){
-  var el=document.getElementById('sbrpShop');if(!el)return;
-  if(!SH.items){el.innerHTML='<div class="sbrp-empty">Cargando recompensas…</div>';loadShop().then(function(){if(ov.classList.contains('on'))shop()});return}
-  var p=Number(userPoints)||0,can=p>=SH.min;
-  var html='<div class="sbrp-sech"><div><h2>Premios para reclamar</h2><p>Reúne '+SH.min+' puntos o más y cámbialos por premios especiales.</p></div>'
-    +'<span class="sbrp-lock'+(can?' ok':'')+'">'+(can?'✓ YA PUEDES RECLAMAR':'🔒 TE FALTAN '+(SH.min-p)+' PTS PARA DESBLOQUEAR')+'</span></div>';
-  if(SH.err)html+='<div class="sbrp-empty" style="margin-bottom:10px">'+esc(SH.err)+'</div>';
-  if(!SH.items.length&&!SH.err)html+='<div class="sbrp-card"><div class="sbrp-col" style="grid-column:1/-1"><div class="sbrp-empty">Pronto habrá premios disponibles. ¡Sigue acumulando puntos!</div></div></div>';
-  else html+='<div class="sbrp-grid">'+SH.items.map(function(r){
-    var out=!r.ilimitado&&r.disponibles<=0,used=Number(SH.mine[r.id])||0,lim=r.limiteUsuario>0&&used>=r.limiteUsuario,short=p<r.puntos,locked=p<SH.min;
-    var label=out?'Agotado':lim?'Ya lo reclamaste':locked?'Desde '+SH.min+' pts':short?'Te faltan '+(r.puntos-p)+' pts':'Reclamar';
-    var dis=out||lim||locked||short;
-    var pct=Math.max(0,Math.min(100,Math.round(p/r.puntos*100)));
-    return '<div class="sbrp-pr'+(out?' off':'')+'"><div class="sbrp-img"><span class="sbrp-cost">★ '+r.puntos+' pts</span>'
-      +(r.ilimitado?'':'<span class="sbrp-left">'+(out?'AGOTADO':'Quedan '+r.disponibles)+'</span>')
-      +'<i class="fas fa-gift"></i>'+(r.imagen?'<img src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div>'
-      +'<div class="sbrp-pb"><h3>'+esc(r.nombre)+'</h3><p>'+esc(r.descripcion)+'</p>'+(dis&&!out&&!lim?'<div class="sbrp-mini"><i style="width:'+pct+'%"></i></div>':'')
-      +'<button class="sbrp-btn'+(dis?'':' main')+'" data-rw="'+esc(r.id)+'" type="button"'+(dis?' disabled':'')+'>'+label+'</button></div></div>'}).join('')+'</div>';
-  if(SH.claims&&SH.claims.length)html+='<div class="sbrp-sech" style="margin-top:26px"><div><h2>Mis reclamos</h2><p>Te avisaremos por WhatsApp o correo cuando tu premio esté listo.</p></div></div><div class="sbrp-cl2">'
-    +SH.claims.slice(0,15).map(function(c){return '<div class="sbrp-claim"><div class="t">'+esc(c.premio)+'<small>'+esc(fmt(c.fecha))+' · −'+c.puntos+' pts'+(c.nota?' · '+esc(c.nota):'')+'</small></div><span class="sbrp-st '+esc(c.estado)+'">'+esc(c.estado)+'</span></div>'}).join('')+'</div>';
-  el.innerHTML=html;
-  Array.prototype.forEach.call(el.querySelectorAll('[data-rw]'),function(b){b.onclick=function(){confirmClaim(b.getAttribute('data-rw'))}})}
-function confirmClaim(id){
-  var r=(SH.items||[]).filter(function(x){return x.id===id})[0];if(!r)return;
-  var d=document.createElement('div');d.className='sbrp-cf';
-  d.innerHTML='<div class="sbrp-cfb"><h3>¿Reclamar este premio?</h3><p><b>'+esc(r.nombre)+'</b></p><p>Se descontarán <b>'+r.puntos+' puntos</b> de tu cuenta ('+(Number(userPoints)||0)+' → '+((Number(userPoints)||0)-r.puntos)+').</p><button class="sbrp-btn main" id="sbrpYes" type="button">Sí, reclamar</button><button class="sbrp-btn" id="sbrpNo" type="button">Cancelar</button></div>';
+/* ---------- reclamar ---------- */
+function ask(id){
+  var r=(SH.items||[]).filter(function(x){return String(x.id)===String(id)})[0];if(!r||SH.busy)return;
+  var p=pts();if(p<r.puntos){toast('Te faltan '+(r.puntos-p)+' puntos para este premio.');return}
+  var im=imgUrl(r.imagen),d=document.createElement('div');d.className='rw-md';
+  d.innerHTML='<div class="rw-box">'+(im?'<img class="thumb" src="'+esc(im)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'<div class="big"><i class="fas fa-gift"></i></div>')
+    +'<h3>¿Reclamar este premio?</h3><p><b>'+esc(r.nombre)+'</b></p><div class="rw-calc"><span>'+p+' pts</span><i class="fas fa-arrow-right"></i><span style="color:var(--j)">'+(p-r.puntos)+' pts</span></div><p>Se descontarán <b>'+r.puntos+' puntos</b> de tu cuenta.</p>'
+    +'<button class="rw-btn main" id="rwYes" type="button">Sí, reclamar</button><button class="rw-btn" id="rwNo" type="button">Cancelar</button></div>';
   ov.appendChild(d);
-  d.onclick=function(e){if(e.target===d)d.remove()};
-  d.querySelector('#sbrpNo').onclick=function(){d.remove()};
-  d.querySelector('#sbrpYes').onclick=function(){var b=this;b.disabled=true;b.textContent='Reclamando…';
-    call('rewardClaim',{userId:String(currentUser.id),rewardId:id}).then(function(res){
-      try{userPoints=Number(res.pointsAfter)||0;currentUser.puntos=userPoints;saveSession();pointsDisplay.textContent=userPoints;menuUserPoints.textContent='✦ '+userPoints+' puntos'}catch(e){}
-      d.remove();try{SB_REWARD.confetti()}catch(e){}
-      toast('¡Listo! Reclamaste «'+res.premio+'». Te contactaremos para entregártelo.','¡Premio reclamado!','fa-gift');
-      SH.items=null;render()})
-    .catch(function(e){d.remove();toast((e&&e.message)||'No se pudo reclamar.','No se pudo reclamar','fa-circle-exclamation');SH.items=null;render()})}}
+  d.onclick=function(e){if(e.target===d&&!SH.busy)d.remove()};
+  d.querySelector('#rwNo').onclick=function(){if(!SH.busy)d.remove()};
+  d.querySelector('#rwYes').onclick=function(){
+    if(SH.busy)return;SH.busy=true;var b=this;b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Reclamando…';
+    call('rewardClaim',{userId:String(currentUser.id),rewardId:String(r.id)}).then(function(res){
+      var after=Number(res&&res.pointsAfter);setPts(isFinite(after)?after:p-r.puntos);
+      d.remove();SH.busy=false;confetti();
+      var ok=document.createElement('div');ok.className='rw-md';
+      ok.innerHTML='<div class="rw-box"><div class="big"><i class="fas fa-check"></i></div><h3>¡Premio reclamado!</h3><p><b>'+esc(r.nombre)+'</b></p><p>Quedó registrado como <b>Pendiente</b>. Te contactaremos por WhatsApp o correo para entregártelo.</p><button class="rw-btn main" id="rwSee" type="button">Ver mis reclamos</button><button class="rw-btn" id="rwOk" type="button">Seguir viendo premios</button></div>';
+      ov.appendChild(ok);
+      ok.querySelector('#rwSee').onclick=function(){SH.tab='claims';ok.remove();draw()};
+      ok.querySelector('#rwOk').onclick=function(){ok.remove()};
+      reload()})
+    .catch(function(e){SH.busy=false;d.remove();toast((e&&e.message)||'No se pudo reclamar el premio.','No se pudo reclamar','fa-circle-exclamation');reload()})}}
+
+/* ---------- clics ---------- */
+ov.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-tab],[data-flt],[data-rw],[data-a]');if(!t||!ov.contains(t))return;
+  if(t.dataset.tab){SH.tab=t.dataset.tab;draw();return}
+  if(t.dataset.flt){SH.flt=t.dataset.flt;draw();return}
+  if(t.dataset.rw){ask(t.dataset.rw);return}
+  var a=t.dataset.a;
+  if(a==='login'){close();try{showAuth('login')}catch(x){}}
+  else if(a==='reg'){close();try{showAuth('register')}catch(x){}}
+  else if(a==='retry'){reload()}
+  else if(a==='inv'){close();try{window.__sbrNoMenu=true;SBX.openRef()}catch(x){}finally{window.__sbrNoMenu=false}}
+  else if(a==='sync'){t.disabled=true;t.innerHTML='<i class="fas fa-spinner fa-spin"></i> Actualizando…';reload()}});
 
 function open(){
   mount();try{var m=document.getElementById('menuPanel');if(m&&m.classList.contains('open'))toggleMenu()}catch(e){}
-  SH.items=null;render();ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0;
-  if(isUser()){try{if(typeof refreshPointsSilently==='function')refreshPointsSilently().then(function(){if(ov.classList.contains('on'))render()}).catch(function(){})}catch(e){}}}
+  SH.tab='prizes';SH.flt='all';ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0;
+  if(isUser())reload();else draw()}
 window.SB_RECOMPENSAS={open:open,close:close};
 window.sbOpenRecompensas=open;
 
-function addMenu(){var p=document.getElementById('menuPanel');if(!p||document.getElementById('sbrwMenu'))return;
-  var a=p.querySelector('.menu-danger-item');if(!a)return;
-  var d=document.createElement('div');d.className='menu-item';d.id='sbrwMenu';d.innerHTML='<i class="fas fa-gift"></i><span>Recompensas</span>';d.onclick=open;a.parentNode.insertBefore(d,a)}
-setInterval(addMenu,1500);addMenu();
+/* ---------- entrada en el menú ☰ (sección Cuenta, justo debajo de Business) ---------- */
+function menu(){
+  var pn=document.getElementById('menuPanel');if(!pn)return;
+  var sec=Array.prototype.filter.call(pn.querySelectorAll('.menu-section'),function(s){var t=s.querySelector('.menu-section-title');return t&&/cuenta/i.test(t.textContent)})[0];if(!sec)return;
+  var d=document.getElementById('sbrwMenu');
+  if(!d){d=document.createElement('div');d.className='menu-item';d.id='sbrwMenu';d.innerHTML='<i class="fas fa-gift"></i><span>Recompensas</span><span class="menu-badge" id="sbrwBadge"></span>';d.onclick=open}
+  var biz=sec.querySelector('.menu-item[onclick*="sbOpenNegocios"]');
+  if(biz){if(biz.nextElementSibling!==d)biz.insertAdjacentElement('afterend',d)}
+  else if(d.parentNode!==sec)sec.insertBefore(d,sec.querySelector('.menu-item'));
+  var b=d.querySelector('#sbrwBadge');if(b){var u=isUser(),t=u?pts()+' pts':'';b.style.display=u?'':'none';if(b.textContent!==t)b.textContent=t}}
+setInterval(menu,1200);menu();
 })();
 </script>
 
 <style id="sb-rewards-admin-css">
 .sbrwa{color:#111;font-family:'Plus Jakarta Sans',system-ui,sans-serif}.sbrwa *{box-sizing:border-box}
-.sbrwa-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sbrwa-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
 .sbrwa-kpi{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .sbrwa-kpi i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#111;color:#fff;flex:none}
+.sbrwa-kpi.warn i{background:#b45309}.sbrwa-kpi.ok i{background:#15803d}
 .sbrwa-kpi b{display:block;font-size:1.5rem;line-height:1}.sbrwa-kpi span{display:block;font-size:.72rem;color:#666;margin-top:3px;font-weight:600}
 .sbrwa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.sbrwa-btn{border:1px solid rgba(17,17,17,.16);background:#fff;color:#111;border-radius:12px;padding:0 16px;height:42px;font:700 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sbrwa-btn{border:1px solid rgba(17,17,17,.16);background:#fff;color:#111;border-radius:12px;padding:0 16px;height:42px;font:700 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
 .sbrwa-btn:hover{box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}.sbrwa-btn:disabled{opacity:.55;cursor:wait}
 .sbrwa-btn.pri{background:#111;color:#fff;border-color:#111}.sbrwa-btn.danger{color:#b91c1c;border-color:rgba(185,28,28,.35)}.sbrwa-btn.sm{height:34px;padding:0 12px;font-size:.74rem;border-radius:10px}
-.sbrwa-tabs{display:flex;gap:6px;margin-bottom:16px}.sbrwa-tab{border:1px solid rgba(17,17,17,.14);background:#fff;color:#444;border-radius:999px;padding:8px 16px;font:700 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.sbrwa-tab.on{background:#111;color:#fff;border-color:#111}
+.sbrwa-btn.wa{color:#15803d;border-color:rgba(21,128,61,.4)}.sbrwa-btn.ico{padding:0;width:34px}
+.sbrwa-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.sbrwa-tab{border:1px solid rgba(17,17,17,.14);background:#fff;color:#444;border-radius:999px;padding:8px 16px;font:700 .78rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.sbrwa-tab.on{background:#111;color:#fff;border-color:#111}
+.sbrwa-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sbrwa-q{flex:1 1 220px;min-width:0;height:42px;border:1px solid rgba(17,17,17,.16);border-radius:12px;padding:0 14px;font:600 .84rem 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111}
+.sbrwa-sel{height:42px;border:1px solid rgba(17,17,17,.16);border-radius:12px;padding:0 10px;font:700 .78rem 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111;max-width:100%}
+.sbrwa-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.sbrwa-fc{border:1px solid rgba(17,17,17,.14);background:#fff;color:#444;border-radius:999px;padding:7px 13px;font:700 .74rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.sbrwa-fc em{font-style:normal;background:rgba(17,17,17,.08);border-radius:99px;padding:1px 7px;font-size:.68rem}.sbrwa-fc.on{background:#111;color:#fff;border-color:#111}.sbrwa-fc.on em{background:rgba(255,255,255,.22)}
+.sbrwa-bulk{display:none;gap:8px;align-items:center;flex-wrap:wrap;background:#111;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px}.sbrwa-bulk.on{display:flex}
+.sbrwa-bulk b{font-size:.82rem;margin-right:auto}.sbrwa-bulk .sbrwa-btn{height:34px;font-size:.74rem}
+.sbrwa-selall{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:#444;margin:0 2px 10px}
+.sbrwa-selall input,.sbrwa-ck input{width:18px;height:18px;accent-color:#111;cursor:pointer}
 .sbrwa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .sbrwa-empty{grid-column:1/-1;text-align:center;padding:46px 18px;background:#fff;border:1px dashed rgba(17,17,17,.25);border-radius:20px;color:#555}.sbrwa-empty i{font-size:2.2rem;color:#111;display:block;margin-bottom:10px}
 .sbrwa-card{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -22px rgba(0,0,0,.35)}
-.sbrwa-card.off{opacity:.6}
+.sbrwa-card.off{opacity:.62}
 .sbrwa-img{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#f1f1f2,#e4e4e7);display:grid;place-items:center;font-size:2.4rem;color:#a1a1aa}.sbrwa-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sbrwa-pts{position:absolute;left:10px;top:10px;z-index:1;background:#111;color:#ffd666;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.78rem}
-.sbrwa-st{position:absolute;right:10px;top:10px;z-index:1;background:#fff;border-radius:99px;padding:5px 10px;font-weight:800;font-size:.66rem;letter-spacing:.06em;color:#15803d}.sbrwa-st.p{color:#b45309}
+.sbrwa-st{position:absolute;right:10px;top:10px;z-index:1;background:#fff;border-radius:99px;padding:5px 10px;font-weight:800;font-size:.66rem;letter-spacing:.06em;color:#15803d}.sbrwa-st.p{color:#b45309}.sbrwa-st.r{color:#b91c1c}.sbrwa-st.b{color:#1d4ed8}
 .sbrwa-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.sbrwa-b h4{margin:0;font-size:1rem}.sbrwa-b p{margin:0;font-size:.8rem;color:#555;line-height:1.45;flex:1}
 .sbrwa-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;color:#666;font-weight:600;margin-top:4px}
-.sbrwa-act{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sbrwa-meter{height:6px;border-radius:99px;background:#eee;overflow:hidden;margin-top:4px}.sbrwa-meter i{display:block;height:100%;background:#111;border-radius:99px}.sbrwa-meter.low i{background:#b45309}.sbrwa-meter.out i{background:#b91c1c}
+.sbrwa-act{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.sbrwa-stk{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:.7rem;font-weight:800;color:#666;letter-spacing:.04em}.sbrwa-stk .sbrwa-btn{height:30px;padding:0 10px;font-size:.72rem;border-radius:9px}
 .sbrwa-list{display:grid;gap:10px}
 .sbrwa-row{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sbrwa-row.sel{border-color:#111;box-shadow:0 0 0 2px rgba(17,17,17,.12)}
 .sbrwa-row .th{width:46px;height:46px;border-radius:12px;background:#f1f1f2;overflow:hidden;display:grid;place-items:center;color:#a1a1aa;flex:none}.sbrwa-row .th img{width:100%;height:100%;object-fit:cover}
-.sbrwa-row .t{flex:1 1 200px;min-width:0;font-weight:700;font-size:.88rem}.sbrwa-row .t small{display:block;color:#666;font-weight:500;font-size:.74rem;margin-top:2px;word-break:break-word}
-.sbrwa-chip{font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:99px;background:#fef3c7;color:#b45309;text-transform:uppercase}.sbrwa-chip.Entregado{background:#dcfce7;color:#15803d}.sbrwa-chip.Cancelado{background:#fee2e2;color:#b91c1c}
+.sbrwa-row .t{flex:1 1 220px;min-width:0;font-weight:700;font-size:.88rem}.sbrwa-row .t small{display:block;color:#666;font-weight:500;font-size:.74rem;margin-top:2px;word-break:break-word}
+.sbrwa-row .t small.nt{color:#1d4ed8;font-weight:600}
+.sbrwa-cact{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sbrwa-tag{display:inline-block;margin-left:6px;font-size:.6rem;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:#111;color:#fff;vertical-align:middle}
+.sbrwa-chip{font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:99px;background:#fef3c7;color:#b45309;text-transform:uppercase}.sbrwa-chip.Entregado{background:#dcfce7;color:#15803d}.sbrwa-chip.Cancelado{background:#fee2e2;color:#b91c1c}.sbrwa-chip.Enproceso{background:#dbeafe;color:#1d4ed8}
+.sbrwa-more{display:block;margin:14px auto 0}
+.sbrwa-pan{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:20px;padding:18px}
+.sbrwa-pan h5{margin:0 0 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#555}
+.sbrwa-st2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.sbrwa-st2 .sbrwa-pan{display:flex;flex-direction:column;gap:2px}.sbrwa-st2 b{font-size:1.5rem;line-height:1.1}.sbrwa-st2 span{font-size:.74rem;color:#666;font-weight:600}
+.sbrwa-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.sbrwa-chart{display:flex;align-items:flex-end;gap:5px;height:130px;padding-top:8px}
+.sbrwa-chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.sbrwa-chart i{display:block;width:100%;max-width:26px;background:#111;border-radius:6px 6px 2px 2px;min-height:3px}.sbrwa-chart i.z{background:#e4e4e7}
+.sbrwa-chart small{font-size:.56rem;color:#777;font-weight:700;white-space:nowrap}.sbrwa-chart em{font-style:normal;font-size:.62rem;font-weight:800;color:#111}
+.sbrwa-hb{display:grid;gap:10px}.sbrwa-hb>div{display:grid;gap:4px}.sbrwa-hb .l{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700}.sbrwa-hb .l small{color:#666;font-weight:600;white-space:nowrap}
+.sbrwa-hb .l span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbrwa-hb .bar{height:8px;border-radius:99px;background:#eee;overflow:hidden}.sbrwa-hb .bar i{display:block;height:100%;background:#111;border-radius:99px}
+.sbrwa-al{display:grid;gap:8px}.sbrwa-al>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;font-weight:700}
+.sbrwa-al .k{font-size:.64rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;text-transform:uppercase;background:#fee2e2;color:#b91c1c}.sbrwa-al .k.w{background:#fef3c7;color:#b45309}.sbrwa-al .k.i{background:#dbeafe;color:#1d4ed8}
+.sbrwa-al button{border:1px solid rgba(17,17,17,.16);background:#fff;border-radius:99px;padding:4px 11px;font:700 .74rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;color:#111}
+.sbrwa-ok{color:#15803d;font-weight:700;font-size:.82rem}
 .sbrwa-md{position:fixed;inset:0;z-index:2147483300;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px}.sbrwa-md.on{display:flex}
-.sbrwa-box{background:#fff;color:#111;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.sbrwa-box{background:#fff;color:#111;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4);font-family:'Plus Jakarta Sans',system-ui,sans-serif}.sbrwa-box.wide{max-width:600px}
 .sbrwa-box h3{margin:0 0 4px;font-size:1.15rem}.sbrwa-box .sub{margin:0 0 14px;color:#666;font-size:.82rem}
 .sbrwa-box label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.04em;color:#444;margin:12px 0 5px}
-.sbrwa-box input,.sbrwa-box textarea{width:100%;border:1px solid rgba(17,17,17,.18);border-radius:12px;padding:11px 12px;font:600 .88rem 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111}
+.sbrwa-box input:not([type=checkbox]),.sbrwa-box textarea,.sbrwa-box select{width:100%;border:1px solid rgba(17,17,17,.18);border-radius:12px;padding:11px 12px;font:600 .88rem 'Plus Jakarta Sans',sans-serif;background:#fff;color:#111}
 .sbrwa-box textarea{min-height:76px;resize:vertical}.sbrwa-box .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sbrwa-box .hint{font-size:.7rem;color:#777;margin-top:4px;font-weight:500}.sbrwa-box .err{color:#b91c1c;font-size:.8rem;min-height:1.2em;margin:10px 0 0;font-weight:700}
 .sbrwa-box .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .sbrwa-prev{margin-top:8px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f1f1f2;display:none}.sbrwa-prev img{width:100%;height:100%;object-fit:cover}
 .sbrwa-sw{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.84rem;font-weight:700}.sbrwa-sw input{width:auto}
-@media(max-width:720px){.sbrwa-kpis{grid-template-columns:repeat(2,1fr)}.sbrwa-box .two{grid-template-columns:1fr}}
+.sbrwa-res{display:grid;gap:6px;max-height:190px;overflow:auto;margin-top:8px}
+.sbrwa-u{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1px solid rgba(17,17,17,.14);background:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;font:600 .8rem 'Plus Jakarta Sans',sans-serif;color:#111;width:100%}
+.sbrwa-u small{display:block;color:#666;font-weight:500;font-size:.72rem;margin-top:1px}.sbrwa-u b{white-space:nowrap;font-size:.78rem}.sbrwa-u.on{border-color:#111;background:#f4f4f5;box-shadow:0 0 0 2px rgba(17,17,17,.1)}
+.sbrwa-nb{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:20px;height:20px;border-radius:99px;background:#dc2626;color:#fff;font-style:normal;font-size:.66rem;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 6px}
+@media(max-width:720px){.sbrwa-box .two{grid-template-columns:1fr}.sbrwa-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.sbrwa-btn{height:40px}.sbrwa-btn.sm{height:34px}}
 </style>
 <script id="sb-rewards-admin-js">
 (function(){
 'use strict';
 if(window.__sbRewardsAdmin)return;window.__sbRewardsAdmin=true;
-var KEY_SS='sb_age_key',MIN=40;
-var S={items:[],claims:[],tab:'items',loaded:false};
+var KEY_SS='sb_age_key';
+var MONTHS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+var S={items:[],claims:[],min:40,low:3,tab:'items',built:'',loaded:false,sel:{},cl:100,
+  fi:{q:'',st:'all',sort:'orden'},fc:{q:'',st:'open',rw:'',days:'all'}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function say(m,t,ic){try{showToast(m,{title:t||'Recompensas',icon:ic||'fa-gift',duration:4200})}catch(e){alert(m)}}
 function getKey(){try{return sessionStorage.getItem(KEY_SS)||''}catch(e){return''}}
@@ -18873,67 +18755,341 @@ function setKey(k){try{sessionStorage.setItem(KEY_SS,k)}catch(e){}}
 function clearKey(){try{sessionStorage.removeItem(KEY_SS)}catch(e){}}
 function main(){return document.querySelector('#sbAdminPanel .sb-ultra-main')}
 function sec(){return document.getElementById('sbV11Rewards')}
+function $(sel,root){return(root||sec()||document).querySelector(sel)}
+function $$(sel,root){return Array.prototype.slice.call((root||sec()||document).querySelectorAll(sel))}
+function visible(){var s=sec();return !!(s&&s.classList.contains('active')&&s.style.display!=='none'&&s.offsetParent)}
 async function call(a,p){var r=await apiRequest(a,Object.assign({adminKey:getKey()},p||{}),{timeout:45000});if(r&&r.ok===false)throw new Error(r.error||'Error');return r}
 function friendly(e){var m=String(e&&e.message||e||'');
   if(/autorizado/i.test(m)){clearKey();return 'Contraseña de administrador incorrecta o vencida.'}
-  if(/no reconocida|unknown|acci[oó]n/i.test(m))return 'Tu Apps Script aún no tiene el código de recompensas: pega el archivo actualizado y publica una nueva versión.';
+  if(/no reconocida|unknown|acci[oó]n/i.test(m))return 'Tu Apps Script aún no tiene el código nuevo de recompensas: pega el archivo actualizado y publica una nueva versión.';
   return m||'Error inesperado.'}
 function fmt(iso){try{return new Date(iso).toLocaleString('es-GT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function fmtDay(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?(+m[3])+' '+MONTHS[+m[2]-1]+' '+m[1]:''}
+function cls(e){return String(e||'').replace(/\s+/g,'')}
+function nrm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function dur(ms){if(!(ms>0))return '—';var m=Math.round(ms/60000);if(m<60)return m+' min';var h=Math.floor(m/60);if(h<48)return h+' h '+(m%60)+' min';return Math.floor(h/24)+' d '+(h%24)+' h'}
+function vig(r){if(r.inicio&&r.fin)return 'Del '+fmtDay(r.inicio)+' al '+fmtDay(r.fin);if(r.inicio)return 'Desde '+fmtDay(r.inicio);if(r.fin)return 'Hasta '+fmtDay(r.fin);return ''}
+function waLink(c){var d=String(c.telefono||'').replace(/\D/g,'');if(!d)return '';if(d.length===8)d='502'+d;
+  var n=String(c.nombre||'').trim().split(/\s+/)[0]||'';var hi='Hola'+(n?' '+n:'')+', ';
+  var msg={Pendiente:hi+'recibimos tu reclamo de «'+c.premio+'» en SHEIBIS. Pronto te contactamos para coordinar la entrega.',
+    'En proceso':hi+'tu recompensa «'+c.premio+'» de SHEIBIS está en proceso. Te avisamos apenas esté lista.',
+    Entregado:hi+'tu recompensa «'+c.premio+'» de SHEIBIS ya fue entregada. ¡Gracias por ser parte de SHEIBIS!',
+    Cancelado:hi+'tu reclamo de «'+c.premio+'» en SHEIBIS fue cancelado y te devolvimos '+c.puntos+' puntos.'}[c.estado]||hi;
+  if(c.nota&&c.estado!=='Pendiente')msg+=' '+c.nota;
+  return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg)}
 
 /* ---------- ventana modal ---------- */
 var md=null;
-function modal(){if(!md){md=document.createElement('div');md.className='sbrwa-md';md.innerHTML='<div class="sbrwa-box"></div>';md.addEventListener('mousedown',function(e){if(e.target===md)md.classList.remove('on')});document.body.appendChild(md)}return md}
+function modal(wide){if(!md){md=document.createElement('div');md.className='sbrwa-md';md.innerHTML='<div class="sbrwa-box"></div>';md.addEventListener('mousedown',function(e){if(e.target===md)md.classList.remove('on')});document.body.appendChild(md)}
+  md.firstChild.className='sbrwa-box'+(wide?' wide':'');return md}
 function closeModal(){if(md)md.classList.remove('on')}
 
 /* ---------- carga ---------- */
-async function load(){
-  try{var r=await call('rewardAdminList');S.items=r.items||[];S.claims=r.claims||[];S.loaded=true;render()}
-  catch(e){var g=document.getElementById('sbrwaBody');if(g)g.innerHTML='<div class="sbrwa-empty"><i class="fas fa-triangle-exclamation"></i>'+esc(friendly(e))+'</div>'}}
+async function load(silent){
+  try{var r=await call('rewardAdminList');S.items=r.items||[];S.claims=r.claims||[];S.min=Number(r.minPoints)||40;S.low=Number(r.lowStock)||3;S.loaded=true;
+    var ok={};S.claims.forEach(function(c){if(S.sel[c.id]&&c.estado!=='Cancelado')ok[c.id]=true});S.sel=ok;
+    badge();if(visible())render()}
+  catch(e){if(silent)return;var g=$('#sbrwaBody');if(g)g.innerHTML='<div class="sbrwa-empty"><i class="fas fa-triangle-exclamation"></i>'+esc(friendly(e))+'</div>'}}
+function badge(){var n=S.claims.filter(function(c){return c.estado==='Pendiente'}).length;
+  var b=document.querySelector('[data-sb-rwa] .sbrwa-nb');if(b){b.textContent=n>99?'99+':n;b.style.display=n?'flex':'none'}}
 
 function shell(){
-  var s=sec();if(!s)return;
+  var s=sec();if(!s)return;S.built='';
   s.innerHTML='<div class="sbrwa"><div class="sbrwa-kpis" id="sbrwaKpis"></div>'
-   +'<div class="sbrwa-bar"><button class="sbrwa-btn pri" id="sbrwaNew"><i class="fas fa-plus"></i> Agregar recompensa</button><button class="sbrwa-btn" id="sbrwaRef"><i class="fas fa-rotate"></i> Actualizar</button></div>'
-   +'<div class="sbrwa-tabs"><button class="sbrwa-tab" data-t="items">Premios</button><button class="sbrwa-tab" data-t="claims">Reclamos</button></div><div id="sbrwaBody"></div></div>';
-  s.querySelector('#sbrwaNew').onclick=function(){edit(null)};
-  s.querySelector('#sbrwaRef').onclick=load;
-  Array.prototype.forEach.call(s.querySelectorAll('.sbrwa-tab'),function(b){b.onclick=function(){S.tab=b.dataset.t;render()}})}
+   +'<div class="sbrwa-bar"><button class="sbrwa-btn pri" id="sbrwaNew"><i class="fas fa-plus"></i> Agregar recompensa</button>'
+   +'<button class="sbrwa-btn" id="sbrwaGive"><i class="fas fa-hand-holding-heart"></i> Entregar a un cliente</button>'
+   +'<button class="sbrwa-btn" id="sbrwaMin"><i class="fas fa-sliders"></i> Mínimo de puntos</button>'
+   +'<button class="sbrwa-btn" id="sbrwaRef"><i class="fas fa-rotate"></i> Actualizar</button></div>'
+   +'<div class="sbrwa-tabs"><button class="sbrwa-tab" data-t="items">Premios</button><button class="sbrwa-tab" data-t="claims">Reclamos</button><button class="sbrwa-tab" data-t="stats">Resumen</button></div><div id="sbrwaBody"></div></div>';
+  $('#sbrwaNew').onclick=function(){edit(null)};
+  $('#sbrwaGive').onclick=give;
+  $('#sbrwaMin').onclick=minModal;
+  $('#sbrwaRef').onclick=function(){load()};
+  $$('.sbrwa-tab').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;render()}})}
+
+/* ---------- datos derivados ---------- */
+function openCount(){return S.claims.filter(function(c){return c.estado==='Pendiente'||c.estado==='En proceso'}).length}
+function kpis(){
+  var act=S.items.filter(function(x){return x.activo&&x.vigente}).length;
+  var ent=S.claims.filter(function(c){return c.estado==='Entregado'}).length;
+  var spent=S.claims.filter(function(c){return c.estado!=='Cancelado'}).reduce(function(a,c){return a+c.puntos},0);
+  var warnN=S.items.filter(function(x){return x.agotado||x.porAgotarse}).length;
+  var cli={};S.claims.forEach(function(c){if(c.estado!=='Cancelado')cli[c.userId]=1});
+  return '<div class="sbrwa-kpi"><i class="fas fa-gift"></i><div><b>'+act+'</b><span>Premios activos</span></div></div>'
+   +'<div class="sbrwa-kpi'+(openCount()?' warn':'')+'"><i class="fas fa-hourglass-half"></i><div><b>'+openCount()+'</b><span>Por atender</span></div></div>'
+   +'<div class="sbrwa-kpi ok"><i class="fas fa-circle-check"></i><div><b>'+ent+'</b><span>Entregados</span></div></div>'
+   +'<div class="sbrwa-kpi"><i class="fas fa-star"></i><div><b>'+spent+'</b><span>Puntos canjeados</span></div></div>'
+   +'<div class="sbrwa-kpi'+(warnN?' warn':'')+'"><i class="fas fa-box-open"></i><div><b>'+warnN+'</b><span>Agotados / por agotarse</span></div></div>'
+   +'<div class="sbrwa-kpi"><i class="fas fa-users"></i><div><b>'+Object.keys(cli).length+'</b><span>Clientes que canjearon</span></div></div>'}
 
 function render(){
-  var s=sec();if(!s)return;
-  var act=S.items.filter(function(x){return x.activo}).length,pend=S.claims.filter(function(c){return c.estado==='Pendiente'}).length,ent=S.claims.filter(function(c){return c.estado==='Entregado'}).length;
-  var spent=S.claims.filter(function(c){return c.estado!=='Cancelado'}).reduce(function(a,c){return a+c.puntos},0);
-  var k=s.querySelector('#sbrwaKpis');if(k)k.innerHTML=
-    '<div class="sbrwa-kpi"><i class="fas fa-gift"></i><div><b>'+act+'</b><span>Premios activos</span></div></div>'
-   +'<div class="sbrwa-kpi"><i class="fas fa-hourglass-half"></i><div><b>'+pend+'</b><span>Reclamos pendientes</span></div></div>'
-   +'<div class="sbrwa-kpi"><i class="fas fa-circle-check"></i><div><b>'+ent+'</b><span>Entregados</span></div></div>'
-   +'<div class="sbrwa-kpi"><i class="fas fa-star"></i><div><b>'+spent+'</b><span>Puntos canjeados</span></div></div>';
-  Array.prototype.forEach.call(s.querySelectorAll('.sbrwa-tab'),function(b){b.classList.toggle('on',b.dataset.t===S.tab);if(b.dataset.t==='claims')b.textContent='Reclamos'+(pend?' ('+pend+')':'')});
-  var body=s.querySelector('#sbrwaBody');if(!body)return;
-  if(S.tab==='claims'){
-    body.innerHTML=S.claims.length?'<div class="sbrwa-list">'+S.claims.map(function(c){
-      return '<div class="sbrwa-row"><div class="th">'+(c.imagen?'<img src="'+esc(c.imagen)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'<i class="fas fa-gift"></i>')+'</div>'
-       +'<div class="t">'+esc(c.premio)+'<small>'+esc(c.nombre)+' · '+esc(c.email)+'<br>'+esc(fmt(c.fecha))+' · '+c.puntos+' pts</small></div>'
-       +'<span class="sbrwa-chip '+esc(c.estado)+'">'+esc(c.estado)+'</span>'
-       +(c.estado==='Pendiente'?'<button class="sbrwa-btn sm pri" data-c="'+esc(c.id)+'" data-e="Entregado">Marcar entregado</button><button class="sbrwa-btn sm danger" data-c="'+esc(c.id)+'" data-e="Cancelado">Cancelar y devolver puntos</button>':'')+'</div>'}).join('')+'</div>'
-     :'<div class="sbrwa-grid"><div class="sbrwa-empty"><i class="fas fa-inbox"></i>Aún no hay reclamos.</div></div>';
-    Array.prototype.forEach.call(body.querySelectorAll('[data-c]'),function(b){b.onclick=function(){setClaim(b.dataset.c,b.dataset.e,b)}});return}
-  body.innerHTML='<div class="sbrwa-grid">'+(S.items.length?S.items.map(function(r){
-    return '<div class="sbrwa-card'+(r.activo?'':' off')+'"><div class="sbrwa-img"><span class="sbrwa-pts">★ '+r.puntos+' pts</span><span class="sbrwa-st'+(r.activo?'':' p')+'">'+(r.activo?'ACTIVO':'PAUSADO')+'</span><i class="fas fa-gift"></i>'+(r.imagen?'<img src="'+esc(r.imagen)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div>'
-     +'<div class="sbrwa-b"><h4>'+esc(r.nombre)+'</h4><p>'+esc(r.descripcion)+'</p><div class="sbrwa-meta"><span><i class="fas fa-box"></i> '+(r.ilimitado?'Stock ilimitado':r.disponibles+' de '+r.stock+' disponibles')+'</span><span><i class="fas fa-hand"></i> '+r.reclamados+' reclamados</span>'+(r.limiteUsuario?'<span><i class="fas fa-user"></i> Máx. '+r.limiteUsuario+' por cliente</span>':'')+'</div>'
-     +'<div class="sbrwa-act"><button class="sbrwa-btn sm" data-ed="'+esc(r.id)+'"><i class="fas fa-pen"></i> Editar</button><button class="sbrwa-btn sm" data-tg="'+esc(r.id)+'">'+(r.activo?'Pausar':'Activar')+'</button><button class="sbrwa-btn sm danger" data-del="'+esc(r.id)+'"><i class="fas fa-trash"></i></button></div></div></div>'}).join('')
-   :'<div class="sbrwa-empty"><i class="fas fa-gift"></i>Aún no has creado recompensas.<br>Pulsa «Agregar recompensa» para crear la primera.</div>')+'</div>';
-  Array.prototype.forEach.call(body.querySelectorAll('[data-ed]'),function(b){b.onclick=function(){edit(b.dataset.ed)}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-tg]'),function(b){b.onclick=function(){toggle(b.dataset.tg,b)}});
-  Array.prototype.forEach.call(body.querySelectorAll('[data-del]'),function(b){b.onclick=function(){del(b.dataset.del,b)}})}
+  var s=sec();if(!s||!$('#sbrwaKpis'))return;
+  $('#sbrwaKpis').innerHTML=kpis();
+  var pend=S.claims.filter(function(c){return c.estado==='Pendiente'}).length;
+  $$('.sbrwa-tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===S.tab);if(b.dataset.t==='claims')b.textContent='Reclamos'+(openCount()?' ('+openCount()+')':'')});
+  if(S.built!==S.tab){S.built=S.tab;build()}else fill()}
+
+function build(){
+  var body=$('#sbrwaBody');if(!body)return;
+  if(S.tab==='items'){
+    body.innerHTML='<div class="sbrwa-tools"><input class="sbrwa-q" id="sbrwaQ" placeholder="Buscar premio…" value="'+esc(S.fi.q)+'">'
+     +'<select class="sbrwa-sel" id="sbrwaSort"><option value="orden">Orden manual</option><option value="costAsc">Costo: menor a mayor</option><option value="costDesc">Costo: mayor a menor</option><option value="claimed">Más reclamados</option><option value="new">Más recientes</option></select>'
+     +'<button class="sbrwa-btn sm" id="sbrwaXI"><i class="fas fa-file-csv"></i> Exportar CSV</button></div>'
+     +'<div class="sbrwa-chips" id="sbrwaChips"></div><div id="sbrwaList"></div>';
+    $('#sbrwaSort').value=S.fi.sort;
+    $('#sbrwaQ').oninput=function(){S.fi.q=this.value;fill()};
+    $('#sbrwaSort').onchange=function(){S.fi.sort=this.value;fill()};
+    $('#sbrwaXI').onclick=exportItems}
+  else if(S.tab==='claims'){
+    body.innerHTML='<div class="sbrwa-tools"><input class="sbrwa-q" id="sbrwaCQ" placeholder="Buscar cliente, correo, teléfono, premio o código…" value="'+esc(S.fc.q)+'">'
+     +'<select class="sbrwa-sel" id="sbrwaCR"></select>'
+     +'<select class="sbrwa-sel" id="sbrwaCD"><option value="all">Todo el tiempo</option><option value="today">Hoy</option><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option></select>'
+     +'<button class="sbrwa-btn sm" id="sbrwaXC"><i class="fas fa-file-csv"></i> Exportar CSV</button></div>'
+     +'<div class="sbrwa-chips" id="sbrwaChips"></div><div class="sbrwa-bulk" id="sbrwaBulk"></div><div id="sbrwaList"></div>';
+    $('#sbrwaCD').value=S.fc.days;
+    $('#sbrwaCQ').oninput=function(){S.fc.q=this.value;S.cl=100;fill()};
+    $('#sbrwaCR').onchange=function(){S.fc.rw=this.value;S.cl=100;fill()};
+    $('#sbrwaCD').onchange=function(){S.fc.days=this.value;S.cl=100;fill()};
+    $('#sbrwaXC').onclick=exportClaims}
+  else body.innerHTML='<div id="sbrwaList"></div>';
+  fill()}
+function fill(){if(S.tab==='items')fillItems();else if(S.tab==='claims')fillClaims();else fillStats()}
+
+/* ---------- PREMIOS ---------- */
+var IF={all:['Todos',function(){return true}],on:['Activos',function(r){return r.activo&&r.vigente}],off:['Pausados',function(r){return !r.activo}],
+  low:['Por agotarse',function(r){return r.porAgotarse}],out:['Agotados',function(r){return r.agotado}],sched:['Programados',function(r){return r.programado}],exp:['Vencidos',function(r){return r.vencido}]};
+function itemsView(){
+  var q=nrm(S.fi.q),f=IF[S.fi.st]?IF[S.fi.st][1]:IF.all[1];
+  var list=S.items.filter(function(r){return f(r)&&(!q||nrm(r.nombre+' '+r.descripcion).indexOf(q)>=0)});
+  var so=S.fi.sort;
+  if(so==='costAsc')list.sort(function(a,b){return a.puntos-b.puntos});
+  else if(so==='costDesc')list.sort(function(a,b){return b.puntos-a.puntos});
+  else if(so==='claimed')list.sort(function(a,b){return b.reclamados-a.reclamados});
+  else if(so==='new')list.sort(function(a,b){return String(b.creado).localeCompare(String(a.creado))});
+  return list}
+function fillItems(){
+  var ch=$('#sbrwaChips');
+  if(ch){ch.innerHTML=Object.keys(IF).map(function(k){var n=S.items.filter(IF[k][1]).length;if(!n&&k!=='all'&&k!=='on'&&k!=='off'&&S.fi.st!==k)return '';
+    return '<button class="sbrwa-fc'+(S.fi.st===k?' on':'')+'" data-f="'+k+'">'+IF[k][0]+' <em>'+n+'</em></button>'}).join('');
+    $$('[data-f]',ch).forEach(function(b){b.onclick=function(){S.fi.st=b.dataset.f;fillItems()}})}
+  var box=$('#sbrwaList');if(!box)return;
+  var list=itemsView(),canMove=S.fi.sort==='orden'&&S.fi.st==='all'&&!S.fi.q;
+  box.innerHTML='<div class="sbrwa-grid">'+(list.length?list.map(function(r){return card(r,canMove)}).join('')
+    :S.items.length?'<div class="sbrwa-empty"><i class="fas fa-filter"></i>No hay premios con ese filtro.</div>'
+    :'<div class="sbrwa-empty"><i class="fas fa-gift"></i>Aún no has creado recompensas.<br>Pulsa «Agregar recompensa» para crear la primera.</div>')+'</div>';
+  $$('[data-ed]',box).forEach(function(b){b.onclick=function(){edit(b.dataset.ed)}});
+  $$('[data-dup]',box).forEach(function(b){b.onclick=function(){edit(b.dataset.dup,true)}});
+  $$('[data-tg]',box).forEach(function(b){b.onclick=function(){toggle(b.dataset.tg,b)}});
+  $$('[data-del]',box).forEach(function(b){b.onclick=function(){del(b.dataset.del,b)}});
+  $$('[data-sk]',box).forEach(function(b){b.onclick=function(){var p=b.dataset.sk.split('|');stock(p[0],parseInt(p[1],10),b)}});
+  $$('[data-mv]',box).forEach(function(b){b.onclick=function(){var p=b.dataset.mv.split('|');move(p[0],parseInt(p[1],10))}})}
+function card(r,canMove){
+  var label=!r.activo?['PAUSADO','p']:r.vencido?['VENCIDO','r']:r.programado?['PROGRAMADO','b']:r.agotado?['AGOTADO','r']:r.porAgotarse?['POR AGOTARSE','p']:['ACTIVO',''];
+  var pct=r.ilimitado?0:Math.min(100,Math.round(r.reclamados/r.stock*100));
+  var i=S.items.indexOf(r);
+  return '<div class="sbrwa-card'+(r.activo&&r.vigente?'':' off')+'"><div class="sbrwa-img"><span class="sbrwa-pts">★ '+r.puntos+' pts</span><span class="sbrwa-st '+label[1]+'">'+label[0]+'</span><i class="fas fa-gift"></i>'+(r.imagen?'<img src="'+esc(r.imagen)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div>'
+   +'<div class="sbrwa-b"><h4>'+esc(r.nombre)+'</h4><p>'+esc(r.descripcion)+'</p>'
+   +'<div class="sbrwa-meta"><span><i class="fas fa-box"></i> '+(r.ilimitado?'Stock ilimitado':r.disponibles+' de '+r.stock+' disponibles')+'</span><span><i class="fas fa-hand"></i> '+r.reclamados+' reclamados</span>'+(r.limiteUsuario?'<span><i class="fas fa-user"></i> Máx. '+r.limiteUsuario+' por cliente</span>':'')+(vig(r)?'<span><i class="fas fa-calendar-days"></i> '+vig(r)+'</span>':'')+'</div>'
+   +(r.ilimitado?'':'<div class="sbrwa-meter'+(r.agotado?' out':r.porAgotarse?' low':'')+'"><i style="width:'+pct+'%"></i></div>')
+   +(r.ilimitado?'':'<div class="sbrwa-stk">STOCK <button class="sbrwa-btn" data-sk="'+esc(r.id)+'|-1">−1</button><button class="sbrwa-btn" data-sk="'+esc(r.id)+'|1">+1</button><button class="sbrwa-btn" data-sk="'+esc(r.id)+'|10">+10</button></div>')
+   +'<div class="sbrwa-act"><button class="sbrwa-btn sm" data-ed="'+esc(r.id)+'"><i class="fas fa-pen"></i> Editar</button><button class="sbrwa-btn sm" data-dup="'+esc(r.id)+'" title="Duplicar"><i class="fas fa-copy"></i></button><button class="sbrwa-btn sm" data-tg="'+esc(r.id)+'">'+(r.activo?'Pausar':'Activar')+'</button><button class="sbrwa-btn sm danger" data-del="'+esc(r.id)+'"><i class="fas fa-trash"></i></button>'
+   +(canMove?'<button class="sbrwa-btn sm ico" data-mv="'+esc(r.id)+'|-1" title="Subir"'+(i<=0?' disabled':'')+'><i class="fas fa-arrow-up"></i></button><button class="sbrwa-btn sm ico" data-mv="'+esc(r.id)+'|1" title="Bajar"'+(i>=S.items.length-1?' disabled':'')+'><i class="fas fa-arrow-down"></i></button>':'')
+   +'</div></div></div>'}
 
 async function toggle(id,b){var r=S.items.filter(function(x){return x.id===id})[0];if(!r)return;b.disabled=true;
   try{await call('rewardAdminToggle',{id:id,activo:!r.activo});say(r.activo?'Recompensa pausada.':'Recompensa activada.');await load()}catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
 async function del(id,b){var r=S.items.filter(function(x){return x.id===id})[0];if(!r||!confirm('¿Eliminar «'+r.nombre+'»? Los reclamos ya hechos se conservan.'))return;b.disabled=true;
   try{await call('rewardAdminDelete',{id:id});say('Recompensa eliminada.','Recompensas','fa-trash');await load()}catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
-async function setClaim(id,estado,b){
-  if(estado==='Cancelado'&&!confirm('Se cancelará el reclamo y se devolverán los puntos al cliente. ¿Continuar?'))return;
-  b.disabled=true;try{await call('rewardClaimStatus',{id:id,estado:estado});say(estado==='Entregado'?'Marcado como entregado.':'Reclamo cancelado y puntos devueltos.');await load()}catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
+async function stock(id,delta,b){b.disabled=true;
+  try{var r=await call('rewardAdminStock',{id:id,delta:delta});say('Stock actualizado: '+r.stock+' en total ('+r.disponibles+' disponibles).','Recompensas','fa-box');await load()}
+  catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');b.disabled=false}}
+async function move(id,dir){
+  var i=S.items.findIndex(function(x){return x.id===id}),j=i+dir;if(i<0||j<0||j>=S.items.length)return;
+  var t=S.items[i];S.items[i]=S.items[j];S.items[j]=t;
+  S.items.forEach(function(x,k){x.orden=(k+1)*10});fillItems();
+  try{await call('rewardAdminReorder',{ids:S.items.map(function(x){return x.id})})}
+  catch(e){say(friendly(e),'Recompensas','fa-circle-exclamation');load()}}
+
+/* ---------- RECLAMOS ---------- */
+function claimsView(skipSt){
+  var q=nrm(S.fc.q),now=Date.now(),since=0;
+  if(S.fc.days==='today'){var d=new Date();d.setHours(0,0,0,0);since=d.getTime()}else if(S.fc.days!=='all')since=now-parseInt(S.fc.days,10)*864e5;
+  return S.claims.filter(function(c){
+    if(S.fc.rw&&c.rewardId!==S.fc.rw)return false;
+    if(since&&new Date(c.fecha).getTime()<since)return false;
+    if(q&&nrm([c.premio,c.nombre,c.email,c.telefono,c.id,c.nota].join(' ')).indexOf(q)<0)return false;
+    if(!skipSt){var st=S.fc.st;if(st==='open'&&!(c.estado==='Pendiente'||c.estado==='En proceso'))return false;if(st!=='open'&&st!=='all'&&c.estado!==st)return false}
+    return true})}
+function fillClaims(){
+  var sl=$('#sbrwaCR');
+  if(sl){var seen={},opts='<option value="">Todos los premios</option>';S.claims.forEach(function(c){if(!seen[c.rewardId]){seen[c.rewardId]=1;opts+='<option value="'+esc(c.rewardId)+'">'+esc(c.premio)+'</option>'}});
+    if(sl.dataset.sig!==opts){sl.innerHTML=opts;sl.dataset.sig=opts}sl.value=S.fc.rw}
+  var base=claimsView(true);
+  var CH=[['open','Por atender',function(c){return c.estado==='Pendiente'||c.estado==='En proceso'}],['all','Todos',function(){return true}],['Pendiente','Pendientes'],['En proceso','En proceso'],['Entregado','Entregados'],['Cancelado','Cancelados']];
+  var ch=$('#sbrwaChips');
+  if(ch){ch.innerHTML=CH.map(function(k){var n=base.filter(function(c){return k[2]?k[2](c):c.estado===k[0]}).length;
+    return '<button class="sbrwa-fc'+(S.fc.st===k[0]?' on':'')+'" data-f="'+esc(k[0])+'">'+k[1]+' <em>'+n+'</em></button>'}).join('');
+    $$('[data-f]',ch).forEach(function(b){b.onclick=function(){S.fc.st=b.dataset.f;S.cl=100;fillClaims()}})}
+  var list=claimsView(false),box=$('#sbrwaList');if(!box)return;
+  var shown=list.slice(0,S.cl),elig=list.filter(function(c){return c.estado!=='Cancelado'});
+  var allSel=elig.length&&elig.every(function(c){return S.sel[c.id]});
+  box.innerHTML=(elig.length?'<label class="sbrwa-selall"><input type="checkbox" id="sbrwaAll"'+(allSel?' checked':'')+'> Seleccionar todos los visibles ('+elig.length+')</label>':'')
+   +(list.length?'<div class="sbrwa-list">'+shown.map(claimRow).join('')+'</div>'+(list.length>shown.length?'<button class="sbrwa-btn sbrwa-more" id="sbrwaMore">Mostrar más ('+(list.length-shown.length)+')</button>':'')
+    :'<div class="sbrwa-grid"><div class="sbrwa-empty"><i class="fas '+(S.claims.length?(S.fc.st==='open'&&!S.fc.q?'fa-circle-check':'fa-filter'):'fa-inbox')+'"></i>'+(S.claims.length?(S.fc.st==='open'&&!S.fc.q?'No tienes reclamos por atender.':'No hay reclamos con ese filtro.'):'Aún no hay reclamos.')+'</div></div>');
+  var al=$('#sbrwaAll');if(al)al.onchange=function(){var on=this.checked;elig.forEach(function(c){if(on)S.sel[c.id]=true;else delete S.sel[c.id]});fillClaims()};
+  var mr=$('#sbrwaMore');if(mr)mr.onclick=function(){S.cl+=100;fillClaims()};
+  $$('[data-sel]',box).forEach(function(b){b.onchange=function(){if(this.checked)S.sel[b.dataset.sel]=true;else delete S.sel[b.dataset.sel];fillClaims()}});
+  $$('[data-c]',box).forEach(function(b){b.onclick=function(){changeStatus([b.dataset.c],b.dataset.e)}});
+  $$('[data-note]',box).forEach(function(b){b.onclick=function(){noteModal(b.dataset.note)}});
+  bulkBar()}
+function claimRow(c){
+  var tel=waLink(c),btns='';
+  if(c.estado==='Pendiente')btns='<button class="sbrwa-btn sm" data-c="'+esc(c.id)+'" data-e="En proceso">En proceso</button><button class="sbrwa-btn sm pri" data-c="'+esc(c.id)+'" data-e="Entregado">Entregar</button><button class="sbrwa-btn sm danger" data-c="'+esc(c.id)+'" data-e="Cancelado">Cancelar</button>';
+  else if(c.estado==='En proceso')btns='<button class="sbrwa-btn sm pri" data-c="'+esc(c.id)+'" data-e="Entregado">Entregar</button><button class="sbrwa-btn sm danger" data-c="'+esc(c.id)+'" data-e="Cancelado">Cancelar</button>';
+  else if(c.estado==='Entregado')btns='<button class="sbrwa-btn sm" data-c="'+esc(c.id)+'" data-e="Pendiente">Reabrir</button>';
+  return '<div class="sbrwa-row'+(S.sel[c.id]?' sel':'')+'">'+(c.estado!=='Cancelado'?'<label class="sbrwa-ck"><input type="checkbox" data-sel="'+esc(c.id)+'"'+(S.sel[c.id]?' checked':'')+'></label>':'')
+   +'<div class="th">'+(c.imagen?'<img src="'+esc(c.imagen)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'<i class="fas fa-gift"></i>')+'</div>'
+   +'<div class="t">'+esc(c.premio)+(c.origen==='admin'?'<span class="sbrwa-tag">MANUAL</span>':'')
+   +'<small>'+esc(c.nombre)+(c.email?' · '+esc(c.email):'')+(c.telefono?' · '+esc(c.telefono):'')+'<br>'+esc(fmt(c.fecha))+' · '+c.puntos+' pts'+(c.actualizado&&c.estado!=='Pendiente'?' · actualizado '+esc(fmt(c.actualizado)):'')+'</small>'
+   +(c.nota?'<small class="nt"><i class="fas fa-comment"></i> '+esc(c.nota)+'</small>':'')+'</div>'
+   +'<span class="sbrwa-chip '+cls(c.estado)+'">'+esc(c.estado)+'</span>'
+   +'<div class="sbrwa-cact">'+btns+'<button class="sbrwa-btn sm ico" data-note="'+esc(c.id)+'" title="Nota para el cliente"><i class="fas fa-comment-dots"></i></button>'
+   +(tel?'<a class="sbrwa-btn sm ico wa" href="'+esc(tel)+'" target="_blank" rel="noopener" title="Avisar por WhatsApp"><i class="fab fa-whatsapp"></i></a>':'')+'</div></div>'}
+function bulkBar(){
+  var bb=$('#sbrwaBulk');if(!bb)return;var ids=Object.keys(S.sel);
+  if(!ids.length){bb.classList.remove('on');bb.innerHTML='';return}
+  bb.classList.add('on');
+  bb.innerHTML='<b>'+ids.length+' seleccionado'+(ids.length>1?'s':'')+'</b><button class="sbrwa-btn" data-b="En proceso">En proceso</button><button class="sbrwa-btn" data-b="Entregado"><i class="fas fa-circle-check"></i> Entregar</button><button class="sbrwa-btn" data-b="Cancelado">Cancelar y devolver</button><button class="sbrwa-btn" data-b="x"><i class="fas fa-xmark"></i></button>';
+  $$('[data-b]',bb).forEach(function(b){b.onclick=function(){if(b.dataset.b==='x'){S.sel={};fillClaims()}else changeStatus(Object.keys(S.sel),b.dataset.b)}})}
+
+/* Cambia el estado de uno o varios reclamos (pide una nota al entregar o cancelar). */
+function changeStatus(ids,estado){
+  if(!ids.length)return;
+  var omit=0;
+  if(ids.length>1){
+    var okFrom={'En proceso':['Pendiente'],Entregado:['Pendiente','En proceso'],Cancelado:['Pendiente','En proceso'],Pendiente:['Entregado','En proceso']}[estado]||[];
+    var keep=ids.filter(function(id){var c=S.claims.filter(function(x){return x.id===id})[0];return c&&okFrom.indexOf(c.estado)>=0});
+    omit=ids.length-keep.length;ids=keep;
+    if(!ids.length){say('Ninguno de los reclamos seleccionados puede pasar a «'+estado+'».','Recompensas','fa-circle-exclamation');return}
+  }
+  var many=ids.length>1;
+  if(estado==='Entregado'||estado==='Cancelado'){
+    var pts=ids.reduce(function(a,id){var c=S.claims.filter(function(x){return x.id===id})[0];return a+(c&&c.estado!=='Cancelado'?c.puntos:0)},0);
+    var m=modal(),bx=m.firstChild;
+    bx.innerHTML='<h3>'+(estado==='Entregado'?'Marcar como entregado':'Cancelar y devolver puntos')+'</h3>'
+     +'<p class="sub">'+(estado==='Entregado'?(many?ids.length+' reclamos pasarán a «Entregado».':'El reclamo pasará a «Entregado».'):(many?ids.length+' reclamos serán cancelados. ':'')+'Se devolverán '+pts+' puntos a los clientes y se repondrá el stock. Esto no se puede deshacer.')+'</p>'
+     +'<label>NOTA PARA EL CLIENTE (OPCIONAL)</label><textarea id="rwNt" maxlength="300" placeholder="'+(estado==='Entregado'?'Ej: Pasa a recogerlo el viernes en la tienda.':'Ej: Se agotó el producto, te devolvimos tus puntos.')+'"></textarea><div class="hint">El cliente la verá en su historial de recompensas.</div>'
+     +'<p class="err" id="rwE"></p><div class="foot"><button class="sbrwa-btn" id="rwC">Volver</button><button class="sbrwa-btn '+(estado==='Entregado'?'pri':'danger')+'" id="rwG">'+(estado==='Entregado'?'Confirmar entrega':'Cancelar reclamo'+(many?'s':''))+'</button></div>';
+    m.classList.add('on');setTimeout(function(){bx.querySelector('#rwNt').focus()},50);
+    bx.querySelector('#rwC').onclick=closeModal;
+    bx.querySelector('#rwG').onclick=async function(){var b=this,nt=bx.querySelector('#rwNt').value.trim();b.disabled=true;b.textContent='Guardando…';
+      try{await runStatus(ids,estado,nt,omit);closeModal()}catch(e){bx.querySelector('#rwE').textContent=friendly(e);b.disabled=false;b.textContent='Reintentar'}};
+    return}
+  runStatus(ids,estado,'',omit).catch(function(e){say(friendly(e),'Recompensas','fa-circle-exclamation')})}
+async function runStatus(ids,estado,nota,omit){
+  var p=nota?{nota:nota}:{},r;
+  if(ids.length===1)r=await call('rewardClaimStatus',Object.assign({id:ids[0],estado:estado},p));
+  else r=await call('rewardClaimBulk',Object.assign({ids:ids,estado:estado},p));
+  S.sel={};
+  var msg=ids.length===1?(estado==='Cancelado'?'Reclamo cancelado y puntos devueltos.':'Reclamo actualizado: '+estado+'.'):(r.changed||0)+' reclamo(s) actualizados a «'+estado+'»'+((r.skipped||omit)?' · '+((r.skipped||0)+(omit||0))+' omitido(s)':'')+(estado==='Cancelado'&&r.refunded?' · '+r.refunded+' pts devueltos':'')+'.';
+  say(msg,'Recompensas',estado==='Cancelado'?'fa-rotate-left':'fa-circle-check');await load()}
+function noteModal(id){
+  var c=S.claims.filter(function(x){return x.id===id})[0];if(!c)return;
+  var m=modal(),bx=m.firstChild;
+  bx.innerHTML='<h3>Nota para el cliente</h3><p class="sub">'+esc(c.premio)+' · '+esc(c.nombre)+'</p><label>NOTA</label><textarea id="rwNt" maxlength="300" placeholder="Ej: Tu premio estará listo el lunes.">'+esc(c.nota)+'</textarea><div class="hint">No cambia el estado del reclamo. El cliente la ve en su historial.</div><p class="err" id="rwE"></p><div class="foot"><button class="sbrwa-btn" id="rwC">Cancelar</button><button class="sbrwa-btn pri" id="rwG">Guardar nota</button></div>';
+  m.classList.add('on');bx.querySelector('#rwC').onclick=closeModal;
+  bx.querySelector('#rwG').onclick=async function(){var b=this;b.disabled=true;b.textContent='Guardando…';
+    try{await call('rewardClaimStatus',{id:id,estado:c.estado,nota:bx.querySelector('#rwNt').value.trim()});closeModal();say('Nota guardada.');await load()}
+    catch(e){bx.querySelector('#rwE').textContent=friendly(e);b.disabled=false;b.textContent='Guardar nota'}}}
+
+/* ---------- RESUMEN ---------- */
+function fillStats(){
+  var box=$('#sbrwaList');if(!box)return;
+  var valid=S.claims.filter(function(c){return c.estado!=='Cancelado'}),ent=S.claims.filter(function(c){return c.estado==='Entregado'});
+  var canc=S.claims.length-valid.length;
+  var tasa=valid.length?Math.round(ent.length/valid.length*100):0,pc=S.claims.length?Math.round(canc/S.claims.length*100):0;
+  var tm=ent.map(function(c){return new Date(c.actualizado).getTime()-new Date(c.fecha).getTime()}).filter(function(x){return x>0});
+  var avg=tm.length?tm.reduce(function(a,b){return a+b},0)/tm.length:0;
+  var d30=Date.now()-30*864e5,p30=valid.filter(function(c){return new Date(c.fecha).getTime()>=d30}).reduce(function(a,c){return a+c.puntos},0);
+  var pTot=valid.reduce(function(a,c){return a+c.puntos},0);
+  var days=[];for(var i=13;i>=0;i--){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push({k:d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(),l:d.getDate()+'/'+(d.getMonth()+1),n:0})}
+  valid.forEach(function(c){var d=new Date(c.fecha),k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();days.forEach(function(x){if(x.k===k)x.n++})});
+  var mx=Math.max.apply(null,days.map(function(x){return x.n}).concat([1])),tot14=days.reduce(function(a,x){return a+x.n},0);
+  var byR={};valid.forEach(function(c){var o=byR[c.rewardId]||(byR[c.rewardId]={n:0,p:0,name:c.premio});o.n++;o.p+=c.puntos});
+  var top=Object.keys(byR).map(function(k){return byR[k]}).sort(function(a,b){return b.n-a.n}).slice(0,6),tmx=top.length?top[0].n:1;
+  var byU={};valid.forEach(function(c){var o=byU[c.userId]||(byU[c.userId]={n:0,p:0,name:c.nombre||c.email||c.userId});o.n++;o.p+=c.puntos});
+  var topU=Object.keys(byU).map(function(k){return byU[k]}).sort(function(a,b){return b.n-a.n||b.p-a.p}).slice(0,5),umx=topU.length?topU[0].n:1;
+  function names(f,k,t){var l=S.items.filter(f);return l.length?'<div><span class="k '+k+'">'+t+' ('+l.length+')</span>'+l.map(function(r){return '<button data-ed="'+esc(r.id)+'">'+esc(r.nombre)+'</button>'}).join('')+'</div>':''}
+  var alerts=names(function(r){return r.agotado&&r.activo},'','Agotados')+names(function(r){return r.porAgotarse&&r.activo},'w','Por agotarse')
+    +names(function(r){return r.vencido&&r.activo},'w','Vencidos aún activos')+names(function(r){return r.programado},'i','Programados')
+    +names(function(r){return r.activo&&r.vigente&&!r.agotado&&!r.reclamados},'i','Sin reclamos todavía');
+  box.innerHTML='<div class="sbrwa-st2">'
+   +'<div class="sbrwa-pan"><b>'+tasa+'%</b><span>Tasa de entrega ('+ent.length+' de '+valid.length+')</span></div>'
+   +'<div class="sbrwa-pan"><b>'+dur(avg)+'</b><span>Tiempo promedio hasta entregar</span></div>'
+   +'<div class="sbrwa-pan"><b>'+p30+' pts</b><span>Canjeados en los últimos 30 días</span></div>'
+   +'<div class="sbrwa-pan"><b>'+pTot+' pts</b><span>Canjeados en total · '+pc+'% cancelados</span></div></div>'
+   +'<div class="sbrwa-pan" style="margin-bottom:12px"><h5>Reclamos por día · últimos 14 días ('+tot14+')</h5><div class="sbrwa-chart">'+days.map(function(x){return '<div>'+(x.n?'<em>'+x.n+'</em>':'')+'<i class="'+(x.n?'':'z')+'" style="height:'+(x.n?Math.max(6,Math.round(x.n/mx*88)):3)+'%"></i><small>'+x.l+'</small></div>'}).join('')+'</div></div>'
+   +'<div class="sbrwa-cols"><div class="sbrwa-pan"><h5>Premios más reclamados</h5>'+(top.length?'<div class="sbrwa-hb">'+top.map(function(o){return '<div><div class="l"><span>'+esc(o.name)+'</span><small>'+o.n+' · '+o.p+' pts</small></div><div class="bar"><i style="width:'+Math.round(o.n/tmx*100)+'%"></i></div></div>'}).join('')+'</div>':'<span class="sbrwa-ok" style="color:#777">Todavía no hay reclamos.</span>')+'</div>'
+   +'<div class="sbrwa-pan"><h5>Clientes que más canjean</h5>'+(topU.length?'<div class="sbrwa-hb">'+topU.map(function(o){return '<div><div class="l"><span>'+esc(o.name)+'</span><small>'+o.n+' · '+o.p+' pts</small></div><div class="bar"><i style="width:'+Math.round(o.n/umx*100)+'%"></i></div></div>'}).join('')+'</div>':'<span class="sbrwa-ok" style="color:#777">Todavía no hay reclamos.</span>')+'</div></div>'
+   +'<div class="sbrwa-pan"><h5>Necesitan tu atención</h5>'+(alerts?'<div class="sbrwa-al">'+alerts+'</div>':'<span class="sbrwa-ok"><i class="fas fa-circle-check"></i> Todo en orden: ningún premio agotado ni por vencer.</span>')+'</div>';
+  $$('[data-ed]',box).forEach(function(b){b.onclick=function(){edit(b.dataset.ed)}})}
+
+/* ---------- exportar CSV ---------- */
+function csv(rows,name){
+  var s='\ufeff'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
+function stamp(){var d=new Date();return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+function exportItems(){var l=itemsView();if(!l.length){say('No hay premios para exportar.','Recompensas','fa-circle-exclamation');return}
+  csv([['id','nombre','descripcion','puntos','stock (0=ilimitado)','disponibles','reclamados','limite por cliente','activo','desde','hasta','orden']].concat(l.map(function(r){return [r.id,r.nombre,r.descripcion,r.puntos,r.stock,r.ilimitado?'ilimitado':r.disponibles,r.reclamados,r.limiteUsuario||'',r.activo?'si':'no',r.inicio,r.fin,r.orden]})),'recompensas_'+stamp()+'.csv');say('Premios exportados.','Recompensas','fa-file-csv')}
+function exportClaims(){var l=claimsView(false);if(!l.length){say('No hay reclamos para exportar con ese filtro.','Recompensas','fa-circle-exclamation');return}
+  csv([['codigo','fecha','premio','cliente','correo','telefono','puntos','estado','nota','origen','actualizado']].concat(l.map(function(c){return [c.id,fmt(c.fecha),c.premio,c.nombre,c.email,c.telefono,c.puntos,c.estado,c.nota,c.origen==='admin'?'manual':'cliente',c.actualizado?fmt(c.actualizado):'']})),'reclamos_'+stamp()+'.csv');say(l.length+' reclamos exportados.','Recompensas','fa-file-csv')}
+
+/* ---------- mínimo de puntos ---------- */
+function minModal(){
+  var cheap=S.items.length?Math.min.apply(null,S.items.map(function(r){return r.puntos})):0;
+  var m=modal(),bx=m.firstChild;
+  bx.innerHTML='<h3>Mínimo de puntos para reclamar</h3><p class="sub">Un cliente necesita tener al menos esta cantidad para poder canjear cualquier premio.</p>'
+   +'<label>PUNTOS MÍNIMOS</label><input id="rwM" type="number" min="1" step="1" value="'+S.min+'"><div class="hint">'+(cheap?'Tu premio más barato cuesta '+cheap+' pts. ':'')+'Los premios nuevos no pueden costar menos que este mínimo.</div>'
+   +'<p class="hint" style="margin-top:10px">Los textos fijos de ayuda de la tienda pueden seguir mencionando 40 puntos; la regla real es la que pongas aquí.</p>'
+   +'<p class="err" id="rwE"></p><div class="foot"><button class="sbrwa-btn" id="rwC">Cancelar</button><button class="sbrwa-btn pri" id="rwG">Guardar</button></div>';
+  m.classList.add('on');bx.querySelector('#rwC').onclick=closeModal;
+  bx.querySelector('#rwG').onclick=async function(){var v=parseInt(bx.querySelector('#rwM').value,10),er=bx.querySelector('#rwE');er.textContent='';
+    if(!(v>=1)){er.textContent='Escribe un número mayor a 0.';return}
+    var b=this;b.disabled=true;b.textContent='Guardando…';
+    try{var r=await call('rewardAdminSetMin',{min:v});S.min=r.minPoints;closeModal();say('Mínimo actualizado a '+r.minPoints+' puntos.','Recompensas','fa-sliders');inject(true);await load()}
+    catch(e){er.textContent=friendly(e);b.disabled=false;b.textContent='Guardar'}}}
+
+/* ---------- entregar un premio a un cliente ---------- */
+function give(){
+  var avail=S.items.filter(function(r){return !r.agotado});
+  if(!avail.length){say('Primero crea una recompensa con stock disponible.','Recompensas','fa-circle-exclamation');return}
+  var m=modal(true),bx=m.firstChild,pick=null,timer=null;
+  bx.innerHTML='<h3>Entregar recompensa a un cliente</h3><p class="sub">Úsalo para premios entregados en persona, concursos o regalos.</p>'
+   +'<label>CLIENTE</label><input id="gQ" placeholder="Buscar por nombre, correo o teléfono…" autocomplete="off"><div class="sbrwa-res" id="gRes"></div>'
+   +'<label>RECOMPENSA</label><select id="gR">'+avail.map(function(r){return '<option value="'+esc(r.id)+'">'+esc(r.nombre)+' — '+r.puntos+' pts</option>'}).join('')+'</select>'
+   +'<div class="two"><div><label>ESTADO</label><select id="gE"><option>Entregado</option><option>En proceso</option><option>Pendiente</option></select></div>'
+   +'<div><label>PUNTOS DEL CLIENTE</label><select id="gD"><option value="1">Descontar el costo del premio</option><option value="0">Regalo (no descontar)</option></select></div></div>'
+   +'<label>NOTA (OPCIONAL)</label><input id="gN" maxlength="300" placeholder="Ej: Premio del concurso de diciembre">'
+   +'<div class="hint" id="gH"></div><p class="err" id="gErr"></p><div class="foot"><button class="sbrwa-btn" id="gC">Cancelar</button><button class="sbrwa-btn pri" id="gG">Entregar recompensa</button></div>';
+  m.classList.add('on');
+  function hint(){var r=avail.filter(function(x){return x.id===bx.querySelector('#gR').value})[0],d=bx.querySelector('#gD').value==='1';
+    bx.querySelector('#gH').textContent=!pick?'Elige un cliente de la lista.':d&&r?pick.nombre+' tiene '+pick.puntos+' pts → quedará con '+Math.max(0,pick.puntos-r.puntos)+' pts'+(pick.puntos<r.puntos?' (no le alcanza)':'')+'.':pick.nombre+' recibirá el premio sin gastar puntos ('+pick.puntos+' pts).'}
+  async function search(){var q=bx.querySelector('#gQ').value.trim(),res=bx.querySelector('#gRes');
+    try{var r=await call('rewardAdminUsers',{q:q});var us=r.users||[];
+      res.innerHTML=us.length?us.map(function(u){return '<button type="button" class="sbrwa-u'+(pick&&pick.id===u.id?' on':'')+'" data-u="'+esc(u.id)+'"><span>'+esc(u.nombre||'(sin nombre)')+'<small>'+esc(u.email)+(u.telefono?' · '+esc(u.telefono):'')+'</small></span><b>'+u.puntos+' pts</b></button>'}).join('')+(r.total>us.length?'<div class="hint">Mostrando '+us.length+' de '+r.total+'. Escribe más para afinar.</div>':''):'<div class="hint">Sin resultados.</div>';
+      $$('[data-u]',res).forEach(function(b){b.onclick=function(){pick=us.filter(function(u){return u.id===b.dataset.u})[0];$$('[data-u]',res).forEach(function(x){x.classList.toggle('on',x===b)});hint()}})}
+    catch(e){res.innerHTML='<div class="hint" style="color:#b91c1c">'+esc(friendly(e))+'</div>'}}
+  bx.querySelector('#gQ').oninput=function(){clearTimeout(timer);timer=setTimeout(search,300)};
+  bx.querySelector('#gR').onchange=hint;bx.querySelector('#gD').onchange=hint;
+  bx.querySelector('#gC').onclick=closeModal;
+  bx.querySelector('#gG').onclick=async function(){var er=bx.querySelector('#gErr');er.textContent='';
+    if(!pick){er.textContent='Elige un cliente.';return}
+    var b=this;b.disabled=true;b.textContent='Entregando…';
+    try{await call('rewardAdminGrant',{userId:pick.id,rewardId:bx.querySelector('#gR').value,estado:bx.querySelector('#gE').value,descontar:bx.querySelector('#gD').value==='1',nota:bx.querySelector('#gN').value.trim()});
+      closeModal();say('Recompensa entregada a '+pick.nombre+'.','Recompensas','fa-hand-holding-heart');S.tab='claims';S.fc.st='all';S.built='';await load()}
+    catch(e){er.textContent=friendly(e);b.disabled=false;b.textContent='Entregar recompensa'}};
+  search();hint()}
 
 /* ---------- imagen: se reduce y comprime para guardarla en la hoja ---------- */
 function shrink(file){return new Promise(function(res,rej){
@@ -18945,22 +19101,25 @@ function shrink(file){return new Promise(function(res,rej){
         if(out.length<42000)break;q-=.1;w=Math.round(w*.85)}
       out.length<48000?res(out):rej(new Error('La imagen es muy pesada. Prueba con otra.'))};im.src=fr.result};fr.readAsDataURL(file)})}
 
-/* ---------- formulario agregar / editar ---------- */
-function edit(id){
+/* ---------- formulario agregar / editar / duplicar ---------- */
+function edit(id,dup){
   var r=id?S.items.filter(function(x){return x.id===id})[0]:null;
+  var isNew=!r||dup,MIN=S.min;
   var m=modal(),bx=m.firstChild;
-  bx.innerHTML='<h3>'+(r?'Editar recompensa':'Nueva recompensa')+'</h3><p class="sub">Los clientes con '+MIN+' puntos o más podrán reclamarla.</p>'
-   +'<label>NOMBRE</label><input id="rwN" maxlength="80" placeholder="Ej: Kit de belleza SHEIBIS" value="'+esc(r?r.nombre:'')+'">'
+  bx.innerHTML='<h3>'+(dup?'Duplicar recompensa':r?'Editar recompensa':'Nueva recompensa')+'</h3><p class="sub">Los clientes con '+MIN+' puntos o más podrán reclamarla.'+(dup?' La copia se crea pausada para que la revises.':'')+'</p>'
+   +'<label>NOMBRE</label><input id="rwN" maxlength="80" placeholder="Ej: Kit de belleza SHEIBIS" value="'+esc(r?r.nombre+(dup?' (copia)':''):'')+'">'
    +'<label>DESCRIPCIÓN</label><textarea id="rwD" maxlength="600" placeholder="¿Qué incluye este premio?">'+esc(r?r.descripcion:'')+'</textarea>'
    +'<div class="two"><div><label>COSTO EN PUNTOS</label><input id="rwP" type="number" min="'+MIN+'" step="1" value="'+(r?r.puntos:MIN)+'"><div class="hint">Mínimo '+MIN+' puntos.</div></div>'
    +'<div><label>STOCK</label><input id="rwS" type="number" min="0" step="1" value="'+(r?r.stock:0)+'"><div class="hint">0 = sin límite.</div></div></div>'
    +'<div class="two"><div><label>LÍMITE POR CLIENTE</label><input id="rwL" type="number" min="0" step="1" value="'+(r?r.limiteUsuario:0)+'"><div class="hint">0 = sin límite.</div></div>'
-   +'<div><label>ORDEN</label><input id="rwO" type="number" step="1" value="'+(r?r.orden:0)+'"><div class="hint">Menor número aparece primero.</div></div></div>'
+   +'<div><label>ORDEN</label><input id="rwO" type="number" step="1" value="'+(r?r.orden+(dup?1:0):0)+'"><div class="hint">Menor número aparece primero.</div></div></div>'
+   +'<div class="two"><div><label>VÁLIDA DESDE</label><input id="rwDi" type="date" value="'+esc(r?r.inicio:'')+'"><div class="hint">Vacío = desde ya.</div></div>'
+   +'<div><label>VÁLIDA HASTA</label><input id="rwDf" type="date" value="'+esc(r?r.fin:'')+'"><div class="hint">Vacío = sin fecha de fin.</div></div></div>'
    +'<label>IMAGEN</label><input id="rwF" type="file" accept="image/*"><div class="hint">Sube una foto o pega un enlace (https://…) abajo.</div>'
    +'<input id="rwU" style="margin-top:8px" placeholder="https://…" value="'+esc(r&&/^https?:/.test(r.imagen)?r.imagen:'')+'">'
    +'<div class="sbrwa-prev" id="rwPrev"><img alt=""></div>'
-   +'<label class="sbrwa-sw"><input type="checkbox" id="rwA" '+((!r||r.activo)?'checked':'')+'> Visible para los clientes</label>'
-   +'<p class="err" id="rwE"></p><div class="foot"><button class="sbrwa-btn" id="rwC">Cancelar</button><button class="sbrwa-btn pri" id="rwG">'+(r?'Guardar cambios':'Crear recompensa')+'</button></div>';
+   +'<label class="sbrwa-sw"><input type="checkbox" id="rwA" '+((!r||(r.activo&&!dup))?'checked':'')+'> Visible para los clientes</label>'
+   +'<p class="err" id="rwE"></p><div class="foot"><button class="sbrwa-btn" id="rwC">Cancelar</button><button class="sbrwa-btn pri" id="rwG">'+(dup?'Crear copia':r?'Guardar cambios':'Crear recompensa')+'</button></div>';
   m.classList.add('on');
   var img=r?r.imagen:'',prev=bx.querySelector('#rwPrev');
   function showPrev(){if(img){prev.style.display='block';prev.firstChild.src=img}else prev.style.display='none'}showPrev();
@@ -18969,13 +19128,14 @@ function edit(id){
   bx.querySelector('#rwC').onclick=closeModal;
   bx.querySelector('#rwG').onclick=async function(){
     var er=bx.querySelector('#rwE');er.textContent='';
-    var nombre=bx.querySelector('#rwN').value.trim(),pts=parseInt(bx.querySelector('#rwP').value,10);
+    var nombre=bx.querySelector('#rwN').value.trim(),pts=parseInt(bx.querySelector('#rwP').value,10),di=bx.querySelector('#rwDi').value,df=bx.querySelector('#rwDf').value;
     if(!nombre){er.textContent='Escribe el nombre.';return}
     if(!(pts>=MIN)){er.textContent='El costo mínimo es de '+MIN+' puntos.';return}
-    var b=this;b.disabled=true;b.textContent='Guardando…';
-    try{await call('rewardAdminSave',{reward:{id:r?r.id:'',nombre:nombre,descripcion:bx.querySelector('#rwD').value.trim(),puntos:pts,stock:parseInt(bx.querySelector('#rwS').value,10)||0,limiteUsuario:parseInt(bx.querySelector('#rwL').value,10)||0,orden:parseInt(bx.querySelector('#rwO').value,10)||0,imagen:img,activo:bx.querySelector('#rwA').checked}});
-      closeModal();say(r?'Recompensa actualizada.':'Recompensa creada.');await load()}
-    catch(e){er.textContent=friendly(e);b.disabled=false;b.textContent=r?'Guardar cambios':'Crear recompensa'}}}
+    if(di&&df&&df<di){er.textContent='La fecha final no puede ser anterior a la inicial.';return}
+    var b=this,lbl=b.textContent;b.disabled=true;b.textContent='Guardando…';
+    try{await call('rewardAdminSave',{reward:{id:isNew?'':r.id,nombre:nombre,descripcion:bx.querySelector('#rwD').value.trim(),puntos:pts,stock:parseInt(bx.querySelector('#rwS').value,10)||0,limiteUsuario:parseInt(bx.querySelector('#rwL').value,10)||0,orden:parseInt(bx.querySelector('#rwO').value,10)||0,imagen:img,inicio:di,fin:df,activo:bx.querySelector('#rwA').checked}});
+      closeModal();say(dup?'Copia creada.':r?'Recompensa actualizada.':'Recompensa creada.');await load()}
+    catch(e){er.textContent=friendly(e);b.disabled=false;b.textContent=lbl}}}
 
 /* ---------- contraseña + sección en el panel ---------- */
 function ask(err){
@@ -18999,20 +19159,26 @@ function openSection(first){
   var s=sec();if(!s){s=document.createElement('section');s.id='sbV11Rewards';s.className='sb-v11-section';m.appendChild(s)}
   s.style.display='block';s.classList.add('active');
   var old=document.getElementById('sbWorkspaceTitle');if(old)old.remove();
+  if(first&&first.minPoints)S.min=Number(first.minPoints)||S.min;
   var d=document.createElement('div');d.id='sbWorkspaceTitle';d.className='sb-workspace-title';
-  d.innerHTML='<div><h1><i class="fas fa-gift" style="margin-right:8px"></i>Recompensas</h1><p>Agrega premios que tus clientes pueden reclamar al juntar '+MIN+' puntos o más.</p></div><div class="sb-workspace-status"><i class="fas fa-lock"></i> ACCESO PROTEGIDO</div>';
+  d.innerHTML='<div><h1><i class="fas fa-gift" style="margin-right:8px"></i>Recompensas</h1><p>Crea premios, atiende los reclamos de tus clientes y mira cómo se mueven los puntos.</p></div><div class="sb-workspace-status"><i class="fas fa-lock"></i> ACCESO PROTEGIDO</div>';
   m.prepend(d);shell();
-  if(first&&first.items){S.items=first.items;S.claims=first.claims||[];S.loaded=true;render()}else load()}
+  if(first&&first.items){S.items=first.items;S.claims=first.claims||[];S.low=Number(first.lowStock)||3;S.loaded=true;badge();render()}else{render();load()}}
 function entry(){
   if(document.body.classList.contains('sbw-worker-session')){say('Esta sección es solo para el administrador.','Recompensas','fa-lock');return}
   if(getKey())openSection(null);else ask()}
-function inject(){
-  var sb=document.getElementById('sbUltraSidebar');if(!sb||sb.querySelector('[data-sb-rwa]'))return;
+function inject(refresh){
+  var sb=document.getElementById('sbUltraSidebar');if(!sb)return;
+  var ex=sb.querySelector('[data-sb-rwa]');
+  if(ex){if(refresh){var sm=ex.querySelector('small');if(sm)sm.textContent='Premios por puntos (desde '+S.min+')'}return}
   var anchor=sb.querySelector('[data-sb-cup]')||sb.querySelector('[data-sb-auth]')||sb.querySelector('[data-ultra-action="users"]');if(!anchor)return;
   var b=document.createElement('button');b.type='button';b.className='sb-ultra-item';b.setAttribute('data-sb-rwa','1');
-  b.innerHTML='<i class="fas fa-gift"></i><span><b>Recompensas</b><small style="display:block;color:#555555;font-size:9px">Premios por puntos (desde '+MIN+')</small></span>';
-  b.onclick=entry;anchor.parentNode.insertBefore(b,anchor.nextSibling)}
+  b.innerHTML='<i class="fas fa-gift"></i><span><b>Recompensas</b><small style="display:block;color:#555555;font-size:9px">Premios por puntos (desde '+S.min+')</small></span><em class="sbrwa-nb"></em>';
+  b.onclick=entry;anchor.parentNode.insertBefore(b,anchor.nextSibling);badge()}
 setInterval(inject,800);inject();
+/* Actualiza solo (cada 90 s) para ver reclamos nuevos sin recargar. */
+setInterval(function(){if(!getKey()||document.visibilityState!=='visible'||document.body.classList.contains('sbw-worker-session'))return;
+  if(!document.querySelector('[data-sb-rwa]'))return;if(md&&md.classList.contains('on'))return;load(true)},90000);
 })();
 </script>
 
@@ -23397,15 +23563,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </html>
 
 <style id="sheibis-colores">
-/* ===== SHEIBIS · COLORES POR FUNCIÓN + IMAGEN DEL PRODUCTO GRATIS ===== */
+/* ===== SHEIBIS · COLORES POR FUNCIÓN ===== */
 
-/* Producto gratis: imagen real */
-html body:not(#pm) .sbr-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-html body:not(#pm) .sbr-c{padding:10px 10px 14px!important;overflow:hidden}
-html body:not(#pm) .sbr-img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin:0 0 10px;background:#F1F1F1}
-html body:not(#pm) .sbr-c.on .sbr-img{box-shadow:0 0 0 3px #16A34A}
-html body:not(#pm) .sbr-c .pi{display:grid!important;place-items:center;width:100%;aspect-ratio:1/1;margin:0 0 10px!important;border-radius:12px;background:#F1F1F1;font-size:2rem!important}
-html body:not(#pm) .cart-item .sbr-thumb{width:48px;height:48px;object-fit:cover;border-radius:10px;vertical-align:middle;margin-right:10px;background:#F1F1F1;border:1px solid #E5E5E5}
 
 /* Carrito = VERDE (su contador de avisos = ROJO) */
 html body:not(#pm) .top-bar .cart-top-btn{background:linear-gradient(135deg,#22C55E,#15803D)!important;border:1px solid #16A34A!important;box-shadow:0 6px 18px rgba(22,163,74,.4)!important}
@@ -23873,15 +24032,6 @@ html body:not(#pm) .sbhm-bar span{background:linear-gradient(90deg,#9a9da4,#ffff
 html body:not(#pm) .sbhm-a:hover{background:#2b2b2e!important;color:#fff!important}
 html body:not(#pm) .sbhm-a:hover *{color:#fff!important}
 
-/* ===== Aviso "Elige tu producto GRATIS": compacto, en la esquina, sin tapar productos ===== */
-html body:not(#pm) .sbr-pill{left:16px!important;right:auto!important;bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;top:auto!important;width:58px;height:58px;padding:0!important;gap:0!important;justify-content:center;font-size:0!important;border-radius:999px!important;border:0!important;overflow:visible;
-  background:linear-gradient(180deg,#27d57f,#0aa85a 50%,#067a40)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 3px #fff,0 12px 26px rgba(6,122,64,.42)!important;
-  transition:width .35s cubic-bezier(.2,.8,.2,1),padding .35s,border-radius .35s;white-space:nowrap}
-html body:not(#pm) .sbr-pill i{font-size:1.45rem!important;margin:0!important}
-html body:not(#pm) .sbr-pill::after{content:"GRATIS";position:absolute;top:-9px;right:-8px;background:#fff;color:#067a40;font:800 .55rem/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;padding:4px 7px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-html body:not(#pm) .sbr-pill:hover,html body:not(#pm) .sbr-pill:focus-visible{width:auto;padding:0 22px 0 18px!important;gap:10px!important;font-size:.8rem!important}
-html body:not(#pm) .sbr-pill:hover i,html body:not(#pm) .sbr-pill:focus-visible i{font-size:1.1rem!important}
-@media (max-width:700px){html body:not(#pm) .sbr-pill{left:14px!important;width:54px;height:54px}}
 
 /* =====================================================================
    ACABADO "OTRO MUNDO": aurora suave, entrada escalonada, detalles finos
@@ -25453,7 +25603,6 @@ html body:not(#cpa):not(#cpb) #cart .cart-item{display:grid!important;grid-templ
 .sbc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 html body:not(#cpa):not(#cpb) #cart .cart-item .item-name{grid-area:n;align-self:end;display:block!important;font:700 .92rem/1.25 'Plus Jakarta Sans',system-ui,sans-serif!important;color:#10272A!important;-webkit-text-fill-color:#10272A!important;
   display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#cart .cart-item .item-name .sbr-thumb{display:none!important}
 #cart .cart-item>div:last-child{grid-area:p;display:flex!important;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;gap:8px}
 html body:not(#cpa):not(#cpb) #cart .item-price{font:800 1rem 'Plus Jakarta Sans',system-ui,sans-serif!important;color:#10272A!important;white-space:nowrap}
 html body:not(#cpa):not(#cpb) #cart .item-remove{width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
@@ -29040,7 +29189,7 @@ qa('¿Cuánto tarda en llegar mi pedido?','Depende del tiempo de preparación, d
 qa('¿Qué formas de pago aceptan?','Aceptamos efectivo y transferencia bancaria a las cuentas oficiales publicadas en la sección de Métodos de Pago. Si tienes dudas sobre cómo pagar, escríbenos por WhatsApp.')+
 qa('¿Qué es el sistema de apartado?','Es una modalidad que te permite abonar entre el 1 % y el 100 % del total de tu pedido. El saldo restante se paga personalmente. Puede requerir confirmación del personal responsable.')+
 qa('¿Cómo sé que mi transferencia fue recibida?','Conserva siempre tu comprobante. Una vez que el pago es verificado, tu pedido avanza de estado. Si pasó tiempo y no ves cambios, escríbenos con tu número de pedido y la imagen del comprobante.')+
-qa('¿Cómo funcionan los puntos?','Con tus compras acumulas puntos que puedes canjear por productos o beneficios según las reglas vigentes del programa. Puedes ver tu saldo y tu progreso en tu cuenta. La aprobación de los puntos está sujeta a verificación de la compra.')+
+qa('¿Cómo funcionan los puntos?','Con tus compras acumulas puntos que puedes cambiar por premios en la sección Recompensas (menú ☰ → Cuenta → Recompensas), según el costo en puntos de cada premio. Puedes ver tu saldo y tus reclamos ahí mismo. La aprobación de los puntos está sujeta a verificación de la compra.')+
 qa('¿Los puntos vencen?','Las condiciones del programa pueden actualizarse. Te recomendamos revisar tu cuenta y las novedades de la tienda para conocer las reglas vigentes. Ante cualquier duda, consúltanos.')+
 qa('¿Cómo actualizo mis datos de entrega?','Puedes editar tu información desde tu perfil. Si necesitas cambiar la dirección de un pedido que ya está en proceso, escríbenos cuanto antes: un cambio puede requerir una nueva validación logística.')+
 qa('¿Qué pasa si un producto está agotado?','Los productos agotados se muestran con la etiqueta correspondiente y no se pueden agregar al carrito. Si te interesa uno, escríbenos y te avisaremos cuando vuelva a estar disponible, siempre que sea posible.')+
@@ -29096,7 +29245,7 @@ sec('5. Revisa tu carrito',ol('Abre el carrito.','Revisa los productos y las can
 sec('6. Elige cómo pagar',ul('<strong>Efectivo:</strong> pagas personalmente al recibir o entregar el pedido.','<strong>Transferencia:</strong> elige BI, Banrural, Zigi o Fri y sigue los datos que se muestran en pantalla.'),'Verifica los datos de la cuenta antes de transferir y conserva tu comprobante.')+
 sec('7. Envía tu pedido',ol('Con la sesión iniciada, toca <strong>Solicitar Aprobación</strong> en el carrito.','Se abre WhatsApp con el mensaje de tu pedido ya escrito: <strong>envíalo</strong>.','Tu pedido queda registrado y aparece en tu historial.','Espera nuestra confirmación para coordinar el pago y la entrega.'))+
 sec('8. Sigue tu paquete','Abre el menú y entra a <strong>Estado de mi paquete</strong>. Tu pedido avanza por cinco etapas:',ol('Pedido recibido','Pedido preparado','Pedido enviado','En camino','Entregado'),'En <strong>Historial de pedidos</strong> ves todas tus compras con sus productos, total y forma de pago.')+
-sec('9. Gana y canjea puntos',ul('Cada unidad que compras te da <strong>1 punto</strong>.','Los puntos quedan <strong>pendientes</strong> hasta que se verifica tu compra.','Con <strong>10 puntos</strong> puedes elegir un producto gratis de Q55 o menos.','Puedes canjear como máximo 2 productos gratis por pedido.','Los productos canjeados no generan puntos nuevos.'))+
+sec('9. Gana y reclama premios',ul('Cada unidad que compras te da <strong>1 punto</strong>.','Los puntos quedan <strong>pendientes</strong> hasta que se verifica tu compra.','Entra a <strong>Recompensas</strong> (menú ☰ → Cuenta) y elige un premio: cada uno tiene su costo en puntos.','Al reclamarlo se descuentan los puntos y te contactamos para entregártelo.'))+
 sec('10. Tu cuenta','Desde el menú puedes agregar o cambiar tu foto de perfil, consultar tus pedidos y, si lo necesitas, eliminar tu cuenta.')+
 sec('¿Necesitas ayuda?','Escríbenos por WhatsApp con tu nombre y tu número de pedido.','<p><a class="premium-btn green" href="#" data-sbf-wa="Hola SHEIBIS, necesito ayuda para usar la tienda." data-sbf-wa-to="atencion"><i class="fab fa-whatsapp"></i> Escribir a Atención al Cliente</a></p>');
 window.sbOpenInstructivo=function(){window.SBF_openPage('Instructivo de la tienda',L.instructivo,'Cómo comprar en SHEIBIS, paso a paso.')};
