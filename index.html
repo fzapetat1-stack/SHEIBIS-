@@ -4513,7 +4513,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
         // ================================================================
         const CONFIG = {
             googleClientId: 'PEGA_AQUI_TU_CLIENT_ID.apps.googleusercontent.com',
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzqa0CK_H4hPqwa1qEeJnFzGaFrTKGeXMkZ8KQ1rwapHAY6yk9UX7nfY1ZUCyUfLqcV/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -5007,13 +5007,13 @@ function saveSession() {
                 el.textContent = msg; el.classList.add('show');
             }
             async function onCredential(resp){
-                if (!resp || !resp.credential) return;
+                if (!resp || !(resp.credential || resp.accessToken)) return;
                 const loginVisible = document.getElementById('loginForm').classList.contains('active');
                 const tcBox = document.getElementById('registerTerms');
                 const btns = document.querySelectorAll('.sb-google-fallback'); btns.forEach(b=>b.disabled=true);
                 try {
                     const result = await apiRequest('googleLogin', {
-                        credential: resp.credential,
+                        credential: resp.credential || '', accessToken: resp.accessToken || '',
                         acepto: !loginVisible ? !!(tcBox && tcBox.checked) : undefined,
                         terminosVersion: window.SB_TERMS_VERSION || '2026-10-31'
                     });
@@ -5031,13 +5031,18 @@ function saveSession() {
                     console.error('Google login error:', err);
                 } finally { btns.forEach(b=>b.disabled=false); }
             }
+            let tokenClient = null;
             function init(){
-                if (!window.google || !google.accounts || !google.accounts.id) return;
-                google.accounts.id.initialize({ client_id: clientId(), callback: onCredential, ux_mode: 'popup', auto_select: false });
-                document.querySelectorAll('[data-sb-google]').forEach(w=>{
-                    w.innerHTML = '';
-                    const width = Math.min(340, Math.max(200, (w.parentElement.clientWidth||300)));
-                    google.accounts.id.renderButton(w, { theme:'filled_black', size:'large', shape:'pill', text:'continue_with', locale:'es', width: width });
+                if (!window.google || !google.accounts || !google.accounts.oauth2) return;
+                tokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: clientId(),
+                    scope: 'openid email profile',
+                    prompt: 'select_account',
+                    callback: function(r){
+                        if (r && r.access_token) onCredential({ accessToken: r.access_token });
+                        else if (r && r.error && r.error !== 'popup_closed') showErr('❌ Google: ' + r.error);
+                    },
+                    error_callback: function(e){ if (e && e.type !== 'popup_closed') showErr('❌ No se pudo abrir Google (' + (e.type||'error') + ').'); }
                 });
                 gisReady = true;
             }
@@ -5049,11 +5054,9 @@ function saveSession() {
             }
             window.sbGoogleSignIn = function(){
                 if (!clientId()) { showErr('⚠️ Falta configurar el Client ID de Google (CONFIG.googleClientId).'); return; }
-                if (gisReady) { try { google.accounts.id.prompt(); } catch(_){} } else load();
+                if (gisReady && tokenClient) tokenClient.requestAccessToken({ prompt: 'select_account' });
+                else { load(); showErr('⏳ Cargando Google… intenta de nuevo en un segundo.'); }
             };
-            // Re-render when the auth panel/tab becomes visible (width is 0 while hidden)
-            const _sw = window.switchAuthTab;
-            window.switchAuthTab = function(t){ const r = _sw.apply(this, arguments); if (gisReady) setTimeout(init, 30); return r; };
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
         })();
 
@@ -6280,7 +6283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbzqa0CK_H4hPqwa1qEeJnFzGaFrTKGeXMkZ8KQ1rwapHAY6yk9UX7nfY1ZUCyUfLqcV/exec
+     https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -14777,7 +14780,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzqa0CK_H4hPqwa1qEeJnFzGaFrTKGeXMkZ8KQ1rwapHAY6yk9UX7nfY1ZUCyUfLqcV/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -17434,7 +17437,7 @@ kbd{font:600 .7rem Plus Jakarta Sans,system-ui,sans-serif;border:1px solid #DADA
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbzqa0CK_H4hPqwa1qEeJnFzGaFrTKGeXMkZ8KQ1rwapHAY6yk9UX7nfY1ZUCyUfLqcV/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -20437,7 +20440,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzqa0CK_H4hPqwa1qEeJnFzGaFrTKGeXMkZ8KQ1rwapHAY6yk9UX7nfY1ZUCyUfLqcV/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzdcyZ39xiaoXx6M5YIe78oHPfRZWPu5sFlpIsZ8q93PV4kwGE67OrBxpq34I0T1VZs/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
