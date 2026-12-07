@@ -4482,7 +4482,7 @@ body.sheibis-modal-open{overflow:hidden!important}.sb-premium-notice{position:fi
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbwecdJjPxik61z-r2XGcptP5Fk33KA1QBjNJp9ISR2lJwOa908p18OczxP9pJ7KZq8/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbz5YT-uFWpYF89t7G-MAccpEzvFM_uenrnZQS8PDAiGG41t1sUA7es5x9wiTbJ2-Xzi/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6182,7 +6182,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbwecdJjPxik61z-r2XGcptP5Fk33KA1QBjNJp9ISR2lJwOa908p18OczxP9pJ7KZq8/exec
+     https://script.google.com/macros/s/AKfycbz5YT-uFWpYF89t7G-MAccpEzvFM_uenrnZQS8PDAiGG41t1sUA7es5x9wiTbJ2-Xzi/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -14639,7 +14639,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbwecdJjPxik61z-r2XGcptP5Fk33KA1QBjNJp9ISR2lJwOa908p18OczxP9pJ7KZq8/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbz5YT-uFWpYF89t7G-MAccpEzvFM_uenrnZQS8PDAiGG41t1sUA7es5x9wiTbJ2-Xzi/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -17296,7 +17296,7 @@ kbd{font:600 .7rem Plus Jakarta Sans,system-ui,sans-serif;border:1px solid #DADA
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbwecdJjPxik61z-r2XGcptP5Fk33KA1QBjNJp9ISR2lJwOa908p18OczxP9pJ7KZq8/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbz5YT-uFWpYF89t7G-MAccpEzvFM_uenrnZQS8PDAiGG41t1sUA7es5x9wiTbJ2-Xzi/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -21307,7 +21307,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbwecdJjPxik61z-r2XGcptP5Fk33KA1QBjNJp9ISR2lJwOa908p18OczxP9pJ7KZq8/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbz5YT-uFWpYF89t7G-MAccpEzvFM_uenrnZQS8PDAiGG41t1sUA7es5x9wiTbJ2-Xzi/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -27306,6 +27306,71 @@ a.pw-btn{text-decoration:none}
 .pm-ai .pw-lbl{color:#d4d4d8}.pm-ai .pw-in,.pm-ai .pw-sel{background:#fff;color:#111}
 .pm-ai .pw-btn{border-color:#fff}.pm-ai .pw-btn.pri{background:#fff;color:#111}
 .pm-ai-h{font-weight:800;font-size:.9rem}
+
+/* ===== ENVIAR PUBLICIDAD + IA · diseño amigable ===== */
+.pm2-hero{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,#111 0%,#2b2b30 100%);color:#fff}
+.pm2-hero h2{margin:0 0 4px;font-size:1.25rem;font-weight:800}
+.pm2-hero p{margin:0;font-size:.84rem;font-weight:600;color:#d4d4d8}
+.pm2-steps{display:flex;gap:8px;flex-wrap:wrap}
+.pm2-steps span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.76rem;font-weight:700}
+.pm2-steps i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#111;font-style:normal;font-weight:800;font-size:.72rem}
+.pm2-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pm2-stat{display:flex;flex-direction:column;gap:2px;padding:11px 16px;border-radius:14px;background:#fff;border:1px solid var(--ad-line,#e4e4e7);min-width:120px}
+.pm2-stat b{font-size:1.3rem;font-weight:800;line-height:1.1}
+.pm2-stat span{font-size:.68rem;font-weight:700;color:#71717a}
+.pm2-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.pm2-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pm2-sticky{position:sticky;top:10px}
+.pm2-hint{font-size:.7rem;font-weight:600;color:#71717a;text-transform:none;letter-spacing:0}
+.pm2-drop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:22px 14px;border:2px dashed #d4d4d8;border-radius:16px;background:#fafafa;cursor:pointer;transition:all .15s;font-size:.84rem}
+.pm2-drop:hover,.pm2-drop.on{border-color:var(--ad-ink,#111);background:#f4f4f5}
+.pm2-drop-i{font-size:1.8rem}
+.pm2-drop small{color:#71717a;font-weight:600;font-size:.7rem}
+.pm2-url{display:flex;gap:8px;margin-top:10px;align-items:center}
+.pm2-imgs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pm2-img{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--ad-line,#e4e4e7);border-radius:14px;background:#fff}
+.pm2-th-img{flex:0 0 84px;height:64px;border-radius:10px;overflow:hidden;background:#f4f4f5}
+.pm2-th-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pm2-img-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pm2-img-b small{color:#71717a;font-weight:600;font-size:.68rem}
+.pm2-img-a{display:flex;gap:6px;flex:0 0 auto}
+.pm2-img-a .pw-btn{padding:7px 10px}
+.pm2-badge{align-self:flex-start;padding:3px 9px;border-radius:999px;background:#f4f4f5;font-size:.64rem;font-weight:800;color:#52525b}
+.pm2-badge.hero{background:#fef3c7;color:#92400e}
+.pm2-th i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.pm2-ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pm2-frame-w{border:1px solid var(--ad-line,#e4e4e7);border-radius:14px;overflow:hidden;background:#f4f4f5}
+.pm2-frame-w.mo{max-width:380px;margin:0 auto}
+.pm2-frame{width:100%;border:0;display:block;min-height:260px;background:#f4f4f5}
+.pm2-test{margin-top:12px;padding:12px;border-radius:14px;background:#fafafa;border:1px solid var(--ad-line,#e4e4e7)}
+.pm2-sum{display:flex;flex-direction:column}
+.pm2-sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f1f1f3}
+.pm2-sum span{color:#71717a}
+.pm2-pbar{height:10px;border-radius:999px;background:#e4e4e7;overflow:hidden;margin-bottom:8px}
+.pm2-pbar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width .3s}
+.pm2-baja{font-size:.64rem;font-weight:700;color:#b91c1c;font-style:normal}
+.pm-u.off{opacity:.5;cursor:not-allowed}
+.pm-ai{border-radius:18px}
+.pm-ai-h{font-size:.95rem}
+.pm-ai-sub{margin:3px 0 0;font-size:.76rem;font-weight:600;color:#d4d4d8}
+.pm-ai-note{margin-top:10px;font-size:.78rem;font-weight:700;line-height:1.5}
+.pm-ai-note:empty{display:none}
+.pm-ai-note .pm-ok{display:block;padding:9px 12px;border-radius:12px;background:rgba(74,222,128,.16);color:#bbf7d0}
+.pm-ai-note .pm-warn{display:block;margin-top:6px;font-size:.72rem;font-weight:600;color:#fde68a}
+.pm-more{margin-top:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:600;color:#e4e4e7}
+.pm-more summary{cursor:pointer;font-weight:800}
+.pm-more ol{margin:8px 0 2px 18px;padding:0;line-height:1.7}
+.pm-more code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:6px;font-size:.72rem}
+.pm2-dock{position:sticky;bottom:10px;z-index:30}
+.pm2-dock-i{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#111;color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+.pm2-dock-t{flex:1;min-width:170px}
+.pm2-dock-t b{display:block;font-size:.9rem;font-weight:800}
+.pm2-dock-t span.low{color:#fca5a5}.pm2-dock-t span{display:block;font-size:.74rem;font-weight:600;color:#d4d4d8;margin-top:1px}
+.pm2-dock .pm2-go{background:#fff;color:#111;border-color:#fff;font-size:.95rem;padding:13px 26px;border-radius:14px}
+.pm2-dock .pm2-go:disabled{opacity:.45}
+.pm2-dock .pw-btn.stop{background:transparent;color:#fff;border-color:#71717a}
+@media(max-width:900px){.pm2-wrap{grid-template-columns:1fr}.pm2-sticky{position:static}.pm2-dock .pm2-go{width:100%;justify-content:center}}
+@media(max-width:560px){.pm2-img{flex-wrap:wrap}.pm2-img-a{width:100%}.pm2-hero{padding:16px}}
 .pm-aud{max-height:300px;overflow:auto;margin-top:10px;border:1px solid var(--ad-line,#e4e4e7);border-radius:14px}
 .pm-u{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f1f3;cursor:pointer;font-size:.8rem}
 .pm-u:last-child{border-bottom:0}.pm-u:hover{background:#fafafa}
@@ -28470,21 +28535,32 @@ var SEGS=[['all','Todos'],['buyers','Con compras'],['new','Sin compras'],['freq'
 var OBJS=[['promo','🏷️ Promoción / descuento'],['nuevo','🆕 Producto nuevo'],['recompra','🔁 Volver a comprar'],['gracias','💛 Agradecimiento'],['envio','🚚 Envío o entrega'],['reactivar','👋 Te extrañamos'],['libre','✍️ Mensaje libre']];
 var TONES=[['amigable','😊 Amigable'],['urgente','⚡ Urgente'],['elegante','🎩 Elegante'],['divertido','🎉 Divertido']];
 function localDraft(obj,tone,det,canal){
-  var G={amigable:'¡Hola {nombre}! 👋',urgente:'¡{nombre}, esto te interesa! ⏰',elegante:'Estimado/a {nombre},',divertido:'¡Ey {nombre}! 🎉 Mira lo que tenemos:'};
-  var C={amigable:'Gracias por ser parte de SHEIBIS 💛',urgente:'⚡ Solo por tiempo limitado, ¡no te quedes sin el tuyo!',elegante:'Quedamos atentos a servirle. Atentamente, el equipo SHEIBIS.',divertido:'¡Te esperamos en la tienda! 🛍️✨'};
-  var d=det?' **'+det+'**':'';
+  PM.aiN=(PM.aiN||0)+1;var n=PM.aiN-1;
+  var pick=function(a){return a[n%a.length]};
+  var d=String(det||'').trim(),b=d?'**'+d+'**':'';
+  var G={amigable:['¡Hola {nombre}! 👋','Hola {nombre} 😊','¡Qué gusto saludarte, {nombre}! 💛'],urgente:['¡{nombre}, esto te interesa! ⏰','{nombre}, ¡corre que se acaba! ⚡','¡Atención {nombre}! 🔔'],elegante:['Estimado/a {nombre},','Querido/a {nombre},','Apreciado/a {nombre},'],divertido:['¡Ey {nombre}! 🎉','¡Hola hola, {nombre}! 🥳','{nombre}, ¡tenemos algo para ti! 🎁']};
+  var C={amigable:['Gracias por ser parte de SHEIBIS 💛','¡Te esperamos en la tienda! 🛍️','Cualquier duda, respóndenos este mensaje. ¡Estamos para ayudarte! 😊'],urgente:['⚡ Solo por tiempo limitado, ¡no te quedes sin el tuyo!','⏰ Aprovecha hoy, mañana puede ser tarde.','🔥 Las existencias vuelan, ¡entra ya!'],elegante:['Quedamos atentos a servirle. Atentamente, el equipo SHEIBIS.','Será un placer atenderle. Cordialmente, el equipo SHEIBIS.','Agradecemos su preferencia. Equipo SHEIBIS.'],divertido:['¡Te esperamos en la tienda! 🛍️✨','¡No digas que no te avisamos! 😎','¡Corre, que se acaba la diversión! 🏃💨']};
+  var short=d.length>45?d.slice(0,45)+'…':d;
   var O={
-    promo:{s:'Una promoción especial en SHEIBIS',c:'Preparamos una promoción para ti:'+(d||' **ofertas que no querrás perderte**')+'. Entra a la tienda y aprovéchala antes de que termine.'},
-    nuevo:{s:'¡Ya llegó algo nuevo a SHEIBIS!',c:'Acabamos de sumar novedades'+(d?':'+d:' a la tienda')+'. Sé de los primeros en verlas y hacer tu pedido.'},
-    recompra:{s:'¿Ya es hora de repetir?',c:'Sabemos que te gustó tu compra. Hoy puedes volver a pedir'+(d?':'+d:' tus favoritos')+' en pocos pasos.'},
-    gracias:{s:'Gracias por tu compra',c:'Queremos agradecerte por confiar en SHEIBIS'+(d?'. '+d:'')+'. Cada pedido nos motiva a seguir mejorando para ti.'},
-    envio:{s:'Novedades sobre tu entrega',c:'Te escribimos para avisarte'+(d?':'+d:' cómo va tu pedido')+'. Si necesitas algo más, responde este mensaje y te ayudamos.'},
-    reactivar:{s:'Te extrañamos en SHEIBIS',c:'Hace tiempo que no te vemos por aquí y queremos darte una razón para volver'+(d?':'+d:'')+'. Tenemos productos nuevos esperándote.'},
-    libre:{s:'Un mensaje de SHEIBIS',c:(det||'Queremos contarte algo importante.')}
+    promo:{s:['Una promoción especial en SHEIBIS','Algo bueno te espera en SHEIBIS 🏷️',short||'Ofertas que no puedes dejar pasar'],
+      c:['Preparamos una promoción para ti: '+(b||'**ofertas que no querrás perderte**')+'. Entra a la tienda y aprovéchala antes de que termine.','Esta semana tenemos algo especial: '+(b||'**precios pensados para ti**')+'. Elige lo que más te guste y haz tu pedido en minutos.','Llegó el momento de ahorrar: '+(b||'**descuentos en tus productos favoritos**')+'. Es por tiempo limitado, ¡no lo dejes para después!']},
+    nuevo:{s:['¡Ya llegó algo nuevo a SHEIBIS!','Novedades que te van a encantar 🆕',short||'Mira lo nuevo en SHEIBIS'],
+      c:['Acabamos de sumar novedades'+(d?': '+b:' a la tienda')+'. Sé de los primeros en verlas y haz tu pedido.','Tenemos productos nuevos'+(d?': '+b:' esperándote')+'. Entra y descúbrelos antes que nadie.','Llegó algo nuevo'+(d?': '+b:' y queremos que lo veas primero')+'. Pásate por la tienda cuando quieras.']},
+    recompra:{s:['¿Ya es hora de repetir?','Tus favoritos te esperan 🔁',short||'Vuelve a pedir en segundos'],
+      c:['Sabemos que te gustó tu compra. Hoy puedes volver a pedir'+(d?' '+b:' tus favoritos')+' en pocos pasos.','Tu pedido anterior fue un éxito. Repite'+(d?' '+b:' lo que más te gustó')+' con un par de toques.','¿Se te acabó? Vuelve a pedir'+(d?' '+b:' tus productos favoritos')+' de forma fácil y rápida.']},
+    gracias:{s:['Gracias por tu compra','Gracias por elegirnos 💛',short||'Tu confianza nos motiva'],
+      c:['Queremos agradecerte por confiar en SHEIBIS'+(d?'. '+b:'')+'. Cada pedido nos motiva a seguir mejorando para ti.','Gracias por ser parte de esta familia'+(d?'. '+b:'')+'. Tu apoyo hace posible todo lo que hacemos.','De corazón, gracias por tu compra'+(d?'. '+b:'')+'. Es un gusto atenderte siempre.']},
+    envio:{s:['Novedades sobre tu entrega','Sobre tu pedido 🚚',short||'Te contamos cómo va tu pedido'],
+      c:['Te escribimos para avisarte'+(d?': '+b:' cómo va tu pedido')+'. Si necesitas algo más, responde este mensaje y te ayudamos.','Tenemos información sobre tu entrega'+(d?': '+b:'')+'. Cualquier duda, aquí estamos.','Queremos mantenerte al tanto'+(d?': '+b:' de tu pedido')+'. Estamos para ayudarte en lo que necesites.']},
+    reactivar:{s:['Te extrañamos en SHEIBIS','¡Vuelve, te tenemos algo! 👋',short||'Hace tiempo que no te vemos'],
+      c:['Hace tiempo que no te vemos por aquí y queremos darte una razón para volver'+(d?': '+b:'')+'. Tenemos productos nuevos esperándote.','Se te extraña en la tienda'+(d?'. '+b:'')+'. Pasa a ver lo que hay de nuevo, seguro algo te gusta.','Pasó un tiempo y queremos saludarte'+(d?'. '+b:'')+'. Tu próxima compra puede ser la mejor, ¡te esperamos!']},
+    libre:{s:['Un mensaje de SHEIBIS','Tenemos algo que contarte','Novedades de SHEIBIS'],
+      c:[d||'Queremos contarte algo importante.']}
   };
-  var x=O[obj]||O.libre,s=(tone==='urgente'?'⏰ ':tone==='divertido'?'🎉 ':'')+x.s;
-  if(canal==='whatsapp'){return {s:s,m:G[tone]+'\n'+x.c.replace(/\*\*/g,'*')+'\n\n'+C[tone].replace(/\*\*/g,'*')}}
-  return {s:s,m:G[tone]+'\n\n'+x.c+'\n\n'+C[tone]};
+  var x=O[obj]||O.libre,t=G[tone]?tone:'amigable';
+  var s=(t==='urgente'?'⏰ ':t==='divertido'?'🎉 ':'')+pick(x.s),c=pick(x.c);
+  if(canal==='whatsapp'){return {s:s,m:pick(G[t])+'\n'+c.replace(/\*\*/g,'*')+'\n\n'+pick(C[t]).replace(/\*\*/g,'*')}}
+  return {s:s,m:pick(G[t])+'\n\n'+c+'\n\n'+pick(C[t])};
 }
 function inSeg(u,seg,vipMin){
   var now=Date.now();
@@ -28563,16 +28639,17 @@ function renderPromo(el,force){
     try{PM.testTo=PM.testTo||localStorage.getItem(PM_TKEY)||''}catch(e){}
     var restored=pmLoadDraft(),VM=vipMin(PM.users);
     el.innerHTML=
+    '<div class="pm2-hero"><div><h2>📣 Enviar publicidad</h2><p>Escribe tu mensaje, elige a quién y envía. Así de fácil.</p></div><div class="pm2-steps"><span><i>1</i>Escribe</span><span><i>2</i>Elige clientes</span><span><i>3</i>Enviar</span></div></div>'+
     '<div class="pm2-top" id="pmTop"></div>'+
     '<div class="pm2-wrap">'+
      '<div class="pm2-col">'+
       '<div class="pw-card"><h3>✍️ 1 · Escribe tu mensaje</h3>'+
        '<label class="pw-lbl" style="margin-top:0">Canal</label><div class="pw-chips" id="pmCanal"><button class="pw-chip" data-a="canal" data-v="email" type="button">✉️ Correo</button><button class="pw-chip" data-a="canal" data-v="whatsapp" type="button">💬 WhatsApp</button></div>'+
-       '<div class="pm-ai"><div class="pm-ai-h">✨ Asistente de redacción con IA</div>'+
+       '<div class="pm-ai"><div class="pm-ai-h">✨ ¿No sabes qué escribir? La IA lo hace por ti</div><p class="pm-ai-sub">Cuéntale qué quieres decir y te arma el mensaje completo.</p>'+
         '<div class="pk-grid"><div><label class="pw-lbl">Objetivo</label><select class="pw-sel" id="pmObj">'+OBJS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div>'+
         '<div><label class="pw-lbl">Tono</label><select class="pw-sel" id="pmTone">'+TONES.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div></div>'+
         '<label class="pw-lbl">¿Qué quieres decir? (oferta, producto, fecha…)</label><input class="pw-in" id="pmDet" maxlength="300" placeholder="Ej: 20% de descuento en ropa este fin de semana">'+
-        '<div class="pw-bar" style="margin-top:10px"><button class="pw-btn pri" id="pmAi" data-a="ai" type="button">✨ Redactar con IA</button><button class="pw-btn" id="pmAi2" data-a="ai" type="button">🔄 Otra versión</button></div></div>'+
+        '<div class="pw-bar" style="margin-top:10px"><button class="pw-btn pri" id="pmAi" data-a="ai" type="button">✨ Redactar con IA</button><button class="pw-btn" id="pmAi2" data-a="ai2" type="button">🔄 Otra versión</button></div><div class="pm-ai-note" id="pmAiNote"></div></div>'+
        '<div id="pmSubjW"><label class="pw-lbl">Asunto del correo</label><input class="pw-in" id="pmSubj" maxlength="160" placeholder="Asunto…"></div>'+
        '<div id="pmPreW"><label class="pw-lbl">Texto de vista previa <span class="pm2-hint">· lo que se lee junto al asunto en la bandeja (opcional)</span></label><input class="pw-in" id="pmPre" maxlength="140" placeholder="Ej: Solo por 48 horas, ¡no te lo pierdas!"></div>'+
        '<label class="pw-lbl">Mensaje <span class="pm2-hint">· usa <b>{nombre}</b> para personalizar y **negrita**</span></label>'+
@@ -28596,8 +28673,9 @@ function renderPromo(el,force){
        '<div class="pm-aud" id="pmAud"></div></div>'+
      '</div>'+
     '</div>'+
-    '<div class="pw-card"><h3>🚀 5 · Enviar</h3><div id="pmSend"></div></div>'+
-    '<div class="pw-card"><h3>🗂️ Campañas enviadas</h3><div id="pmLog"></div></div>';
+    '<div class="pw-card"><h3>🚀 5 · Revisa y envía</h3><div id="pmSend"></div></div>'+
+    '<div class="pw-card"><h3>🗂️ Campañas enviadas</h3><div id="pmLog"></div></div>'+
+    '<div class="pm2-dock" id="pmDock"></div>';
 
     function mailN(){return PM.users.filter(function(u){return PM.sel[u.id]&&!u.baja&&validMail(u.email)}).length}
     function waN(){return PM.users.filter(function(u){return PM.sel[u.id]&&!u.baja&&phone(u.telefono)}).length}
@@ -28665,7 +28743,21 @@ function renderPromo(el,force){
         fr.srcdoc=frameDoc(sbPromoMailHtml_(pmMailOpts(nm)));
       },120);
     }
+    function drawDock(){
+      var d=$('pmDock');if(!d)return;
+      var em=PM.canal==='email',n=em?mailN():selN(),txt;
+      if(PM.busy)txt='Enviando, no cierres esta pantalla…';
+      else if(!n)txt='Elige al menos un cliente en el paso 4';
+      else if(em&&(!PM.subject.trim()||!PM.msg.trim()))txt='Falta el asunto o el mensaje';
+      else if(!em&&!PM.msg.trim())txt='Falta escribir el mensaje';
+      else if(em&&PM.quota!=null&&PM.quota>=0&&PM.quota<n)txt='⚠️ Hoy solo puedes enviar '+PM.quota+' correos; el resto fallará';
+      else txt=em?'Se envía al instante · Te quedan '+((PM.quota==null||PM.quota<0)?'—':PM.quota)+' correos hoy · Ctrl + Enter':'Se abre un chat por cliente';
+      d.innerHTML='<div class="pm2-dock-i"><div class="pm2-dock-t"><b>'+(em?'✉️ Correo a '+n+' cliente'+(n===1?'':'s'):'💬 WhatsApp a '+n+' cliente'+(n===1?'':'s'))+'</b><span'+(txt.indexOf('⚠️')===0?' class="low"':'')+'>'+txt+'</span></div>'+
+        (PM.busy?'<button class="pw-btn stop" data-a="cancel" type="button">⏹ Detener</button>':'')+
+        '<button class="pw-btn pri pm2-go" data-a="'+(em?'send':'wa')+'" type="button"'+((PM.busy||!n)?' disabled':'')+'>'+(PM.busy?'Enviando…':(em?'Enviar ahora ➜':'Abrir WhatsApp ➜'))+'</button></div>';
+    }
     function drawSend(){
+      drawDock();
       var s=$('pmSend');if(!s)return;
       var q=PM.quota,qt=(q==null||q<0)?'':' · Te quedan <b>'+q+'</b> correos hoy';
       if(PM.canal==='email'){
@@ -28684,21 +28776,29 @@ function renderPromo(el,force){
       $('pmCoup').value=PM.coupon;$('pmCoupN').value=PM.couponNote;$('pmCtaT').value=PM.ctaT;$('pmCtaU').value=PM.ctaU;lenInfo();
     }
     function lenInfo(){var n=PM.msg.length;$('pmLen').textContent=n?n+' caracteres'+(PM.canal==='whatsapp'&&n>450?' · largo para WhatsApp':''):''}
-    function changed(){pmSaveDraft();drawPrev();lenInfo()}
+    function changed(){pmSaveDraft();drawPrev();lenInfo();drawDock()}
     function setSeg(s){PM.seg=s;PM.sel={};PM.users.forEach(function(u){if(!u.baja&&inSeg(u,s,VM))PM.sel[u.id]=true});setSegs();drawAud()}
     function setDraft(d){PM.subject=d.s||PM.subject;PM.msg=d.m||PM.msg;$('pmSubj').value=PM.subject;$('pmMsg').value=PM.msg;changed()}
-    async function ai(){
-      var a=$('pmAi'),b2=$('pmAi2');if(a.disabled)return;a.disabled=b2.disabled=true;var old=a.textContent;a.textContent='✨ Redactando…';
+    async function ai(alt){
+      var a=$('pmAi'),b2=$('pmAi2'),note=$('pmAiNote');if(a.disabled)return;
+      a.disabled=b2.disabled=true;var old=a.textContent;a.textContent='✨ Escribiendo…';
       PM.det=$('pmDet').value;
+      var obj=(OBJS.filter(function(o){return o[0]===PM.obj})[0]||[0,PM.obj])[1].replace(/^\S+\s/,'');
+      var real=false,why='';
       try{
-        var r=await call('admAiDraft',{canal:PM.canal,objetivo:(OBJS.filter(function(o){return o[0]===PM.obj})[0]||[0,PM.obj])[1].replace(/^\S+\s/,''),tono:PM.tone,detalle:PM.det});
-        if(r&&r.ai){setDraft({s:r.asunto,m:r.mensaje});say('Mensaje redactado con IA ✨','Redactor','fa-wand-magic-sparkles')}
-        else{setDraft(localDraft(PM.obj,PM.tone,PM.det,PM.canal));say('Redactado con el asistente integrado. Para IA completa agrega ANTHROPIC_API_KEY en tu Apps Script.','Redactor','fa-wand-magic-sparkles')}
-      }catch(e){setDraft(localDraft(PM.obj,PM.tone,PM.det,PM.canal));say('Usé el asistente integrado: '+friendly(e),'Redactor','fa-circle-info')}
+        var r=await call('admAiDraft',{canal:PM.canal,objetivo:obj,tono:PM.tone,detalle:PM.det+(alt?' (escribe una versión distinta a la anterior)':'')});
+        if(r&&r.ai){setDraft({s:r.asunto,m:r.mensaje});real=true}
+        else setDraft(localDraft(PM.obj,PM.tone,PM.det,PM.canal));
+      }catch(e){why=friendly(e);setDraft(localDraft(PM.obj,PM.tone,PM.det,PM.canal))}
+      if(note){
+        note.innerHTML=real?'<span class="pm-ok">✅ Listo, escrito con IA. Revísalo y cámbialo si quieres.</span>':
+          '<span class="pm-ok">✅ Borrador listo. Revísalo y cámbialo a tu gusto.</span>'+(why?'<span class="pm-warn">La IA avanzada no respondió ('+esc(why)+'); usé el asistente rápido.</span>':'')+
+          '<details class="pm-more"><summary>💡 ¿Quieres textos más únicos con IA avanzada?</summary><ol><li>Abre tu proyecto en <b>script.google.com</b></li><li>Entra a ⚙️ <b>Configuración del proyecto</b> → <b>Propiedades del script</b></li><li>Agrega la propiedad <code>ANTHROPIC_API_KEY</code> con tu clave de console.anthropic.com y guarda</li></ol><small>Es opcional: el asistente rápido ya funciona sin nada de esto.</small></details>';
+      }
       a.disabled=b2.disabled=false;a.textContent=old;
     }
     function checkMail(){
-      if(!PM.subject.trim()||!PM.msg.trim()){say('Falta el asunto o el mensaje.','Promociones','fa-circle-exclamation');return false}
+      if(!PM.subject.trim()||!PM.msg.trim()){var ff=$(!PM.subject.trim()?'pmSubj':'pmMsg');say(!PM.subject.trim()?'Escribe el asunto del correo.':'Escribe el mensaje.','Promociones','fa-circle-exclamation');try{ff.focus();ff.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}return false}
       if(PM.ctaU.trim()&&!pmValidUrl(PM.ctaU)){say('El enlace del botón debe empezar con https://','Promociones','fa-circle-exclamation');return false}
       for(var i=0;i<PM.imgs.length;i++){var l=(PM.imgs[i].link||'').trim();if(l&&!pmValidUrl(l)){say('El enlace de una imagen debe empezar con https://','Promociones','fa-circle-exclamation');return false}}
       return true;
@@ -28720,9 +28820,8 @@ function renderPromo(el,force){
       var rec=PM.users.filter(function(u){return PM.sel[u.id]&&!u.baja&&validMail(u.email)}).map(function(u){return {email:u.email,nombre:u.nombre}});
       if(!rec.length){say('Elige al menos un cliente con correo.','Promociones','fa-circle-exclamation');return}
       if(!checkMail())return;
-      var q=PM.quota,warn=(q!=null&&q>=0&&q<rec.length)?'<div class="pw-alert" style="margin-top:10px">⚠️ Solo te quedan <b>'+q+'</b> correos hoy: se enviarán esos y el resto fallará.</div>':'';
-      var ok=await pmConfirm('🚀 Confirmar envío','<div class="pm2-sum"><div><span>Asunto</span><b>'+esc(PM.subject)+'</b></div><div><span>Destinatarios</span><b>'+rec.length+' persona(s)</b></div><div><span>Imágenes</span><b>'+PM.imgs.length+'</b></div><div><span>Diseño</span><b>'+esc((PM_THEMES.filter(function(t){return t[0]===PM.theme})[0]||['','Negro'])[1])+'</b></div></div>'+warn+'<div class="pm2-hint" style="margin-top:10px">¿Ya te enviaste una prueba? Una vez enviado no se puede deshacer.</div>','✉️ Enviar ahora');
-      if(!ok)return;
+      if(PM.busy)return;
+      if(PM.quota===0){say('Hoy ya no te quedan correos por enviar. Mañana se renueva el cupo.','Promociones','fa-circle-exclamation');return}
       PM.busy=true;PM.cancel=false;drawSend();
       var sent=0,failed=0,skipped=0,err=[],prog=$('pmProg'),size=PM.imgs.length?20:25,base=pmPayload(),done=0;
       try{
@@ -28736,7 +28835,7 @@ function renderPromo(el,force){
         }
       }catch(e){err.push(friendly(e));failed+=Math.max(0,rec.length-done)}
       try{await call('admPromoLogAdd',{canal:'email',asunto:PM.subject,mensaje:PM.msg,cantidad:rec.length,enviados:sent,fallidos:failed});PM.log.unshift({fecha:Date.now(),canal:'email',asunto:PM.subject,mensaje:PM.msg.slice(0,1500),destinatarios:rec.length,enviados:sent,fallidos:failed});drawLog()}catch(e){}
-      PM.busy=false;drawSend();drawTop();
+      PM.busy=false;drawSend();drawTop();drawDock();
       var p2=$('pmProg');if(p2)p2.innerHTML='✅ Enviados: <b>'+sent+'</b>'+(skipped?' · ⏭️ Omitidos (baja o repetidos): <b>'+skipped+'</b>':'')+(failed?' · ⚠️ Fallidos: <b>'+failed+'</b>':'')+(err.length?'<br><small>'+esc(err.slice(0,3).join(' | '))+'</small>':'');
       say(sent+' correo(s) enviado(s).','Promociones','fa-paper-plane');
     }
@@ -28794,7 +28893,8 @@ function renderPromo(el,force){
       else if(a==='seg')setSeg(v);
       else if(a==='all'){visible().forEach(function(u){if(!u.baja)PM.sel[u.id]=true});drawAud()}
       else if(a==='none'){PM.sel={};drawAud()}
-      else if(a==='ai')ai();
+      else if(a==='ai')ai(false);
+      else if(a==='ai2')ai(true);
       else if(a==='ins'||a==='emo'||a==='bold'){
         var t=$('pmMsg'),p=t.selectionStart==null?t.value.length:t.selectionStart,p2=t.selectionEnd==null?p:t.selectionEnd,ins;
         if(a==='ins')ins=v;else if(a==='emo'){var E=['🎉','🔥','💛','🛍️','✨','🚚','⏰','🎁'];ins=E[Math.floor(Math.random()*E.length)]}
@@ -28840,6 +28940,12 @@ function renderPromo(el,force){
       else if(t.id==='pmFile'){addFiles(t.files);t.value=''}
       else if(t.getAttribute&&t.getAttribute('data-u')){PM.sel[t.getAttribute('data-u')]=t.checked;$('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();drawSend()}
     });
+    el.addEventListener('keydown',function(e){
+      if(e.key!=='Enter')return;var t=e.target;
+      if(t.id==='pmTest'){e.preventDefault();sendTest();return}
+      if(t.id==='pmSubj'){e.preventDefault();var m=$('pmMsg');if(m)m.focus();return}
+      if((e.ctrlKey||e.metaKey)&&!PM.busy){e.preventDefault();if(PM.canal==='email')sendMail();else waQueue()}
+    });
     var dz=$('pmDrop');
     dz.addEventListener('click',function(){$('pmFile').click()});
     dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pmFile').click()}});
@@ -28848,7 +28954,7 @@ function renderPromo(el,force){
     dz.addEventListener('drop',function(e){addFiles(e.dataTransfer&&e.dataTransfer.files)});
     $('pmUrl').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addUrl()}});
 
-    drawTop();syncFields();drawCanal();drawThemes();drawDev();drawImgs();setSegs();drawAud();drawPrev();drawLog();
+    drawTop();syncFields();drawCanal();drawThemes();drawDev();drawImgs();setSegs();if(!Object.keys(PM.sel).some(function(k){return PM.sel[k]}))setSeg(PM.seg);else drawAud();drawPrev();drawLog();drawDock();
     if(restored)say('Recuperé tu borrador anterior ✍️ (las imágenes hay que subirlas otra vez).','Promociones','fa-pen');
   }).catch(function(e){fail(el,e,function(){renderPromo(el,true)})});
 }
@@ -28859,7 +28965,7 @@ var ITEMS=[
   {id:'cmd',ic:'fa-gauge-high',t:'Centro de Mando',s:'Ventas y alertas en vivo'},
   {id:'orders',ic:'fa-receipt',t:'Pedidos',s:'Ver y cambiar estados'},
   {id:'pkg',ic:'fa-truck-fast',t:'Estado de paquetes',s:'Controla el seguimiento del cliente'},
-  {id:'promo',ic:'fa-bullhorn',t:'Promociones + IA',s:'Correo con imágenes y WhatsApp'},
+  {id:'promo',ic:'fa-bullhorn',t:'Enviar publicidad + IA',s:'Escribe, elige y envía'},
   {id:'docs',ic:'fa-file-invoice',t:'Recibos e impresión',s:'Comprobante y orden de pedido'},
   {id:'store',ic:'fa-shield-halved',t:'Control de tienda',s:'Mantenimiento y avisos'},
   {id:'bot',ic:'fa-robot',t:'Copiloto SHEIBIS',s:'Asistente que habla y actúa'}
