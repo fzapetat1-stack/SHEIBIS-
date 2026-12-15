@@ -4618,7 +4618,7 @@ html body:not(#nb1):not(#nb2):not(#nb3):not(#nb4):not(#nb5):not(#nb6):not(#nb7):
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbyGCrWRTC9XRbaxnldIVkqGZZD6Mt__EljRdTPCG7hj-drhLMgbTjOX8SWCMqOIWemE/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6319,7 +6319,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbyGCrWRTC9XRbaxnldIVkqGZZD6Mt__EljRdTPCG7hj-drhLMgbTjOX8SWCMqOIWemE/exec
+     https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -8698,6 +8698,193 @@ window.premiumMenuAction=async function(action){
             };
             if(views[action]) return openPremiumView(views[action].title,views[action].sub,views[action].html);
         };
+</script>
+<style id="sb-wa-css">
+#sbWaModal{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#sbWaModal.show{display:flex}
+#sbWaModal .sbwa-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#0B0B0C;color:#F4EFE6;border:1px solid rgba(212,175,95,.38);border-radius:22px;padding:28px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.85);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;animation:sbwaIn .32s cubic-bezier(.2,.9,.25,1.05)}
+#sbWaModal .sbwa-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,transparent,#D4AF5F,transparent)}
+#sbWaModal .sbwa-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#9A958B;font-size:1.5rem;line-height:1;cursor:pointer}
+#sbWaModal .sbwa-x:hover{background:rgba(255,255,255,.07);color:#F4EFE6}
+#sbWaModal .sbwa-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:#25D366;font-size:1.7rem;margin:0 0 14px}
+#sbWaModal .sbwa-opt{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;border:1px solid rgba(212,175,95,.5);color:#EBD497;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+#sbWaModal h3{margin:0 0 8px;font-size:1.28rem;line-height:1.2;color:#F4EFE6;font-weight:800;letter-spacing:-.01em}
+#sbWaModal .sbwa-p{margin:0 0 16px;color:#B9B4A8;font-size:.92rem;line-height:1.55}
+#sbWaModal label.sbwa-l{display:block;margin:0 0 6px;color:#CFCABD;font-size:.8rem;font-weight:700}
+#sbWaModal .sbwa-f{display:flex;align-items:stretch;border:1px solid #2E2B25;border-radius:12px;background:#080808;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+#sbWaModal .sbwa-f:focus-within{border-color:#D4AF5F;box-shadow:0 0 0 3px rgba(212,175,95,.18)}
+#sbWaModal .sbwa-f span{display:flex;align-items:center;padding:0 12px;background:#141414;color:#EBD497;font-weight:700;font-size:.95rem;border-right:1px solid #2E2B25}
+#sbWaModal .sbwa-f input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#F4EFE6;font:600 1.05rem 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.06em;padding:13px 12px}
+#sbWaModal .sbwa-f input::placeholder{color:#6A665D;font-weight:500}
+#sbWaModal .sbwa-h{margin:6px 0 0;color:#8A857B;font-size:.76rem}
+#sbWaModal .sbwa-ck{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;cursor:pointer;color:#CFCABD;font-size:.84rem;line-height:1.45}
+#sbWaModal .sbwa-ck input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#D4AF5F;cursor:pointer}
+#sbWaModal .sbwa-e{min-height:1.2em;margin:12px 0 0;color:#FF9D93;font-size:.84rem;font-weight:600}
+#sbWaModal .sbwa-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:10px 0 0;border-radius:12px;font:700 .95rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:filter .15s,background .15s,border-color .15s,opacity .15s}
+#sbWaModal .sbwa-b.p{border:0;background:linear-gradient(135deg,#EBD497,#D4AF5F 52%,#A8822F);color:#18120A;box-shadow:0 8px 22px -8px rgba(212,175,95,.5)}
+#sbWaModal .sbwa-b.p:hover:not(:disabled){filter:brightness(1.08)}
+#sbWaModal .sbwa-b.p:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+#sbWaModal .sbwa-b.g{background:transparent;border:1px solid #38332A;color:#CFCABD}
+#sbWaModal .sbwa-b.g:hover{border-color:#D4AF5F;color:#EBD497}
+#sbWaModal .sbwa-rm{display:block;margin:14px auto 0;border:0;background:none;color:#FF9D93;font:600 .82rem 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+#sbWaModal .sbwa-rm[hidden]{display:none}
+#sbWaModal :focus-visible{outline:2px solid #D4AF5F;outline-offset:2px}
+@keyframes sbwaIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:560px){#sbWaModal{align-items:flex-end;padding:0}#sbWaModal .sbwa-card{width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){#sbWaModal .sbwa-card{animation:none}}
+#sbWaRow .sba-tx small em{font-style:normal}
+</style>
+<script id="sb-wa-optin">
+/* SHEIBIS · WhatsApp opcional: ventana única tras iniciar sesión + campo en "Mi perfil".
+   El número solo se guarda si la persona marca que acepta recibir mensajes. */
+(function(){
+  if(window.__sbWaOptin)return;window.__sbWaOptin=1;
+  var DAYS30=30*24*3600*1000, mode='ask', busy=false, seenAt=0, seenId='', rmTimer=null, el=null;
+
+  function cu(){try{return currentUser}catch(e){return null}}
+  function logged(){var u=cu();return !!(u&&u.id&&u.isGuest!==true)}
+  function digits(v){return String(v==null?'':v).replace(/\D/g,'')}
+  function clean(v){var d=digits(v);if(d.length===11&&d.indexOf('502')===0)d=d.slice(3);return /^[2-7]\d{7}$/.test(d)?d:''}
+  function phoneOf(u){if(!u)return '';var raw=u.telefono||u.phone||u.whatsapp||u.celular||u.tel||'';return clean(raw)||digits(raw)}
+  function fmt(d){d=digits(d);return d.length===8?d.slice(0,4)+' '+d.slice(4):d}
+  function permOf(u){return !!u&&String(u.whatsappPermiso).toLowerCase()==='true'}
+  function lsKey(u){return 'sbWaAsk_'+u.id}
+  function askedAt(u){var a=Date.parse(u.whatsappPreguntado||'')||0,b=0;try{b=Number(localStorage.getItem(lsKey(u)))||0}catch(e){}return Math.max(a,b)}
+  function shouldAsk(){
+    if(!logged())return false;var u=cu();
+    if(document.body&&document.body.classList.contains('sbw-worker-session'))return false;
+    if(phoneOf(u))return false;
+    return Date.now()-askedAt(u)>DAYS30;
+  }
+  function api(payload){return apiRequest('userPhoneSave',payload,{timeout:20000})}
+  function merge(user){
+    if(!user)return;
+    try{currentUser=Object.assign({},currentUser,user,{isGuest:false,tipoUsuario:'CLIENTE'});saveSession()}catch(e){}
+  }
+  function note(msg,title){try{showToast(msg,{title:title,kicker:'SHEIBIS · CUENTA',icon:'fa-circle-check'})}catch(e){}}
+
+  function build(){
+    if(el)return el;
+    el=document.createElement('div');el.id='sbWaModal';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','sbWaT');
+    el.innerHTML='<div class="sbwa-card">'
+     +'<button type="button" class="sbwa-x" id="sbWaX" aria-label="Cerrar">&times;</button>'
+     +'<div class="sbwa-ic"><i class="fab fa-whatsapp"></i></div>'
+     +'<span class="sbwa-opt">Opcional</span>'
+     +'<h3 id="sbWaT"></h3><p class="sbwa-p" id="sbWaP"></p>'
+     +'<label class="sbwa-l" for="sbWaIn">Tu número de WhatsApp</label>'
+     +'<div class="sbwa-f"><span>+502</span><input id="sbWaIn" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="5555 1234"></div>'
+     +'<p class="sbwa-h">8 dígitos, sin el +502.</p>'
+     +'<label class="sbwa-ck"><input type="checkbox" id="sbWaCk"><span>Acepto recibir mensajes de SHEIBIS por WhatsApp (ofertas, novedades y avisos de mis recompensas). Puedo quitar mi número cuando quiera desde Mi perfil.</span></label>'
+     +'<p class="sbwa-e" id="sbWaE" role="alert"></p>'
+     +'<button type="button" class="sbwa-b p" id="sbWaSave" disabled>Guardar número</button>'
+     +'<button type="button" class="sbwa-b g" id="sbWaSkip">Ahora no</button>'
+     +'<button type="button" class="sbwa-rm" id="sbWaRm" hidden>Quitar mi número</button>'
+     +'</div>';
+    document.body.appendChild(el);
+    var inp=el.querySelector('#sbWaIn');
+    inp.addEventListener('input',function(){
+      var d=digits(inp.value);if(d.length>=11&&d.indexOf('502')===0)d=d.slice(3);d=d.slice(0,8);
+      inp.value=d.length>4?d.slice(0,4)+' '+d.slice(4):d;sync();
+    });
+    el.querySelector('#sbWaCk').addEventListener('change',sync);
+    el.querySelector('#sbWaSave').addEventListener('click',save);
+    el.querySelector('#sbWaSkip').addEventListener('click',dismiss);
+    el.querySelector('#sbWaX').addEventListener('click',dismiss);
+    el.querySelector('#sbWaRm').addEventListener('click',remove);
+    el.addEventListener('click',function(e){if(e.target===el)dismiss()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&el.classList.contains('show'))dismiss()});
+    return el;
+  }
+  function sync(){
+    var ok=!!clean(el.querySelector('#sbWaIn').value)&&el.querySelector('#sbWaCk').checked;
+    el.querySelector('#sbWaSave').disabled=!ok||busy;
+    el.querySelector('#sbWaE').textContent='';
+  }
+  function open(m){
+    if(!logged())return;mode=m;build();var u=cu(),has=phoneOf(u);
+    el.querySelector('#sbWaT').textContent=m==='ask'?'Recibe ofertas y avisos por WhatsApp':'Tu WhatsApp';
+    el.querySelector('#sbWaP').textContent=m==='ask'
+      ?'Déjanos tu número y te avisaremos de ofertas, novedades y de tus recompensas. Es opcional: puedes omitirlo y seguir comprando igual.'
+      :'Es opcional. Agrega o cambia el número donde quieres recibir ofertas y avisos.';
+    el.querySelector('#sbWaIn').value=has?fmt(has):'';
+    el.querySelector('#sbWaCk').checked=has?permOf(u):false;
+    el.querySelector('#sbWaSkip').textContent=m==='ask'?'Ahora no':'Cancelar';
+    el.querySelector('#sbWaSave').textContent='Guardar número';
+    el.querySelector('#sbWaRm').hidden=!has;el.querySelector('#sbWaRm').textContent='Quitar mi número';
+    busy=false;sync();el.classList.add('show');
+    try{sessionStorage.setItem('sbWaShown','1')}catch(e){}
+    setTimeout(function(){try{el.querySelector('#sbWaIn').focus()}catch(e){}},120);
+  }
+  function close(){if(el)el.classList.remove('show');clearTimeout(rmTimer)}
+  function dismiss(){
+    if(busy)return;
+    var u=cu();close();
+    if(mode==='ask'&&logged()){
+      try{localStorage.setItem(lsKey(u),String(Date.now()))}catch(e){}
+      api({id:u.id,omitir:true}).then(function(r){merge(r&&r.user)}).catch(function(){});
+    }
+  }
+  function save(){
+    var u=cu();if(!logged()||busy)return;
+    var tel=clean(el.querySelector('#sbWaIn').value),err=el.querySelector('#sbWaE'),btn=el.querySelector('#sbWaSave');
+    if(!tel){err.textContent='Escribe un número de 8 dígitos.';return}
+    if(!el.querySelector('#sbWaCk').checked){err.textContent='Marca la casilla para poder guardar tu número.';return}
+    busy=true;btn.disabled=true;btn.textContent='Guardando…';
+    api({id:u.id,telefono:tel,permiso:true}).then(function(r){
+      merge(r&&r.user);busy=false;close();refreshRow();
+      note('Listo. Te avisaremos por WhatsApp al '+fmt(tel)+'.','WHATSAPP ACTIVADO');
+    }).catch(function(e){
+      busy=false;btn.textContent='Guardar número';sync();
+      err.textContent=(e&&e.message)?e.message:'No se pudo guardar. Revisa tu conexión e intenta de nuevo.';
+    });
+  }
+  function remove(){
+    var b=el.querySelector('#sbWaRm'),u=cu();if(busy||!logged())return;
+    if(!b.dataset.sure){b.dataset.sure='1';b.textContent='¿Seguro? Toca otra vez para quitarlo';rmTimer=setTimeout(function(){delete b.dataset.sure;b.textContent='Quitar mi número'},4000);return}
+    delete b.dataset.sure;busy=true;
+    api({id:u.id,quitar:true}).then(function(r){
+      merge(r&&r.user);busy=false;close();refreshRow();note('Tu número fue eliminado. Ya no recibirás mensajes por WhatsApp.','NÚMERO ELIMINADO');
+    }).catch(function(e){busy=false;el.querySelector('#sbWaE').textContent=(e&&e.message)||'No se pudo quitar el número. Intenta de nuevo.'});
+  }
+
+  /* Fila "WhatsApp (opcional)" dentro de Mi perfil */
+  function addRow(){
+    var acts=document.querySelector('#sbAccountModal .sb-account-actions');
+    if(!acts)return false;if(document.getElementById('sbWaRow'))return true;
+    var b=document.createElement('button');b.type='button';b.className='sba-row';b.id='sbWaRow';
+    b.innerHTML='<span class="sba-ic"><i class="fab fa-whatsapp"></i></span><span class="sba-tx"><b>WhatsApp <em>(opcional)</em></b><small id="sbWaRowSub">Recibe ofertas y avisos por WhatsApp</small></span><i class="fas fa-chevron-right sba-ch"></i>';
+    b.addEventListener('click',function(){open('profile')});
+    acts.appendChild(b);return true;
+  }
+  function refreshRow(){
+    var s=document.getElementById('sbWaRowSub');if(!s)return;
+    var u=cu(),p=phoneOf(u);
+    s.textContent=p?(fmt(p)+(permOf(u)?' · avisos activados':' · toca para activar los avisos')):'Agrega tu número para recibir ofertas y avisos';
+  }
+  function watchModal(){
+    var m=document.getElementById('sbAccountModal');if(!m||m.__sbWa)return;m.__sbWa=1;
+    new MutationObserver(function(){if(m.classList.contains('show')){addRow();refreshRow()}}).observe(m,{attributes:true,attributeFilter:['class']});
+  }
+
+  /* Vigilante: pregunta una sola vez, unos segundos después de entrar a la tienda */
+  function tick(){
+    try{
+      var u=cu();
+      if(!logged()){seenAt=0;seenId='';return}
+      if(seenId!==u.id){seenId=u.id;seenAt=0}
+      if(el&&el.classList.contains('show'))return;
+      var app=document.getElementById('appContainer'),neg=document.getElementById('sbNegOverlay');
+      var ready=app&&app.classList.contains('show')&&!document.hidden&&!(neg&&neg.style.display&&neg.style.display!=='none')&&!document.querySelector('.sb-account-modal.show');
+      if(!ready||!shouldAsk()){seenAt=0;return}
+      try{if(sessionStorage.getItem('sbWaShown'))return}catch(e){}
+      if(!seenAt){seenAt=Date.now();return}
+      if(Date.now()-seenAt>=6000)open('ask');
+    }catch(e){}
+  }
+  function init(){addRow();watchModal();refreshRow();setInterval(tick,1500)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  window.sbWaOpen=function(){open('profile')};
+})();
 </script>
 <style id="sheibis-worker-roles-css">
 #sbRoleChoice,#sbWorkerAuth,#sbWorkerPerms{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,5,12,0.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
@@ -14825,7 +15012,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbyGCrWRTC9XRbaxnldIVkqGZZD6Mt__EljRdTPCG7hj-drhLMgbTjOX8SWCMqOIWemE/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -17649,11 +17836,64 @@ button.kpi:hover{border-color:var(--gold);box-shadow:0 16px 34px -18px rgba(212,
 .menu button.on{background:var(--gdim);color:var(--gold2);box-shadow:inset 0 2px 0 var(--gold);border-radius:10px}
 }
 
+/* ===== SHEIBIS BUSINESS · PANTALLA COMPLETA EN PC (menú a la izquierda, contenido a todo el ancho) ===== */
+.menu .tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.2}
+.menu .dsc{display:none}
+@media(max-width:820px){.menu .tx{display:none}}
+@media(min-width:1024px){
+body{font-size:15px}
+.top{padding:12px clamp(24px,3vw,56px)}
+.lg{height:46px}
+.tt b{font-size:.86rem}
+.wrap{max-width:1920px;width:100%;margin:0 auto;padding:28px clamp(24px,3vw,56px) 64px}
+.app{grid-template-columns:292px minmax(0,1fr);gap:32px;align-items:start}
+.menu{order:1;top:96px;padding:14px;border-radius:18px}
+.main{order:2}
+.menu:before{content:"PANEL DEL NEGOCIO";padding:6px 10px 12px;font-size:.66rem}
+.menu button{padding:12px;margin:0 0 6px;gap:14px;align-items:center}
+.menu button .ic{flex:none;width:38px;height:38px;border-radius:11px;background:#141414;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center}
+.menu button.on .ic{background:rgba(212,175,95,.16);border-color:var(--gline)}
+.menu button .ic .i{width:20px;height:20px}
+.menu .lbl{font-size:.95rem;font-weight:700}
+.menu .dsc{display:block;margin-top:2px;font:500 .74rem/1.3 Plus Jakarta Sans,system-ui,sans-serif;color:var(--mu);white-space:normal}
+.menu button.on .dsc{color:#B9A877}
+.menu .bd{top:50%;right:12px;transform:translateY(-50%)}
+.hi{font-size:1.9rem}
+.sb{font-size:1rem;max-width:70ch}
+.card{padding:28px}
+.hero{padding:34px 38px;border-radius:20px}
+.hero h2{font-size:1.9rem}
+.big{font-size:3.2rem}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kpis.three{grid-template-columns:repeat(3,1fr)}
+.kpi{padding:20px 22px}
+.kpi b{font-size:1.9rem}
+.qa{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pg{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.pbody b{font-size:1rem}
+.plans{gap:22px}
+.plan .price{font-size:2.6rem}
+.two2{gap:18px}
+.bars{height:240px}
+.split{max-width:1240px;min-height:560px}
+.brandp,.form{padding:48px 44px}
+.fgrid{gap:34px}
+.drawer{max-width:1100px}
+td,th{padding:14px 12px;font-size:.9rem}
+.oc{padding:20px 22px}
+.gx-tiles{grid-template-columns:repeat(4,1fr);gap:16px}
+.gx-tabs{gap:12px}
+}
+@media(min-width:1500px){
+.app{grid-template-columns:320px minmax(0,1fr)}
+.pg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+}
+
 </style></head><body>
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbyGCrWRTC9XRbaxnldIVkqGZZD6Mt__EljRdTPCG7hj-drhLMgbTjOX8SWCMqOIWemE/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -17779,6 +18019,7 @@ async function dash(){try{try{parent.postMessage({sbRole:'NEGOCIO'},'*')}catch(_
 wrap(skel());await loadData();if(S.goPlan){S.goPlan=false;S.tab=locked()?'plan':'home'}
 draw();liveStart();if(S.nueva==='aprobada')welcome()}
 catch(e){wrap('<div class="err">'+esc(e.message)+'</div>')}}
+var TABDSC={home:'Resumen de tu negocio',prod:'Publica y edita tus productos',cat:'Organiza tus categorías',ped:'Revisa y atiende tus ventas',stat:'Ventas y más vendidos',grow:'Herramientas para vender más',plan:'Tu suscripción y pagos'};
 var TABS=[['home','🏠','Inicio','Inicio'],['prod','🛍️','Productos','Productos'],['cat','📚','Catálogos','Catálogos'],['ped','📦','Pedidos','Pedidos'],['stat','📊','Estadísticas','Datos'],['grow','🚀','Crecer','Crecer'],['plan','💎','Mi plan','Plan']];
 function heroHtml(){var st=S.store,live=!locked(),total=st.estado==='prueba'?S.trialDias:30,pct=live?Math.max(5,Math.min(100,Math.round(st.dias/total*100))):0;
 var badge=live?'<span class="okb"><i></i>CUENTA BUSINESS ACTIVA</span>':'<span class="okb off"><i></i>'+(st.origen==='plan'?'SUSCRIPCIÓN VENCIDA':'PLAN GRATUITO EXPIRADO')+'</span>';
@@ -17794,7 +18035,7 @@ else if(st.estado==='vencida')h+='<div class="note bad">🔒 <span><b>'+(st.orig
 return h}
 function bindGo(){document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){S.tab=b.dataset.go;draw();scrollTo(0,0)}})}
 function draw(){var pc=pendCount();
-wrap(bannerHtml()+'<div class="app"><div class="main" id="mn"></div><nav class="menu" id="nav">'+TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"><span class="ic">'+t[1]+'</span><span class="lbl">'+t[2]+'</span><span class="lbs">'+t[3]+'</span>'+(t[0]==='ped'&&pc?'<em class="bd">'+pc+'</em>':'')+'</button>'}).join('')+'</nav></div>');
+wrap(bannerHtml()+'<div class="app"><div class="main" id="mn"></div><nav class="menu" id="nav">'+TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"><span class="ic">'+t[1]+'</span><span class="tx"><span class="lbl">'+t[2]+'</span><small class="dsc">'+(TABDSC[t[0]]||'')+'</small></span><span class="lbs">'+t[3]+'</span>'+(t[0]==='ped'&&pc?'<em class="bd">'+pc+'</em>':'')+'</button>'}).join('')+'</nav></div>');
 document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;draw();scrollTo(0,0)}});bindGo();
 ({home:drawHome,prod:drawProd,cat:drawCat,ped:drawPed,stat:drawStat,grow:drawGrow,plan:drawPlan})[S.tab]()}
 function welcome(){var st=S.store;modal('<div class="em">🎉</div><span class="okb"><i></i>CUENTA BUSINESS ACTIVA</span><h2>¡Tu solicitud fue aprobada!</h2><p>Tu negocio <b>'+esc(st.nombre)+'</b> ya está activo en SHEIBIS. Tienes <b>'+st.dias+' días gratis</b> con las funciones del plan Profesional. Al terminar, elige un plan mensual para seguir vendiendo.</p><button class="btn" id="wmgo" style="width:100%">Empezar a vender</button>').id='wm';
@@ -21683,7 +21924,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbyGCrWRTC9XRbaxnldIVkqGZZD6Mt__EljRdTPCG7hj-drhLMgbTjOX8SWCMqOIWemE/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -29130,7 +29371,7 @@ function renderPromo(el,force){
     function setSegs(){$('pmSegs').innerHTML=SEGS.map(function(s){var n=PM.users.filter(function(u){return !u.baja&&inSeg(u,s[0],VM)}).length;return '<button class="pw-chip'+(PM.seg===s[0]?' on':'')+'" data-a="seg" data-v="'+s[0]+'" type="button">'+s[1]+' ('+n+')</button>'}).join('')}
     function drawAud(){
       var v=visible().slice(0,150);
-      $('pmAud').innerHTML=v.length?v.map(function(u){return '<label class="pm-u'+(u.baja?' off':'')+'"><input type="checkbox" data-u="'+esc(u.id)+'"'+(PM.sel[u.id]&&!u.baja?' checked':'')+(u.baja?' disabled':'')+'><span><b>'+esc(u.nombre||'Sin nombre')+(u.baja?' <em class="pm2-baja">🚫 se dio de baja</em>':'')+'</b><small>'+(validMail(u.email)?'✉️ '+esc(u.email):'<i>sin correo</i>')+' · '+(phone(u.telefono)?'💬 '+esc(u.telefono):'<i>sin WhatsApp</i>')+' · '+u.pedidos+' pedido(s)</small></span></label>'}).join(''):'<div class="pw-empty">Sin resultados.</div>';
+      $('pmAud').innerHTML=v.length?v.map(function(u){return '<label class="pm-u'+(u.baja?' off':'')+'"><input type="checkbox" data-u="'+esc(u.id)+'"'+(PM.sel[u.id]&&!u.baja?' checked':'')+(u.baja?' disabled':'')+'><span><b>'+esc(u.nombre||'Sin nombre')+(u.baja?' <em class="pm2-baja">🚫 se dio de baja</em>':'')+'</b><small>'+(validMail(u.email)?'✉️ '+esc(u.email):'<i>sin correo</i>')+' · '+(phone(u.telefono)?'💬 '+esc(u.telefono)+(u.wa?' <b style="color:#15803d">✓ aceptó</b>':''):'<i>sin WhatsApp</i>')+' · '+u.pedidos+' pedido(s)</small></span></label>'}).join(''):'<div class="pw-empty">Sin resultados.</div>';
       $('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();
       drawSend();
     }
