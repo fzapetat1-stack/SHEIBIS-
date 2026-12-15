@@ -28960,55 +28960,7 @@ function renderPromo(el,force){
       $('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();
       drawSend();
     }
-    function frameDoc(html){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0}img{max-width:100%}</style></head><body>'+html+'
-<style id="sbrw-polish">
-/* ===== Tarjeta de inicio: Recompensas gratis ===== */
-.gfb{position:relative;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:20px;cursor:pointer;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1c1c20,#0b0b0d);border:1px solid rgba(230,195,106,.38);box-shadow:0 16px 36px -20px rgba(0,0,0,.7);transition:transform .2s,border-color .2s}
-.gfb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 130% at 0 0,rgba(230,195,106,.16),transparent 62%)}
-.gfb>*{position:relative}
-.gfb:hover{transform:translateY(-2px);border-color:rgba(230,195,106,.7)}
-.gfb:focus-visible{outline:2px solid #e6c36a;outline-offset:3px}
-.gfb-ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f6d77e,#dfa93b);color:#3a2a00}
-.gfb-ic svg{width:28px;height:28px}
-.gfb-tx{flex:1;min-width:0}
-.gfb-eye{display:block;margin-bottom:4px;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e6c36a}
-.gfb h4{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#fff}
-.gfb p{margin:4px 0 0;font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.7)}
-.gfb-bar{height:6px;margin-top:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-.gfb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c36a,#f6d77e);transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.gfb-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:.74rem;color:rgba(255,255,255,.6)}.gfb-meta b{color:#fff}
-.gfb-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px}
-.gfb-n{text-align:center;line-height:1}.gfb-n b{display:block;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.gfb-n small{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.gfb-cta{padding:11px 18px;border-radius:12px;background:#fff;color:#111113;font-weight:700;font-size:.82rem;white-space:nowrap}
-.gfb:hover .gfb-cta{background:#f6d77e}
-@media(max-width:640px){.gfb{flex-wrap:wrap;padding:18px;gap:14px}.gfb-ic{width:46px;height:46px;border-radius:14px}.gfb-ic svg{width:24px;height:24px}.gfb-tx{flex-basis:calc(100% - 62px)}.gfb h4{font-size:1.02rem}.gfb-side{width:100%;flex-direction:row;justify-content:space-between}.gfb-n b{font-size:1.7rem}.gfb-cta{flex:1;text-align:center;max-width:220px}}
-/* ===== Pantalla de Recompensas: acabado más natural ===== */
-html body #sbRewards{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-html body #sbRewards .rw-top h1{font-size:1.05rem}
-html body #sbRewards .rw-hero{background:radial-gradient(90% 120% at 0 0,rgba(230,195,106,.16),transparent 55%),linear-gradient(145deg,#1d1d21,#0b0b0d)!important;box-shadow:0 20px 44px -26px rgba(0,0,0,.6)}
-html body #sbRewards .rw-pt b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.05em}
-html body #sbRewards .rw-gt{font-size:1rem;font-weight:600;color:#fff}
-html body #sbRewards .rw-next .bar{height:8px;margin-top:10px}
-html body #sbRewards .rw-next .bar i{background:linear-gradient(90deg,#e6c36a,#f6d77e)}
-html body #sbRewards .rw-hbtn{padding:13px 16px;border-radius:14px}
-html body #sbRewards .rw-steps,html body #sbRewards .rw-step::before{font-family:inherit}
-html body #sbRewards .rw-step::before{font-weight:700}
-html body #sbRewards .rw-sechead{margin:4px 0 14px}
-html body #sbRewards .rw-sechead h3{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:#111113}
-html body #sbRewards .rw-sechead p{margin:4px 0 0;font-size:.86rem;color:#6b6b73}
-html body #sbRewards .rw-pr{border-radius:22px;box-shadow:0 1px 2px rgba(17,17,19,.04)}
-html body #sbRewards .rw-pr:hover{box-shadow:0 18px 34px -22px rgba(17,17,19,.35)}
-html body #sbRewards .rw-img{background:linear-gradient(145deg,#f7efd8,#efeff1);color:#d3b25a;font-size:2.6rem}
-html body #sbRewards .rw-cost{background:#111113;color:#f6d77e;box-shadow:none;font-weight:800}
-html body #sbRewards .rw-pb h3{font-family:inherit;font-weight:700;font-size:1rem}
-html body #sbRewards .rw-btn{border-radius:12px;font-weight:700;box-shadow:none}
-html body #sbRewards .rw-btn.main{background:#111113;border-color:#111113;box-shadow:none}
-html body #sbRewards .rw-btn.main::after{display:none}
-html body #sbRewards .rw-prog .bar i{background:linear-gradient(90deg,#e6c36a,#f6d77e)}
-html body #sbRewards .rw-okl{color:#0f7a4d}
-@media(max-width:640px){html body #sbRewards .rw-pt b{font-size:3.4rem}html body #sbRewards .rw-sechead h3{font-size:1.1rem}}
-</style>
-</body></html>'}
+    function frameDoc(html){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0}img{max-width:100%}</style></head><body>'+html+'</body></html>'}
     function drawPrev(){
       clearTimeout(prevT);
       prevT=setTimeout(function(){
@@ -31904,4 +31856,67 @@ html body:not(#sa):not(#sb):not(#sc):not(#sd):not(#se):not(#sf):not(#sg):not(#sh
 html body:not(#sa):not(#sb):not(#sc):not(#sd):not(#se):not(#sf):not(#sg):not(#sh) .catalog-image-frame{aspect-ratio:3/4!important}
 html body:not(#sa):not(#sb):not(#sc):not(#sd):not(#se):not(#sf):not(#sg):not(#sh) .catalog-name{left:8px;right:8px;bottom:8px;padding:10px 8px 10px 12px!important;font-size:.88rem!important;border-radius:14px!important}
 html body:not(#sa):not(#sb):not(#sc):not(#sd):not(#se):not(#sf):not(#sg):not(#sh) .sb-cat-noimg .catalog-icon{width:72px;height:72px;font-size:1.8rem;border-radius:22px}}
+</style>
+<style id="sbrw-polish">
+/* ===== Tarjeta de inicio: Recompensas gratis ===== */
+.gfb{position:relative;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:20px;cursor:pointer;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1c1c20,#0b0b0d);border:1px solid rgba(230,195,106,.38);box-shadow:0 16px 36px -20px rgba(0,0,0,.7);transition:transform .2s,border-color .2s}
+.gfb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 130% at 0 0,rgba(230,195,106,.16),transparent 62%)}
+.gfb>*{position:relative}
+.gfb:hover{transform:translateY(-2px);border-color:rgba(230,195,106,.7)}
+.gfb:focus-visible{outline:2px solid #e6c36a;outline-offset:3px}
+.gfb-ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f6d77e,#dfa93b);color:#3a2a00}
+.gfb-ic svg{width:28px;height:28px}
+.gfb-tx{flex:1;min-width:0}
+.gfb-eye{display:block;margin-bottom:4px;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e6c36a}
+.gfb h4{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.gfb p{margin:4px 0 0;font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.7)}
+.gfb-bar{height:6px;margin-top:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.gfb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c36a,#f6d77e);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.gfb-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:.74rem;color:rgba(255,255,255,.6)}.gfb-meta b{color:#fff}
+.gfb-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gfb-n{text-align:center;line-height:1}.gfb-n b{display:block;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.gfb-n small{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.gfb-cta{padding:11px 18px;border-radius:12px;background:#fff;color:#111113;font-weight:700;font-size:.82rem;white-space:nowrap}
+.gfb:hover .gfb-cta{background:#f6d77e}
+@media(max-width:640px){.gfb{flex-wrap:wrap;padding:18px;gap:14px}.gfb-ic{width:46px;height:46px;border-radius:14px}.gfb-ic svg{width:24px;height:24px}.gfb-tx{flex-basis:calc(100% - 62px)}.gfb h4{font-size:1.02rem}.gfb-side{width:100%;flex-direction:row;justify-content:space-between}.gfb-n b{font-size:1.7rem}.gfb-cta{flex:1;text-align:center;max-width:220px}}
+/* ===== Pantalla de Recompensas: acabado más natural ===== */
+html body #sbRewards{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+html body #sbRewards .rw-top h1{font-size:1.05rem}
+html body #sbRewards .rw-hero{background:radial-gradient(90% 120% at 0 0,rgba(230,195,106,.16),transparent 55%),linear-gradient(145deg,#1d1d21,#0b0b0d)!important;box-shadow:0 20px 44px -26px rgba(0,0,0,.6)}
+html body #sbRewards .rw-pt b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.05em}
+html body #sbRewards .rw-gt{font-size:1rem;font-weight:600;color:#fff}
+html body #sbRewards .rw-next .bar{height:8px;margin-top:10px}
+html body #sbRewards .rw-next .bar i{background:linear-gradient(90deg,#e6c36a,#f6d77e)}
+html body #sbRewards .rw-hbtn{padding:13px 16px;border-radius:14px}
+html body #sbRewards .rw-steps,html body #sbRewards .rw-step::before{font-family:inherit}
+html body #sbRewards .rw-step::before{font-weight:700}
+html body #sbRewards .rw-sechead{margin:4px 0 14px}
+html body #sbRewards .rw-sechead h3{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:#111113}
+html body #sbRewards .rw-sechead p{margin:4px 0 0;font-size:.86rem;color:#6b6b73}
+html body #sbRewards .rw-pr{border-radius:22px;box-shadow:0 1px 2px rgba(17,17,19,.04)}
+html body #sbRewards .rw-pr:hover{box-shadow:0 18px 34px -22px rgba(17,17,19,.35)}
+html body #sbRewards .rw-img{background:linear-gradient(145deg,#f7efd8,#efeff1);color:#d3b25a;font-size:2.6rem}
+html body #sbRewards .rw-cost{background:#111113;color:#f6d77e;box-shadow:none;font-weight:800}
+html body #sbRewards .rw-pb h3{font-family:inherit;font-weight:700;font-size:1rem}
+html body #sbRewards .rw-btn{border-radius:12px;font-weight:700;box-shadow:none}
+html body #sbRewards .rw-btn.main{background:#111113;border-color:#111113;box-shadow:none}
+html body #sbRewards .rw-btn.main::after{display:none}
+html body #sbRewards .rw-prog .bar i{background:linear-gradient(90deg,#e6c36a,#f6d77e)}
+html body #sbRewards .rw-okl{color:#0f7a4d}
+@media(max-width:640px){html body #sbRewards .rw-pt b{font-size:3.4rem}html body #sbRewards .rw-sechead h3{font-size:1.1rem}}
+</style>
+<style id="sbmenu-polish">
+/* ===== Menú: tarjeta de perfil renovada ===== */
+html body:not(#cpa):not(#cpb) .menu-user-info{flex-wrap:wrap!important;align-items:center!important;gap:14px!important;padding:18px!important;border-radius:22px!important;background:radial-gradient(110% 140% at 0 0,rgba(227,199,136,.16),transparent 55%),linear-gradient(150deg,#27272b,#111113)!important;box-shadow:0 18px 38px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body:not(#cpa):not(#cpb) .menu-user-info::before{animation:none!important;background:linear-gradient(135deg,rgba(227,199,136,.6),rgba(227,199,136,.1) 45%,rgba(227,199,136,.35))!important}
+html body:not(#cpa):not(#cpb) .menu-user-info .sbm-av{width:64px;height:64px}
+html body:not(#cpa):not(#cpb) .menu-user-info .sbm-av .menu-avatar,html body:not(#cpa):not(#cpb) .menu-user-info .sbm-av img{width:64px!important;height:64px!important}
+html body:not(#cpa):not(#cpb) .menu-user-info .sbm-cam{width:26px;height:26px;font-size:.68rem;right:-5px;bottom:-3px}
+html body:not(#cpa):not(#cpb) .menu-user-info>div:not(.menu-user-biz){flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,max-content) auto 1fr;align-items:center;justify-items:start}
+html body:not(#cpa):not(#cpb) .menu-user-info .menu-user-name{grid-column:1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.08rem!important;font-weight:800!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#cpa):not(#cpb) .menu-user-info .sb-vbadge{grid-column:2;margin-left:6px}
+html body:not(#cpa):not(#cpb) .menu-user-info .menu-user-email{grid-column:1/-1;max-width:100%;margin-top:2px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;word-break:normal!important;color:rgba(255,255,255,.62)!important;font-size:.76rem!important}
+html body:not(#cpa):not(#cpb) .menu-user-info .menu-user-points{grid-column:1/-1;margin-top:9px;padding:5px 13px;font-size:.76rem;color:#F2D9A0!important}
+html body:not(#cpa):not(#cpb) .menu-user-info .sbm-prof-arrow{order:3;margin-left:0!important;color:#E3C788!important;opacity:.7}
+html body .menu-user-info #sbBizMenu{order:4;flex:0 0 100%;box-sizing:border-box;margin:0!important;padding:10px 12px;border-radius:14px;display:block;background:rgba(227,199,136,.1);border:1px solid rgba(227,199,136,.28);color:#F2D9A0!important;font:600 .76rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none}
+html body .menu-user-info #sbBizMenu.off{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#fbbf24!important}
 </style>
