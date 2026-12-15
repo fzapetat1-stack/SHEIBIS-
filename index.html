@@ -4618,7 +4618,7 @@ html body:not(#nb1):not(#nb2):not(#nb3):not(#nb4):not(#nb5):not(#nb6):not(#nb7):
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbxDhlk57KGhwKgjHXSshCKZ3cR8mzdImu81-iC39wdBbe_AzkYV6v7BOcuBYVXChfDq/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6319,7 +6319,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec
+     https://script.google.com/macros/s/AKfycbxDhlk57KGhwKgjHXSshCKZ3cR8mzdImu81-iC39wdBbe_AzkYV6v7BOcuBYVXChfDq/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -9670,6 +9670,8 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
         <div class="sb-full">
           <label class="sb-label">Imagen principal del producto</label>
           <input id="sbImage" class="sb-input" type="url" placeholder="Pega aquí la URL de la imagen: https://...">
+<label class="sb-label" style="margin-top:10px;display:block">Imagen cuando esté agotado (opcional)</label>
+<input id="sbImgOut" class="sb-input" type="url" placeholder="Pega la URL: https://...">
         </div>
         <div class="sb-full">
           <label class="sb-label">Imágenes adicionales</label>
@@ -9918,6 +9920,11 @@ function queueGlobalCatalogSave_(){
       globalCatalogLastServerUpdate=result.updatedAt||new Date().toISOString();
       // Si hay un guardado más reciente pendiente, no apliques esta respuesta (sería más antigua).
       if(globalCatalogSaveTimer||mySeq!==globalCatalogSaveSeq) return;
+
+      // Apps Script antiguo: no devuelve la foto de agotado.
+      if(Array.isArray(result.products) && snapshot.products.some(function(p){return p.imagenAgotado&&result.products.some(function(r){return String(r.id)===String(p.id)&&r.imagenAgotado===undefined})})){
+        showToast('La foto de agotado no se guardó en Google Sheets. Publica la versión nueva del Apps Script (Implementar → Nueva versión).',{title:'Falta actualizar el Apps Script',icon:'fa-triangle-exclamation',duration:9000});
+      }
 
       // Aplicar la respuesta confirmada por Sheets y volver a pintar la tienda.
       if(Array.isArray(result.products) && Array.isArray(window.PRODUCTOS)){
@@ -10602,7 +10609,7 @@ window.SB_ADMIN={
     });
   },
   updateDiscountPreview(){const price=Number(document.getElementById('sbPrice')?.value)||0,bi=Number(document.getElementById('sbPriceBefore')?.value),before=bi>0?bi:0,sv=document.getElementById('sbStock')?.value,box=document.getElementById('sbDiscountPreview');if(!box)return;const stk=(sv===''||sv==null)?'':` · 📦 Stock: <strong>${Math.max(0,Math.floor(Number(sv)||0))}</strong>`;if(before>price&&price>=0){const d=((before-price)/before)*100;box.className='sb-discount-preview';box.innerHTML=`<span class="sbcmp-was">Antes Q ${before.toFixed(2)}</span> → <strong>Ahora Q ${price.toFixed(2)}</strong> · 🏷️ <strong>-${d.toFixed(0)}%</strong> · Ahorro <strong>Q ${(before-price).toFixed(2)}</strong>${stk}`;}else{box.className='sb-discount-preview no-discount';box.innerHTML=(price>0?`Sin descuento · Precio: <strong>Q ${price.toFixed(2)}</strong>`:'Sin descuento. Escribe el precio actual y, si hay oferta, un precio antes mayor.')+stk;}},
-  save(){try{const name=document.getElementById('sbName')?.value.trim()||'',price=Number(document.getElementById('sbPrice')?.value),beforeIn=Number(document.getElementById('sbPriceBefore')?.value),before=(Number.isFinite(beforeIn)&&beforeIn>0)?beforeIn:price,category=document.getElementById('sbCategory')?.value||'',desc=document.getElementById('sbDesc')?.value.trim()||'',image=document.getElementById('sbImage')?.value.trim()||'',extraImages=document.getElementById('sbImages')?.value||'',imagenes=Array.from(new Set((image+'\n'+extraImages).split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean))),rawId=document.getElementById('sbId')?.value||'';if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(before)||before<=0||!category||!desc){document.getElementById('sbStatus').textContent='⚠️ Completa nombre, subcatálogo, precio actual y descripción.';return;}if(before<price){document.getElementById('sbStatus').textContent='⚠️ El precio antes debe ser mayor o igual al precio actual.';return;}const d=before>price?((before-price)/before)*100:0,agotado=!!document.getElementById('sbAgotado')?.checked,a=getProducts(),id=rawId?Number(rawId):nextId(),data={id,nombre:name,precio:price,precioAntes:before,categoria:category,icono:'fa-star',desc,imagen:imagenes[0]||image,imagenes,descuento:Number(d.toFixed(2)),agotado,agotadoManual:agotado,variantes:(window.sbxParseVariants?window.sbxParseVariants(document.getElementById('sbVariants')?.value||''):(a.find(x=>String(x.id)===String(id))||{}).variantes||[])},i=a.findIndex(x=>String(x.id)===String(id));if(i>=0){a[i]={...a[i],...data};this.log('product',`Producto editado: ${name}`);}else{a.push(data);this.log('product',`Producto agregado: ${name}`);}ensureInventory();if(!saveProducts()){document.getElementById('sbStatus').textContent='❌ No se pudo guardar.';return;}this.applyFormStock_(id,i<0);this.render();this.renderCategories();refreshStore();this.cancelForm();this.renderDashboard();}catch(e){console.error('SHEIBIS save',e);document.getElementById('sbStatus').textContent='❌ Error: '+e.message;}},
+  save(){try{const name=document.getElementById('sbName')?.value.trim()||'',price=Number(document.getElementById('sbPrice')?.value),beforeIn=Number(document.getElementById('sbPriceBefore')?.value),before=(Number.isFinite(beforeIn)&&beforeIn>0)?beforeIn:price,category=document.getElementById('sbCategory')?.value||'',desc=document.getElementById('sbDesc')?.value.trim()||'',image=document.getElementById('sbImage')?.value.trim()||'',extraImages=document.getElementById('sbImages')?.value||'',imagenes=Array.from(new Set((image+'\n'+extraImages).split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean))),rawId=document.getElementById('sbId')?.value||'';if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(before)||before<=0||!category||!desc){document.getElementById('sbStatus').textContent='⚠️ Completa nombre, subcatálogo, precio actual y descripción.';return;}if(before<price){document.getElementById('sbStatus').textContent='⚠️ El precio antes debe ser mayor o igual al precio actual.';return;}const d=before>price?((before-price)/before)*100:0,agotado=!!document.getElementById('sbAgotado')?.checked,a=getProducts(),id=rawId?Number(rawId):nextId(),data={id,nombre:name,precio:price,precioAntes:before,categoria:category,icono:'fa-star',desc,imagen:imagenes[0]||image,imagenes,imagenAgotado:(document.getElementById('sbImgOut')?.value||'').trim(),descuento:Number(d.toFixed(2)),agotado,agotadoManual:agotado,variantes:(window.sbxParseVariants?window.sbxParseVariants(document.getElementById('sbVariants')?.value||''):(a.find(x=>String(x.id)===String(id))||{}).variantes||[])},i=a.findIndex(x=>String(x.id)===String(id));if(i>=0){a[i]={...a[i],...data};this.log('product',`Producto editado: ${name}`);}else{a.push(data);this.log('product',`Producto agregado: ${name}`);}ensureInventory();if(!saveProducts()){document.getElementById('sbStatus').textContent='❌ No se pudo guardar.';return;}this.applyFormStock_(id,i<0);this.render();this.renderCategories();refreshStore();this.cancelForm();this.renderDashboard();}catch(e){console.error('SHEIBIS save',e);document.getElementById('sbStatus').textContent='❌ Error: '+e.message;}},
   cancelForm(){document.getElementById('sbProductForm')?.classList.remove('show');const s=document.getElementById('sbStatus');if(s)s.textContent='';},
 
   addCategory(){
@@ -15012,7 +15019,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbxDhlk57KGhwKgjHXSshCKZ3cR8mzdImu81-iC39wdBbe_AzkYV6v7BOcuBYVXChfDq/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -16342,7 +16349,7 @@ function $(i){return document.getElementById(i)}
 
 function tagFields(){
   if(!grid)return;
-  [['sbName',1],['sbCategory',1],['sbPrice',2,1],['sbPriceBefore',2,1],['sbCosto',2],['sbDiscountPreview',2],['sbAgotado',2],['sbImage',3],['sbImages',3],['sbVariants',4],['sbDesc',4]].forEach(function(m){
+  [['sbName',1],['sbCategory',1],['sbPrice',2,1],['sbPriceBefore',2,1],['sbCosto',2],['sbDiscountPreview',2],['sbAgotado',2],['sbImage',3],['sbImages',3],['sbImgOut',3],['sbVariants',4],['sbDesc',4]].forEach(function(m){
     var el=$(m[0]);if(!el)return;var c=el;
     while(c&&c.parentNode!==grid)c=c.parentNode;
     if(!c)return;
@@ -17893,7 +17900,7 @@ td,th{padding:14px 12px;font-size:.9rem}
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbxDhlk57KGhwKgjHXSshCKZ3cR8mzdImu81-iC39wdBbe_AzkYV6v7BOcuBYVXChfDq/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -21924,7 +21931,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbwgmEmvqY-LXHefrLx_l2zxW0-fC4Xktys5SCa56_zeCi8XbJKZZamIba2t1G9fItKC/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbxDhlk57KGhwKgjHXSshCKZ3cR8mzdImu81-iC39wdBbe_AzkYV6v7BOcuBYVXChfDq/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -22082,8 +22089,6 @@ html body .product-detail-item.sheibis-out{background:#fafafa!important;border-c
 html body .product-detail-item.sheibis-out .product-detail-image{position:relative!important;overflow:hidden!important}
 html body .product-detail-item.sheibis-out .product-detail-image img{filter:grayscale(1) contrast(.92) brightness(1.04);opacity:.6;transition:opacity .25s ease,filter .25s ease}
 html body .product-detail-item.sheibis-out:hover .product-detail-image img{opacity:.78}
-html body .product-detail-item.sheibis-out .product-detail-image::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.74));pointer-events:none}
-html body .product-detail-item.sheibis-out .product-detail-image::after{content:"AGOTADO";position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);padding:9px 20px 9px 22px;border-radius:999px;background:#0b0b0b;color:#fff;font:900 .76rem/1 Plus Jakarta Sans,system-ui,sans-serif;letter-spacing:.24em;white-space:nowrap;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 14px 30px rgba(0,0,0,.34);pointer-events:none}
 html body .product-detail-item.sheibis-out .product-discount-badge,
 html body .product-detail-item.sheibis-out .sbi-stack{display:none!important}
 html body .product-detail-item.sheibis-out .product-detail-name{color:#6b6b6b!important}
@@ -22109,7 +22114,6 @@ html body #sbxPD .sbx-cta[disabled]{background:#ececec!important;border:1.5px so
 html body #sbxPD .sbx-cta[disabled],
 html body #sbxPD .sbx-cta[disabled] *:not(img){color:#6b6b6b!important}
 html body #sbxPD .sbx-cta[disabled]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:#d32f2f;vertical-align:1px}
-@media(max-width:700px){html body .product-detail-item.sheibis-out .product-detail-image::after{padding:7px 14px 7px 16px;font-size:.62rem;letter-spacing:.2em}}
 </style>
 <style id="sb-guide-css">
 #sbUltraSidebar .sb-guide-item{border:1px solid rgba(0,0,0,.35)!important;background:rgba(0,0,0,.05)!important;margin-bottom:10px!important}
@@ -22604,20 +22608,6 @@ html body #sbqPanel .sbqp-h{padding-bottom:30px}
 </script>
 <style id="sb-soldout-stamp">
 /* ===== AGOTADO · sello rojo (como la referencia) ===== */
-html body .product-detail-item.sheibis-out .product-detail-image::before{display:none!important}
-html body .product-detail-item.sheibis-out .product-detail-image img,
-html body #sbxPD.sbqx-out .sbx-main img{filter:saturate(.82) brightness(.98)!important;opacity:.96!important}
-
-html body .product-detail-item.sheibis-out .product-detail-image::after,
-html body #sbxPD.sbqx-out .sbx-main::after{
-  content:"";position:absolute;z-index:3;left:50%;top:50%;width:96%;aspect-ratio:320/110;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 110'%3E%3Crect x='1' y='1' width='318' height='108' rx='16' fill='%23fff'/%3E%3Crect x='8' y='8' width='304' height='94' rx='11' fill='%23fff' stroke='%23C8161D' stroke-width='9'/%3E%3Crect x='19' y='19' width='282' height='72' rx='6' fill='none' stroke='%23C8161D' stroke-width='1.6' opacity='.35'/%3E%3Ctext x='160' y='79' text-anchor='middle' font-family='Impact,Haettenschweiler,Arial Black,Arial,sans-serif' font-weight='900' font-style='italic' font-size='64' fill='%23C8161D' textLength='246' lengthAdjust='spacingAndGlyphs'%3EAGOTADO%3C/text%3E%3C/svg%3E") center/contain no-repeat;
-  transform:translate(-50%,-50%) rotate(-13deg);
-  filter:drop-shadow(0 10px 12px rgba(0,0,0,.32));
-  pointer-events:none;animation:sbStamp .55s cubic-bezier(.2,1.35,.4,1) both}
-@keyframes sbStamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-13deg) scale(1.7)}60%{opacity:1}to{opacity:1;transform:translate(-50%,-50%) rotate(-13deg) scale(1)}}
-@media(prefers-reduced-motion:reduce){html body .product-detail-item.sheibis-out .product-detail-image::after,html body #sbxPD.sbqx-out .sbx-main::after{animation:none}}
-
 /* barra inferior de la tarjeta y aviso del detalle, en rojo a juego */
 html body .sheibis-out-badge{background:#fff6f6!important;border:1px dashed rgba(200,22,29,.5)!important}
 html body .sheibis-out-badge .so-ic{background:#C8161D}
@@ -28046,16 +28036,6 @@ a.pw-btn{text-decoration:none}
 
 
 
-/* ===== AGOTADO · letra de carta (cursiva), sello rojo ===== */
-html body .product-detail-item.sheibis-out .product-detail-image::after,
-html body #sbxPD.sbqx-out .sbx-main::after{
-  content:"Agotado"!important;right:auto!important;bottom:auto!important;width:max-content!important;height:auto!important;aspect-ratio:auto!important;max-width:94%;box-sizing:border-box;
-  padding:.04em .6em .14em!important;background:#fff!important;border:4px solid #C8161D!important;border-radius:999px!important;
-  color:#C8161D!important;font:700 clamp(1.7rem,6.2vw,3.1rem)/1.2 'Dancing Script','Segoe Script','Brush Script MT','Snell Roundhand',cursive!important;
-  letter-spacing:0!important;text-transform:none!important;text-indent:0;white-space:nowrap;text-align:center;
-  box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px rgba(200,22,29,.5),0 14px 30px rgba(0,0,0,.32)!important;
-  transform:translate(-50%,-50%) rotate(-10deg)}
-html body #sbxPD.sbqx-out .sbx-main::after{font-size:clamp(3rem,10vw,5rem)!important;border-width:6px!important}
 html body .sheibis-out-badge .so-tx b{font:700 1.5rem/1.15 'Dancing Script','Segoe Script','Brush Script MT','Snell Roundhand',cursive!important;letter-spacing:0!important;text-transform:none!important}
 html body .sheibis-out-badge .so-tx b{white-space:nowrap}
 @media(max-width:700px){html body .sheibis-out-badge{gap:8px;padding:8px 10px!important}html body .sheibis-out-badge .so-ic{width:26px;height:26px}html body .sheibis-out-badge .so-tx b{font-size:1.25rem!important}}
@@ -32490,3 +32470,196 @@ html body #sbV11Ads .sbpl-o small,html body #sbV11Ads .sbpl-hint{color:#9a9aa5}
 html body #sbV11Ads .sbpl-t{color:#e6c36a}
 @media(max-width:640px){html body #sbV11Ads{padding:10px;border-radius:18px}}
 </style>
+
+<!-- ===== SHEIBIS · AGOTADO visible + INICIO renovado ===== -->
+<style id="sbz-css">
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9) .sbz-out .product-detail-actions,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9) .sbz-out .product-discount-badge{display:none!important}
+html body .sbz-out .sbhm-a,html body #sbxPD.sbz-pd .sbx-cta{opacity:.45!important;pointer-events:none!important}
+
+/* Inicio */
+#tabCatalogs.active{display:flex!important;flex-direction:column;gap:18px}
+#tabCatalogs>*{order:6;margin-top:0!important;margin-bottom:0!important}
+#tabCatalogs>#sbzHero{order:1}
+#tabCatalogs>#sbxHd{order:2}
+#tabCatalogs>#catalogGrid{order:3}
+#tabCatalogs>#sbhmStrips{order:4}
+#tabCatalogs>#sbhmTop{order:5}
+#tabCatalogs>.catalog-stats{order:7}
+#tabCatalogs>.sb-biz-cta{order:8}
+#sbzHero{box-sizing:border-box;width:100%;max-width:1100px;align-self:center;padding:24px 20px;border-radius:26px;border:1px solid rgba(217,181,106,.35);background:radial-gradient(120% 130% at 100% 0%,rgba(217,181,106,.28),transparent 55%),#141416;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#sbzHero p{margin:0 0 6px;color:#d9b56a;font-weight:600;font-size:.9rem}
+#sbzHero h1{margin:0;font-size:clamp(1.7rem,7vw,2.7rem);line-height:1.12;letter-spacing:-.02em;color:#fff;max-width:14ch}
+#sbzChips{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:2px;scrollbar-width:none}
+#sbzChips button{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(217,181,106,.45);background:rgba(255,255,255,.05);color:#f7e3b0;font:700 .85rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+#sbzChips button:first-child{background:#d9b56a;color:#141416}
+#sbzChips button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html body #tabCatalogs .catalog-stats{display:flex;justify-content:center;height:auto!important}
+html body #tabCatalogs .catalog-stats .sb-online-stat{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;padding:9px 18px!important;border-radius:999px!important}
+html body #tabCatalogs .sb-online-stat .catalog-stat-number{font-size:1rem!important;margin:0!important}
+html body #tabCatalogs .sb-online-stat .catalog-stat-label{font-size:.78rem!important;margin:0!important}
+html body #tabCatalogs .sb-online-stat-hint{display:none!important}
+</style>
+<script id="sbz-js">
+(function(){
+  function prods(){try{return (typeof getProducts==='function'?getProducts():window.PRODUCTOS)||[]}catch(e){return []}}
+  function cats(){try{return (typeof getCategories==='function'?getCategories():window.CATALOGOS)||[]}catch(e){return []}}
+  function inventory(){try{return JSON.parse(localStorage.getItem('sheibis_inventory_master_v1')||'{}')||{}}catch(e){return {}}}
+  function isOut(p,inv){
+    if(!p)return false;
+    if(p.agotado)return true;
+    var v=(p.variantes||[]).filter(function(x){return x&&x.nombre});
+    if(v.length&&v.every(function(x){return x.agotado||x.stock===0}))return true;
+    var r=inv[String(p.id)];
+    return !!(r&&r.stock!==''&&r.stock!=null&&Number(r.stock)<=0);
+  }
+  function seal(box,out){
+    if(!box)return;
+    var s=box.querySelector('.sbz-seal');
+    if(out&&!s){s=document.createElement('div');s.className='sbz-seal';s.innerHTML='<span>Agotado<small>Pronto de regreso</small></span>';box.appendChild(s)}
+    else if(!out&&s)s.remove();
+  }
+  function alt(box,out,p){
+    if(!box)return;
+    var im=box.querySelector('.sbz-alt'),u=out&&p&&/^https?:|^data:image/.test(p.imagenAgotado||'')?p.imagenAgotado:'';
+    if(!u){if(im){im.remove();box.classList.remove('sbz-has-alt')}return}
+    if(!im){im=document.createElement('img');im.className='sbz-alt';im.alt=p.nombre;im.referrerPolicy='no-referrer';im.onload=function(){box.classList.add('sbz-has-alt')};im.onerror=function(){this.style.display='none';box.classList.remove('sbz-has-alt')};box.appendChild(im)}
+    if(im.getAttribute('src')!==u){im.style.display='';im.src=u}
+  }
+  function mark(){
+    var list=prods(),inv=inventory(),byId={};
+    list.forEach(function(p){byId[String(p.id)]=p});
+    [['.product-detail-item','.product-detail-image'],['.sbhm-c','.sbhm-i']].forEach(function(sel){
+      document.querySelectorAll(sel[0]).forEach(function(card){
+        var out=isOut(byId[card.getAttribute('data-id')],inv)||!!card.querySelector('.sbp-stock.out');
+        if(card.classList.contains('sbz-out')!==out)card.classList.toggle('sbz-out',out);
+        seal(card.querySelector(sel[1]),out);alt(card.querySelector(sel[1]),out,byId[card.getAttribute('data-id')]);
+      });
+    });
+    var pd=document.getElementById('sbxPD');
+    if(pd){
+      var img=pd.querySelector('.sbx-main img'),name=img&&img.alt;
+      var p=list.filter(function(x){return x.nombre===name})[0];
+      var out=pd.classList.contains('on')&&(!!pd.querySelector('.sbx-soldout')||isOut(p,inv));
+      if(pd.classList.contains('sbz-pd')!==out)pd.classList.toggle('sbz-pd',out);
+      seal(pd.querySelector('.sbx-main'),out);alt(pd.querySelector('.sbx-main'),out,p);
+      var cta=pd.querySelector('.sbx-cta');
+      if(cta&&out&&!cta.disabled){cta.disabled=true;cta.textContent='Agotado'}
+    }
+  }
+  var chipSig='';
+  function hero(){
+    var tab=document.getElementById('tabCatalogs');if(!tab)return;
+    var h=document.getElementById('sbzHero');
+    if(!h){
+      h=document.createElement('section');h.id='sbzHero';
+      var hr=new Date().getHours();
+      h.innerHTML='<p>'+(hr<12?'Buenos días':hr<19?'Buenas tardes':'Buenas noches')+', bienvenido a SHEIBIS</p><h1>Encuentra algo que te encante</h1><div id="sbzChips"></div>';
+      tab.insertBefore(h,tab.firstChild);
+    }
+    var top=cats().filter(function(c){return !c.padre&&!c.proximamente});
+    var sig=top.map(function(c){return c.id+c.nombre}).join('|');
+    if(sig===chipSig)return;chipSig=sig;
+    var box=h.querySelector('#sbzChips');box.textContent='';
+    top.slice(0,8).forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.textContent=c.nombre;
+      b.onclick=function(){
+        var card=[].filter.call(document.querySelectorAll('#catalogGrid .catalog-card'),function(x){return (x.getAttribute('onclick')||'').indexOf("'"+c.id+"'")>-1})[0];
+        if(card)card.click();else if(window.openCatalog)window.openCatalog(c.id);
+      };
+      box.appendChild(b);
+    });
+  }
+  var timer=0;
+  function run(){timer=0;try{hero();mark()}catch(e){console.warn('SHEIBIS parche',e)}}
+  function later(){if(!timer)timer=setTimeout(run,120)}
+  new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('storage',later);
+  setInterval(run,2000);later();
+})();
+</script>
+
+
+<style id="sbz4-css">
+/* ===== SHEIBIS · vitrina 3D y AGOTADO premium ===== */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.product-detail-image,.sbhm-i,#sbxPD .sbx-main){position:relative!important;overflow:hidden!important;perspective:800px;touch-action:pan-y;
+  background:radial-gradient(120% 95% at 50% 0%,#fff 0%,#f1ebdf 62%,#d9ccb0 100%)!important}
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.product-detail-image,.sbhm-i,#sbxPD .sbx-main)::before{content:""!important;display:block!important;position:absolute;left:16%;right:16%;top:auto;bottom:3%;height:7%;border:0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(60,42,10,.42),transparent)!important;pointer-events:none;animation:sbz4Floor 6s ease-in-out infinite}
+/* la foto como una pieza con grosor dorado */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.product-detail-image,.sbhm-i,#sbxPD .sbx-main) img{box-sizing:border-box!important;width:84%!important;height:84%!important;max-width:none!important;max-height:none!important;
+  position:absolute!important;left:6%!important;top:6%!important;margin:0!important;padding:0!important;object-fit:cover!important;opacity:1!important;filter:none!important;
+  border-radius:16px!important;backface-visibility:hidden;
+  box-shadow:1px 1px 0 #ecd59c,2px 2px 0 #d9b96f,3px 3px 0 #c4a158,4px 4px 0 #a98843,5px 5px 0 #8a6c31,6px 6px 0 #6f5626,11px 17px 24px rgba(0,0,0,.34)!important;
+  animation:sbz4Float 6s ease-in-out infinite!important}
+@keyframes sbz4Float{0%,100%{transform:translateY(1px) rotateY(-15deg) rotateX(5deg)}50%{transform:translateY(-5px) rotateY(15deg) rotateX(-3deg)}}
+@keyframes sbz4Floor{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-tilt img{animation:none!important;transform:translateY(-4px) rotateY(var(--ry)) rotateX(var(--rx)) scale(1.04)!important;transition:transform .12s!important}
+.sbz-shine{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(112deg,transparent 40%,rgba(255,246,214,.45) 50%,transparent 60%);transform:translateX(-120%);animation:sbz4Shine 6s ease-in-out infinite}
+@keyframes sbz4Shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+
+/* AGOTADO: el producto se ve completo y la placa flota abajo */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.sbz-out .product-detail-image,.sbz-out .sbhm-i,#sbxPD.sbz-pd .sbx-main,.sbz-prev .product-detail-image) img{width:63%!important;height:63%!important;left:17.5%!important;top:4%!important;filter:saturate(.7) brightness(.93)!important}
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.sbz-out .product-detail-image,.sbz-out .sbhm-i,#sbxPD.sbz-pd .sbx-main,.sbz-prev .product-detail-image).sbz-has-alt img:not(.sbz-alt){visibility:hidden}
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-out :is(.product-detail-image,.sbhm-i)::after,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) #sbxPD.sbqx-out .sbx-main::after,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) #sbxPD.sbz-pd .sbx-main::after{content:none!important}
+.sbz-seal{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;padding:0 6px 8px;box-sizing:border-box;perspective:500px;pointer-events:none;container-type:inline-size}
+.sbz-seal>span{display:block;min-width:76%;max-width:100%;box-sizing:border-box;padding:7px 10px 8px;text-align:center;white-space:nowrap;border:1px solid #e9cc85;border-radius:13px;
+  background:linear-gradient(160deg,rgba(48,46,44,.95),rgba(10,10,11,.95));color:#f8e6b4;font:800 clamp(.8rem,9cqi,1.7rem)/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  box-shadow:0 1px 0 #c9a85f,0 2px 0 #b08f4a,0 3px 0 #957738,0 4px 0 #7a602b,0 13px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18);animation:sbz4Plate 6s ease-in-out infinite}
+.sbz-seal>span::before{content:"";display:inline-block;width:.45em;height:.45em;margin-right:.55em;border-radius:50%;background:#e5383f;box-shadow:0 0 8px #e5383f;vertical-align:.12em;animation:sbz4Dot 1.8s ease-in-out infinite}
+.sbz-seal small{display:block;margin-top:3px;color:#ddd8cc;font:500 clamp(.6rem,4.6cqi,.85rem)/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
+@keyframes sbz4Plate{0%,100%{transform:rotateX(10deg) rotateY(-9deg)}50%{transform:rotateX(-4deg) rotateY(9deg)}}
+@keyframes sbz4Dot{50%{opacity:.35}}
+/* sin avisos repetidos debajo de la foto */
+html body .sbz-out .sbp-stock,html body .sbz-out .sheibis-out-badge .so-tx b{display:none!important}
+
+/* vista previa en el formulario */
+.sbz-prev{margin-top:10px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.sbz-prev .product-detail-image{width:170px!important;height:180px!important;min-height:0!important;border-radius:18px!important;flex:none}
+.sbz-prev button{padding:9px 14px;border-radius:999px;border:1px solid #cfcfcf;background:#fff;color:#111;font:700 .76rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-off,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-off *,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-off::before{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.product-detail-image,.sbhm-i,#sbxPD .sbx-main) img,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) :is(.product-detail-image,.sbhm-i,#sbxPD .sbx-main)::before,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-shine,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-seal>span,html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10) .sbz-seal>span::before{animation:none!important}}
+</style>
+<script id="sbz4-js">
+(function(){
+  var BOX='.product-detail-image,.sbhm-i,#sbxPD .sbx-main';
+  var io=window.IntersectionObserver?new IntersectionObserver(function(l){l.forEach(function(e){e.target.classList.toggle('sbz-off',!e.isIntersecting)})},{rootMargin:'80px'}):null;
+  function shine(){document.querySelectorAll(BOX).forEach(function(b){if(!b.querySelector('.sbz-shine')){var s=document.createElement('i');s.className='sbz-shine';b.appendChild(s);if(io)io.observe(b)}})}
+  function reset(){document.querySelectorAll('.sbz-tilt').forEach(function(b){b.classList.remove('sbz-tilt')})}
+  document.addEventListener('pointermove',function(e){
+    var b=e.target.closest&&e.target.closest(BOX);if(!b)return;
+    var r=b.getBoundingClientRect();
+    b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*36+'deg');
+    b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*24+'deg');
+    b.classList.add('sbz-tilt');
+  },{passive:true});
+  ['pointerout','pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(e){var b=e.target.closest&&e.target.closest(BOX);if(b&&!b.contains(e.relatedTarget))b.classList.remove('sbz-tilt')},{passive:true})});
+  window.addEventListener('scroll',reset,{passive:true});
+
+  /* Vista previa de cómo se verá agotado */
+  function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+  function preview(){
+    var f=document.getElementById('sbImgOut');if(!f)return;
+    var box=document.getElementById('sbzPrev');
+    if(!box){
+      box=document.createElement('div');box.id='sbzPrev';box.className='sbz-prev';
+      box.innerHTML='<div class="product-detail-image"><img alt="Vista previa agotado" referrerpolicy="no-referrer"><div class="sbz-seal"><span>Agotado<small>Pronto de regreso</small></span></div></div><button type="button">Usar la foto del producto</button>';
+      box.querySelector('button').onclick=function(){f.value='';preview()};
+      f.parentNode.insertBefore(box,f.nextSibling);
+    }
+    var u=val('sbImgOut')||val('sbImage')||val('sbImages').split(/[\n,;]+/)[0]||'',im=box.querySelector('img');
+    box.style.display=u?'':'none';
+    box.querySelector('button').style.display=val('sbImgOut')?'':'none';
+    if(u&&im.getAttribute('src')!==u)im.src=u;
+  }
+  document.addEventListener('input',function(e){if(/^sbImg|^sbImage/.test(e.target.id||''))preview()});
+
+  function hook(){
+    var A=window.SB_ADMIN;if(!A||A.__sbz)return;A.__sbz=1;
+    var ed=A.edit,ad=A.add;
+    A.edit=function(id){var r=ed.apply(this,arguments),p=((typeof getProducts==='function'?getProducts():window.PRODUCTOS)||[]).filter(function(x){return String(x.id)===String(id)})[0],i=document.getElementById('sbImgOut');if(i)i.value=(p&&p.imagenAgotado)||'';preview();return r};
+    A.add=function(){var r=ad.apply(this,arguments),i=document.getElementById('sbImgOut');if(i)i.value='';preview();return r};
+  }
+  setInterval(function(){hook();shine()},1000);
+})();
+</script>
