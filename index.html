@@ -18811,7 +18811,7 @@ function confetti(){
 
 /* ---------- ventana ---------- */
 var ov=document.createElement('div');ov.id='sbRewards';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Recompensas');
-ov.innerHTML='<div class="rw-top"><button type="button" class="rw-back" id="rwBack" aria-label="Volver a la tienda"><i class="fas fa-arrow-left"></i><span>Volver</span></button><h1><i class="fas fa-gift"></i>Recompensas</h1><span class="rw-chip" id="rwChip" style="display:none"></span></div><div class="rw-wrap" id="rwIn"></div>';
+ov.innerHTML='<div class="rw-top"><button type="button" class="rw-back" id="rwBack" aria-label="Volver a la tienda"><i class="fas fa-arrow-left"></i><span>Volver</span></button><h1><i class="fas fa-gift"></i>Recompensas gratis</h1><span class="rw-chip" id="rwChip" style="display:none"></span></div><div class="rw-wrap" id="rwIn"></div>';
 function $(s){return ov.querySelector(s)}
 function mount(){if(!document.body.contains(ov))document.body.appendChild(ov)}
 function close(){ov.classList.remove('on');document.body.style.overflow=''}
@@ -18932,7 +18932,7 @@ function draw(){
     if(!items.length&&!SH.err)h+='<div class="rw-empty"><i class="fas fa-gift"></i><b>Pronto habrá premios disponibles</b>¡Sigue acumulando puntos!</div>';
     else if(items.length){
       var lockN=items.filter(function(r){var s=state(r,p);return s.short&&!s.out&&!s.lim}).length;
-      h+='<div class="rw-tools"><label class="rw-search"><i class="fas fa-magnifying-glass"></i><input id="rwQ" type="search" placeholder="Buscar premio…" value="'+esc(SH.q)+'" aria-label="Buscar premio"></label>'
+      h+='<div class="rw-sechead"><h3>Premios gratis para ti</h3><p>Cambia tus puntos por el premio que más te guste. Sin pagar nada extra.</p></div><div class="rw-tools"><label class="rw-search"><i class="fas fa-magnifying-glass"></i><input id="rwQ" type="search" placeholder="Buscar premio…" value="'+esc(SH.q)+'" aria-label="Buscar premio"></label>'
         +'<select class="rw-sel" id="rwSort" aria-label="Ordenar"><option value="rec"'+(SH.sort==='rec'?' selected':'')+'>Recomendados</option><option value="near"'+(SH.sort==='near'?' selected':'')+'>Más cerca de alcanzar</option><option value="asc"'+(SH.sort==='asc'?' selected':'')+'>Menor costo</option><option value="desc"'+(SH.sort==='desc'?' selected':'')+'>Mayor costo</option></select></div>'
         +'<div class="rw-filters"><button class="rw-pill'+(SH.flt==='all'?' on':'')+'" data-flt="all" type="button">Todos <em>'+items.length+'</em></button><button class="rw-pill'+(SH.flt==='ok'?' on':'')+'" data-flt="ok" type="button"><i class="fas fa-check"></i> Disponibles ahora <em>'+okN+'</em></button><button class="rw-pill'+(SH.flt==='lock'?' on':'')+'" data-flt="lock" type="button"><i class="fas fa-lock"></i> Por alcanzar <em>'+lockN+'</em></button></div><div id="rwGrid"></div>'}
   }else if(SH.tab==='claims'){
@@ -20330,7 +20330,7 @@ html body{background:radial-gradient(1100px 560px at 8% -8%,#efefef,transparent 
 (function(){
   'use strict';
   var META=10,sig='',ptsSig='';
-  var I={fire:'<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',star:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>'};
+  var I={fire:'<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',star:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'};
   function svg(k,f){return '<svg class="sbhm-s" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="'+(f?'none':'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'}
   function $(i){return document.getElementById(i)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -20343,7 +20343,8 @@ html body{background:radial-gradient(1100px 560px at 8% -8%,#efefef,transparent 
   function list(){try{var A=window.sbAdult;if(A&&!A.ready())return [];return (typeof getProducts==='function'?getProducts():(window.PRODUCTOS||[])).filter(ok).filter(function(p){return !(A&&A.hides(p))})}catch(_){return []}}
   function mount(){
     var g=$('catalogGrid');if(!g)return false;if($('sbhmTop'))return true;
-    var t=document.createElement('section');t.id='sbhmTop';t.innerHTML='<div class="sbhm-pts" id="sbhmPts"></div>';
+    var t=document.createElement('section');t.id='sbhmTop';t.innerHTML='<div class="gfb" id="sbhmPts" role="button" tabindex="0" aria-label="Ver recompensas"></div>';
+    (function(b){function go(){if(typeof window.sbOpenRecompensas==='function')window.sbOpenRecompensas()}b.addEventListener('click',go);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})(t.firstChild);
     g.parentNode.insertBefore(t,g);
     var s=document.createElement('section');s.id='sbhmStrips';g.parentNode.insertBefore(s,g.nextSibling);
     s.addEventListener('click',function(e){
@@ -20356,14 +20357,29 @@ html body{background:radial-gradient(1100px 560px at 8% -8%,#efefef,transparent 
     });
     return true;
   }
+  var RW=null,rwBusy=false;
+  function rwLoad(){
+    if(RW||rwBusy||typeof apiRequest!=='function')return;rwBusy=true;
+    apiRequest('rewardsList',{},{timeout:20000}).then(function(r){
+      RW=((r&&r.items)||[]).filter(function(x){return x&&Number(x.puntos)>0&&(x.ilimitado||Number(x.disponibles)>0)}).sort(function(a,b){return a.puntos-b.puntos});
+      ptsSig='';pts();
+    }).catch(function(){}).then(function(){rwBusy=false});
+  }
   function pts(){
     var el=$('sbhmPts');if(!el)return;var logged=false,n=0;
     try{logged=!!currentUser;n=Number(userPoints)||0}catch(_){}
-    var k=logged+':'+n;if(k===ptsSig)return;ptsSig=k;
-    var goal=(Math.floor(n/META)+1)*META,pct=logged?Math.round((n%META)/META*100):0;
-    el.innerHTML='<div class="sbhm-ring" style="--p:'+pct+'%"><div><b>'+(logged?n:'0')+'</b><small>PUNTOS</small></div></div><div class="sbhm-pi"><h4>Tus puntos SHEIBIS</h4>'+
-      (logged?'<p>Te faltan <b>'+(goal-n)+' pts</b> para tu próxima meta. ¡Sigue comprando!</p><div class="sbhm-bar"><span style="width:'+pct+'%"></span></div><div class="sbhm-pm"><span>Ahora: <b>'+n+' pts</b></span><span>Meta: <b>'+goal+' pts</b></span></div>'
-      :'<p>Inicia sesión para ver y acumular tus puntos en cada compra.</p><div class="sbhm-bar"><span style="width:0"></span></div><div class="sbhm-pm"><span>Gana puntos con tus compras</span><span>Meta: <b>'+META+' pts</b></span></div>')+'</div>';
+    rwLoad();
+    var L=RW||[],next=L.filter(function(r){return r.puntos>n})[0],ready=L.filter(function(r){return r.puntos<=n}).length;
+    var k=logged+':'+n+':'+(next?next.id:'')+':'+ready+':'+(RW?1:0);if(k===ptsSig)return;ptsSig=k;
+    var pct=next?Math.min(100,Math.round(n/next.puntos*100)):(ready?100:0),title,sub;
+    if(!logged){title='Recompensas gratis por tus compras';sub='Cada producto que compras suma puntos. Acumúlalos y cámbialos por premios, sin pagar nada extra.'}
+    else if(ready){title='¡Tienes '+ready+' premio'+(ready>1?'s':'')+' listo'+(ready>1?'s':'')+' para reclamar!';sub=next?'Próxima meta: '+esc(next.nombre)+' · faltan '+(next.puntos-n)+' pts':'Tus puntos ya alcanzan. Elige tu premio gratis.'}
+    else if(next){title='Te faltan '+(next.puntos-n)+' puntos para un premio gratis';sub='Tu próxima meta: '+esc(next.nombre)}
+    else{title='Recompensas gratis por puntos acumulados';sub='Sigue comprando: cada producto suma 1 punto que luego puedes canjear por premios.'}
+    el.innerHTML='<div class="gfb-ic">'+svg('gift')+'</div>'
+      +'<div class="gfb-tx"><span class="gfb-eye">Programa de recompensas</span><h4>'+title+'</h4><p>'+sub+'</p>'
+      +(logged&&(next||ready)?'<div class="gfb-bar"><i style="width:'+pct+'%"></i></div><div class="gfb-meta"><span><b>'+n+'</b> pts acumulados</span><span>'+(next?'Meta: <b>'+next.puntos+' pts</b>':'¡Meta cumplida!')+'</span></div>':'')+'</div>'
+      +'<div class="gfb-side">'+(logged?'<div class="gfb-n"><b>'+n+'</b><small>puntos</small></div>':'')+'<span class="gfb-cta">'+(logged?'Ver recompensas':'Ver premios')+'</span></div>';
   }
   function card(p,label,ic){
     var cur=num(p.precio),bef=num(p.precioAntes),d=num(p.descuento);
@@ -28944,7 +28960,55 @@ function renderPromo(el,force){
       $('pmCnt').textContent=selN()+' elegidos · ✉️ '+mailN()+' · 💬 '+waN();
       drawSend();
     }
-    function frameDoc(html){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0}img{max-width:100%}</style></head><body>'+html+'</body></html>'}
+    function frameDoc(html){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0}img{max-width:100%}</style></head><body>'+html+'
+<style id="sbrw-polish">
+/* ===== Tarjeta de inicio: Recompensas gratis ===== */
+.gfb{position:relative;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:20px;cursor:pointer;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1c1c20,#0b0b0d);border:1px solid rgba(230,195,106,.38);box-shadow:0 16px 36px -20px rgba(0,0,0,.7);transition:transform .2s,border-color .2s}
+.gfb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 130% at 0 0,rgba(230,195,106,.16),transparent 62%)}
+.gfb>*{position:relative}
+.gfb:hover{transform:translateY(-2px);border-color:rgba(230,195,106,.7)}
+.gfb:focus-visible{outline:2px solid #e6c36a;outline-offset:3px}
+.gfb-ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f6d77e,#dfa93b);color:#3a2a00}
+.gfb-ic svg{width:28px;height:28px}
+.gfb-tx{flex:1;min-width:0}
+.gfb-eye{display:block;margin-bottom:4px;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e6c36a}
+.gfb h4{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.gfb p{margin:4px 0 0;font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.7)}
+.gfb-bar{height:6px;margin-top:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.gfb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c36a,#f6d77e);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.gfb-meta{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:.74rem;color:rgba(255,255,255,.6)}.gfb-meta b{color:#fff}
+.gfb-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gfb-n{text-align:center;line-height:1}.gfb-n b{display:block;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.gfb-n small{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.gfb-cta{padding:11px 18px;border-radius:12px;background:#fff;color:#111113;font-weight:700;font-size:.82rem;white-space:nowrap}
+.gfb:hover .gfb-cta{background:#f6d77e}
+@media(max-width:640px){.gfb{flex-wrap:wrap;padding:18px;gap:14px}.gfb-ic{width:46px;height:46px;border-radius:14px}.gfb-ic svg{width:24px;height:24px}.gfb-tx{flex-basis:calc(100% - 62px)}.gfb h4{font-size:1.02rem}.gfb-side{width:100%;flex-direction:row;justify-content:space-between}.gfb-n b{font-size:1.7rem}.gfb-cta{flex:1;text-align:center;max-width:220px}}
+/* ===== Pantalla de Recompensas: acabado más natural ===== */
+html body #sbRewards{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+html body #sbRewards .rw-top h1{font-size:1.05rem}
+html body #sbRewards .rw-hero{background:radial-gradient(90% 120% at 0 0,rgba(230,195,106,.16),transparent 55%),linear-gradient(145deg,#1d1d21,#0b0b0d)!important;box-shadow:0 20px 44px -26px rgba(0,0,0,.6)}
+html body #sbRewards .rw-pt b{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.05em}
+html body #sbRewards .rw-gt{font-size:1rem;font-weight:600;color:#fff}
+html body #sbRewards .rw-next .bar{height:8px;margin-top:10px}
+html body #sbRewards .rw-next .bar i{background:linear-gradient(90deg,#e6c36a,#f6d77e)}
+html body #sbRewards .rw-hbtn{padding:13px 16px;border-radius:14px}
+html body #sbRewards .rw-steps,html body #sbRewards .rw-step::before{font-family:inherit}
+html body #sbRewards .rw-step::before{font-weight:700}
+html body #sbRewards .rw-sechead{margin:4px 0 14px}
+html body #sbRewards .rw-sechead h3{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:#111113}
+html body #sbRewards .rw-sechead p{margin:4px 0 0;font-size:.86rem;color:#6b6b73}
+html body #sbRewards .rw-pr{border-radius:22px;box-shadow:0 1px 2px rgba(17,17,19,.04)}
+html body #sbRewards .rw-pr:hover{box-shadow:0 18px 34px -22px rgba(17,17,19,.35)}
+html body #sbRewards .rw-img{background:linear-gradient(145deg,#f7efd8,#efeff1);color:#d3b25a;font-size:2.6rem}
+html body #sbRewards .rw-cost{background:#111113;color:#f6d77e;box-shadow:none;font-weight:800}
+html body #sbRewards .rw-pb h3{font-family:inherit;font-weight:700;font-size:1rem}
+html body #sbRewards .rw-btn{border-radius:12px;font-weight:700;box-shadow:none}
+html body #sbRewards .rw-btn.main{background:#111113;border-color:#111113;box-shadow:none}
+html body #sbRewards .rw-btn.main::after{display:none}
+html body #sbRewards .rw-prog .bar i{background:linear-gradient(90deg,#e6c36a,#f6d77e)}
+html body #sbRewards .rw-okl{color:#0f7a4d}
+@media(max-width:640px){html body #sbRewards .rw-pt b{font-size:3.4rem}html body #sbRewards .rw-sechead h3{font-size:1.1rem}}
+</style>
+</body></html>'}
     function drawPrev(){
       clearTimeout(prevT);
       prevT=setTimeout(function(){
