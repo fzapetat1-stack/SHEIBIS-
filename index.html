@@ -34203,11 +34203,11 @@ function paint(){
   var has=okImg(w.avatar);
   document.querySelectorAll('.sbwx-av,#sbwProfile .av').forEach(function(a){
     a.classList.toggle('has',has);
-    a.style.backgroundImage=has?'url("'+String(w.avatar).replace(/"/g,'%22')+'")':'';
+    if(has){a.style.setProperty('background-image','url("'+String(w.avatar).replace(/"/g,'%22')+'")','important');a.style.setProperty('background-size','cover','important');a.style.setProperty('color','transparent','important');a.style.setProperty('background-position','center','important')}else{a.style.removeProperty('background-image');a.style.removeProperty('color')}
     if(a.classList.contains('sbwx-av')){a.title='Cambiar mi foto de perfil';if(!a.querySelector('.sbw-cam'))a.insertAdjacentHTML('beforeend','<i class="fas fa-camera sbw-cam"></i>')}
   });
 }
-document.addEventListener('click',function(e){if(isWorker()&&e.target.closest&&e.target.closest('.sbwx-av'))pick()});
+window.SBW_PICK=pick;window.SBW_CLEARPHOTO=function(){toast('Quitando tu foto…','FOTO DE PERFIL','fa-spinner fa-spin');return apiRequest('setWorkerPhoto',{token:token(),photo:''},{timeout:40000}).then(function(){if(window.SHEIBIS_WORKER)window.SHEIBIS_WORKER.avatar='';paint();toast('Tu foto fue eliminada.','FOTO DE PERFIL','fa-circle-check')}).catch(function(e){toast(String(e&&e.message||e),'NO SE PUDO QUITAR','fa-triangle-exclamation')})};
 setInterval(function(){try{install();paint()}catch(e){}},1000);
 })();
 </script>
@@ -34245,5 +34245,79 @@ function group(){
   });
 }
 setInterval(function(){try{group()}catch(e){}},700);
+})();
+</script>
+
+<!-- SHEIBIS · v15 · Mi perfil del trabajador -->
+<style id="sbmp-css">
+.sbmp-link{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font:700 .84rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-align:left}
+.sbmp-link:hover{background:rgba(255,255,255,.12)}
+#sbwProfile{cursor:pointer}
+#sbmp{position:fixed;inset:0;z-index:2147483645;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,8,10,.72);backdrop-filter:blur(6px);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#sbmp.on{display:flex}
+#sbmp .card{width:min(100%,560px);max-height:92vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 40px 90px -24px rgba(0,0,0,.7);color:#111}
+#sbmp .cover{height:96px;background:linear-gradient(135deg,#18181b,#3a3a40);position:relative}
+#sbmp .x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.1rem;cursor:pointer}
+#sbmp .ph{position:relative;width:120px;height:120px;margin:-60px auto 0;border-radius:50%;border:5px solid #fff;background:#111 center/cover no-repeat;display:grid;place-items:center;color:#fff;font:800 2.2rem 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 12px 28px -12px rgba(0,0,0,.5)}
+#sbmp .ph.has{color:transparent}
+#sbmp .ph button{position:absolute;right:-2px;bottom:2px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;cursor:pointer;font-size:.85rem}
+#sbmp .who{text-align:center;padding:12px 24px 0}
+#sbmp .who h3{margin:0;font-size:1.3rem;letter-spacing:-.01em}
+#sbmp .who p{margin:3px 0 0;font-size:.84rem;color:#6b6b73;overflow-wrap:anywhere}
+#sbmp .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#sbmp .bd{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#111;color:#fff}
+#sbmp .bd.ok{background:#e8f7ef;color:#116a43;border:1px solid #b9e6cf}.bd.wt{background:#fff6e0!important;color:#8a5a00!important;border:1px solid #f3dca3}
+#sbmp .photo-act{display:flex;gap:8px;justify-content:center;margin-top:14px}
+#sbmp .b{border:1px solid #d4d4da;background:#fff;color:#111;border-radius:10px;padding:9px 14px;font:700 .78rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+#sbmp .b.dark{background:#111;color:#fff;border-color:#111}.b:hover{opacity:.88}
+#sbmp .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 24px 0}
+#sbmp .it{background:#f5f5f7;border:1px solid #e4e4e8;border-radius:12px;padding:10px 12px}
+#sbmp .it span{display:block;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a8a93}
+#sbmp .it b{display:block;margin-top:2px;font-size:.86rem;overflow-wrap:anywhere}
+#sbmp .sec{padding:18px 24px 0}
+#sbmp .sec h4{margin:0 0 8px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6b6b73}
+#sbmp .chips{display:flex;flex-wrap:wrap;gap:6px}
+#sbmp .chip{font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:99px;background:#111;color:#fff}
+#sbmp .none{font-size:.82rem;color:#6b6b73}
+#sbmp .foot{display:flex;gap:10px;padding:20px 24px 24px}
+#sbmp .foot .b{flex:1}
+@media(max-width:520px){#sbmp .grid{grid-template-columns:1fr}}
+</style>
+<script id="sbmp-js">
+(function(){
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function W(){return document.body.classList.contains('sbw-worker-session')?(window.SHEIBIS_WORKER||null):null}
+function ini(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(x){return x.charAt(0).toUpperCase()}).join('')||'T'}
+function okImg(a){a=String(a||'');return /^data:image\/(jpeg|jpg|png|webp|gif|svg\+xml)[;,]/.test(a)||/^https?:\/\//i.test(a)}
+function fmt(d){if(!d)return '—';var x=new Date(d);return isNaN(x)?String(d):x.toLocaleString('es-GT',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function names(){return window.SHEIBIS_ROLES_LABELS||{}}
+function render(){
+  var w=W(),m=document.getElementById('sbmp');if(!w||!m)return;
+  var L=names(),p=w.permissions||{},on=Object.keys(L).filter(function(k){return p[k]===true}),has=okImg(w.avatar),name=w.name||w.nombre||w.username||'Trabajador';
+  m.innerHTML='<div class="card"><div class="cover"><button class="x" data-mp="close" aria-label="Cerrar">&times;</button></div>'+
+   '<div class="ph'+(has?' has':'')+'" style="'+(has?'background-image:url(&quot;'+esc(w.avatar)+'&quot;)':'')+'">'+esc(ini(name))+'<button type="button" data-mp="pick" title="Cambiar foto"><i class="fas fa-camera"></i></button></div>'+
+   '<div class="who"><h3>'+esc(name)+'</h3><p>@'+esc(w.username||'')+(w.email?' · '+esc(w.email):'')+'</p>'+
+   '<div class="badges"><span class="bd">Trabajador</span><span class="bd '+(on.length?'ok':'wt')+'">'+(on.length?'Cuenta activa':'Pendiente de aprobación')+'</span></div>'+
+   '<div class="photo-act"><button class="b dark" data-mp="pick"><i class="fas fa-camera"></i> '+(has?'Cambiar foto':'Subir foto')+'</button>'+(has?'<button class="b" data-mp="clear"><i class="fas fa-trash"></i> Quitar</button>':'')+'</div></div>'+
+   '<div class="grid"><div class="it"><span>Usuario</span><b>@'+esc(w.username||'—')+'</b></div><div class="it"><span>Correo</span><b>'+esc(w.email||'—')+'</b></div><div class="it"><span>Miembro desde</span><b>'+esc(fmt(w.createdAt))+'</b></div><div class="it"><span>Último acceso</span><b>'+esc(fmt(w.lastLogin||w.lastSeen))+'</b></div></div>'+
+   '<div class="sec"><h4>Mis accesos ('+on.length+')</h4>'+(on.length?'<div class="chips">'+on.map(function(k){return '<span class="chip">'+esc(L[k])+'</span>'}).join('')+'</div>':'<div class="none">Todavía no tienes módulos habilitados. El administrador te avisará aquí cuando te los active.</div>')+'</div>'+
+   '<div class="foot"><button class="b" data-mp="close">Cerrar</button><button class="b dark" data-mp="out"><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button></div></div>';
+}
+function open(){if(!W())return;var m=document.getElementById('sbmp');if(!m){m=document.createElement('div');m.id='sbmp';document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target===m)close()})}render();m.classList.add('on')}
+function close(){var m=document.getElementById('sbmp');if(m)m.classList.remove('on')}
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t.closest||!W())return;
+  var b=t.closest('#sbmp [data-mp]');
+  if(b){var a=b.dataset.mp;if(a==='close')close();else if(a==='pick'&&window.SBW_PICK)SBW_PICK();else if(a==='clear'&&window.SBW_CLEARPHOTO)SBW_CLEARPHOTO();else if(a==='out'){close();try{SB_ADMIN.closePanel()}catch(x){}}return}
+  if(t.closest('[data-sbmp-open], #sbwProfile, .sbwx-av, .sbwx-id'))open();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function install(){
+  if(!W())return;
+  var side=document.getElementById('sbUltraSidebar'),pr=document.getElementById('sbwProfile');
+  if(side&&pr&&!side.querySelector('.sbmp-link')){var b=document.createElement('button');b.type='button';b.className='sbmp-link';b.setAttribute('data-sbmp-open','1');b.innerHTML='<i class="fas fa-user"></i> Mi perfil';pr.insertAdjacentElement('afterend',b)}
+  var m=document.getElementById('sbmp');if(m&&m.classList.contains('on')){var sig=JSON.stringify([window.SHEIBIS_WORKER&&window.SHEIBIS_WORKER.avatar&&window.SHEIBIS_WORKER.avatar.length,Object.keys(window.SHEIBIS_WORKER.permissions||{}).filter(function(k){return window.SHEIBIS_WORKER.permissions[k]}).join()]);if(m.dataset.sig!==sig){m.dataset.sig=sig;render()}}
+}
+setInterval(function(){try{install()}catch(e){}},1000);
 })();
 </script>
