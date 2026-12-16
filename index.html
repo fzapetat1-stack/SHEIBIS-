@@ -4739,7 +4739,7 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbwEd3KSEA8UObRnK9V3F9EHrU-haJJGbPftF-6-CvQ-bNPEJkLOSqTShTrHNzJWV3wO/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6439,7 +6439,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec
+     https://script.google.com/macros/s/AKfycbwEd3KSEA8UObRnK9V3F9EHrU-haJJGbPftF-6-CvQ-bNPEJkLOSqTShTrHNzJWV3wO/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -9057,8 +9057,8 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
 (function(){
   'use strict';
   const KEY='SHEIBIS_WORKER_ACCOUNTS_V1', SESSION='SHEIBIS_WORKER_SESSION_V1';
-  const DEFAULTS={dashboard:false,news:false,activity:false,productsView:false,productsEdit:false,inventoryView:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false};
-  const LABELS={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
+  const DEFAULTS={dashboard:false,news:false,activity:false,productsView:false,productsEdit:false,inventoryView:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false,commandCenter:false,orders:false,packages:false,promo:false,receipts:false,storeControl:false,copilot:false,ads:false,messages:false,stores:false,textStyles:false,homeNews:false,credentials:false,outOfStock:false,pointsApprove:false,authorization:false,coupons:false,rewards:false,bizRequests:false,hours:false,jobs:false,photos:false,intelligence:false,guide:false};
+  const LABELS={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'};
   const $=id=>document.getElementById(id);
   function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
   function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
@@ -9111,7 +9111,7 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
   }
   function renderPerms(){const host=$('sbwWorkerList');if(!host)return;const arr=load();if(!arr.length){host.innerHTML='<div class="sbw-role-note">Todavía no existen cuentas de trabajadores. Un trabajador puede crearse desde el acceso del logo de SHEIBIS.</div>';return}host.innerHTML=arr.map(w=>{const p=w.permissions||{};return '<article class="sbw-worker"><div class="sbw-worker-head"><div><span class="sbw-worker-name">'+esc(w.name)+'</span><span class="sbw-worker-meta">@'+esc(w.username)+' · '+esc(w.email||'sin correo')+'</span></div>'+(session()?.id===w.id?'<span class="sbw-current">● SESIÓN ACTUAL</span>':'')+'</div><div class="sbw-perm-grid">'+Object.keys(LABELS).map(k=>'<label class="sbw-perm"><input type="checkbox" '+(p[k]?'checked':'')+' onchange="SHEIBIS_ROLES.setPerm(\''+escAttr(w.id)+'\',\''+k+'\',this.checked)"> '+esc(LABELS[k])+'</label>').join('')+'</div><div class="sbw-worker-actions"><button class="sbw-btn" type="button" onclick="SHEIBIS_ROLES.allPerms(\''+escAttr(w.id)+'\',true)">Dar acceso total</button><button class="sbw-btn muted" type="button" onclick="SHEIBIS_ROLES.allPerms(\''+escAttr(w.id)+'\',false)">Restablecer básicos</button><button class="sbw-btn muted" type="button" onclick="SHEIBIS_ROLES.deleteWorker(\''+escAttr(w.id)+'\')">Eliminar cuenta</button></div></article>'}).join('')}
   function setPerm(id,key,val){const arr=load(),w=arr.find(x=>x.id===id);if(!w)return;w.permissions=w.permissions||{};w.permissions[key]=!!val;save(arr);if(session()?.id===id){setSession(w);window.SHEIBIS_WORKER=w;hideUnauthorizedTabs(w.permissions)} }
-  function allPerms(id,on){const arr=load(),w=arr.find(x=>x.id===id);if(!w)return;w.permissions={...DEFAULTS};Object.keys(LABELS).forEach(k=>w.permissions[k]=!!on);if(!on){w.permissions={...DEFAULTS,productsEdit:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false}}save(arr);if(session()?.id===id){setSession(w);window.SHEIBIS_WORKER=w;hideUnauthorizedTabs(w.permissions)}renderPerms()}
+  function allPerms(id,on){const arr=load(),w=arr.find(x=>x.id===id);if(!w)return;w.permissions={...DEFAULTS};Object.keys(LABELS).forEach(k=>w.permissions[k]=!!on);if(!on){w.permissions={...DEFAULTS,productsEdit:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false,commandCenter:false,orders:false,packages:false,promo:false,receipts:false,storeControl:false,copilot:false,ads:false,messages:false,stores:false,textStyles:false,homeNews:false,credentials:false,outOfStock:false,pointsApprove:false,authorization:false,coupons:false,rewards:false,bizRequests:false,hours:false,jobs:false,photos:false,intelligence:false,guide:false}}save(arr);if(session()?.id===id){setSession(w);window.SHEIBIS_WORKER=w;hideUnauthorizedTabs(w.permissions)}renderPerms()}
   function deleteWorker(id){if(!confirm('¿Eliminar esta cuenta de trabajador?'))return;const arr=load().filter(w=>w.id!==id);save(arr);if(session()?.id===id){setSession(null);document.body.classList.remove('sbw-worker-session');window.SHEIBIS_WORKER=null}renderPerms()}
   function logoutWorker(silent){setSession(null);document.body.classList.remove('sbw-worker-session');window.SHEIBIS_WORKER=null;if(window.SB_ADMIN&&SB_ADMIN.adminActive){try{SB_ADMIN.closePanel()}catch(e){}}if(!silent)showNotice('Sesión cerrada','La sesión del trabajador se cerró correctamente.','fa-right-from-bracket')}
   function exportPerms(){const blob=new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sheibis-permisos-trabajadores.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -11682,8 +11682,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 'use strict';
 const WKEY='sheibis_workers_v1', OLDKEY='SHEIBIS_WORKER_ACCOUNTS_V1', SKEY='sheibis_worker_session_v1', SERVERKEY='SHEIBIS_WORKER_SERVER_SESSION_V2', CLOUDKEY='sheibis_cloud_version_v2';
 const $=id=>document.getElementById(id);
-const DEFAULTS={dashboard:false,news:false,activity:false,productsView:false,productsEdit:false,inventoryView:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false};
-const LABELS=window.SHEIBIS_ROLES_LABELS||{dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Agregar / editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
+const DEFAULTS={dashboard:false,news:false,activity:false,productsView:false,productsEdit:false,inventoryView:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false,commandCenter:false,orders:false,packages:false,promo:false,receipts:false,storeControl:false,copilot:false,ads:false,messages:false,stores:false,textStyles:false,homeNews:false,credentials:false,outOfStock:false,pointsApprove:false,authorization:false,coupons:false,rewards:false,bizRequests:false,hours:false,jobs:false,photos:false,intelligence:false,guide:false};
+const LABELS=window.SHEIBIS_ROLES_LABELS||{dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Agregar / editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmt=t=>{try{return new Date(t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}catch(e){return String(t||'')}};
 const localWorkers=()=>{try{let a=JSON.parse(localStorage.getItem(WKEY)||'null');if(!Array.isArray(a))a=JSON.parse(localStorage.getItem(OLDKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
@@ -13494,11 +13494,11 @@ body.sbw-pending #sbwPending{display:flex;align-items:center;justify-content:cen
 'use strict';
 /* Una sola fuente de verdad: window.SHEIBIS_WORKER (viene de Google Sheets) */
 var SERVERKEY='SHEIBIS_WORKER_SERVER_SESSION_V2';
-var ALL=['dashboard','news','activity','productsView','productsEdit','inventoryView','inventoryEdit','catalogPro','analytics','tools','automation','documents','backup','usersView','pointsEdit'];
-var NAMES={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Productos',productsEdit:'Editar productos',inventoryView:'Inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
+var ALL=['dashboard','news','activity','productsView','productsEdit','inventoryView','inventoryEdit','catalogPro','analytics','tools','automation','documents','backup','usersView','pointsEdit','commandCenter','orders','packages','promo','receipts','storeControl','copilot','ads','messages','stores','textStyles','homeNews','credentials','outOfStock','pointsApprove','authorization','coupons','rewards','bizRequests','hours','jobs','photos','intelligence','guide'];
+var NAMES={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Productos',productsEdit:'Editar productos',inventoryView:'Inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'};
 /* acción del menú lateral / pestaña  ->  permiso necesario */
-var TAB_PERM={dashboard:'dashboard',news:'news',analytics:'analytics',activity:'activity',products:'productsView',inventory:'inventoryView',merchandising:'catalogPro',users:'usersView',tools:'tools',print:'documents',automation:'automation',intelligence:'analytics',addproduct:'productsEdit',addcategory:'productsEdit',backup:'backup',ads:'__admin',stats:'analytics'};
-var NAV_ORDER=['dashboard','news','analytics','activity','products','inventory','merchandising','users','tools','print','automation','intelligence'];
+var TAB_PERM={dashboard:'dashboard',news:'news',analytics:'analytics',activity:'activity',products:'productsView',inventory:'inventoryView',merchandising:'catalogPro',users:'usersView',tools:'tools',print:'documents',automation:'automation',addproduct:'productsEdit',addcategory:'productsEdit',backup:'backup',stats:'analytics',commandCenter:'commandCenter',orders:'orders',packages:'packages',promo:'promo',receipts:'receipts',storeControl:'storeControl',copilot:'copilot',ads:'ads',messages:'messages',stores:'stores',textStyles:'textStyles',homeNews:'homeNews',credentials:'credentials',outOfStock:'outOfStock',pointsApprove:'pointsApprove',authorization:'authorization',coupons:'coupons',rewards:'rewards',bizRequests:'bizRequests',hours:'hours',jobs:'jobs',photos:'photos',intelligence:'intelligence',guide:'guide'};
+var NAV_ORDER=['dashboard','news','analytics','activity','products','inventory','merchandising','users','tools','print','automation','commandCenter','orders','packages','promo','receipts','storeControl','copilot','ads','messages','stores','textStyles','homeNews','credentials','outOfStock','pointsApprove','authorization','coupons','rewards','bizRequests','hours','jobs','photos','intelligence','guide'];
 /* métodos que modifican datos  ->  permiso necesario */
 var GUARDS={
   SB_ADMIN:[['add','productsEdit'],['edit','productsEdit'],['remove','productsEdit'],['save','productsEdit'],['addCategory','productsEdit'],['editCategory','productsEdit'],['saveCategory','productsEdit'],['quickAddCategories','productsEdit'],['toggleCategorySoon','productsEdit'],['moveCategory','productsEdit'],['deleteCategory','productsEdit'],['bulkPrice','productsEdit'],
@@ -13570,7 +13570,7 @@ function showPending(on,w){
 function goFirstAllowed(){
   var list=allowedNav(),side=document.getElementById('sbUltraSidebar');
   if(!list.length||!side){return false}
-  var btn=side.querySelector('[data-ultra-action="'+list[0]+'"]');
+  var btn=side.querySelector('[data-ultra-action="'+list[0]+'"],[data-sbw-key="'+list[0]+'"]');
   window.__sbwQuietUntil=Date.now()+1200;
   if(btn){btn.click();return true}
   try{SB_ADMIN.showTab(list[0]);return true}catch(e){return false}
@@ -14149,7 +14149,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=t=>{try{return new Date(t).toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'})}catch(e){return String(t||'')}};
 const current=()=>{try{return JSON.parse(localStorage.getItem(SESSION)||'null')}catch(e){return null}};
 const isWorker=()=>document.body.classList.contains('sbw-worker-session');
-function labels(){return window.SHEIBIS_ROLES_LABELS||{dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Agregar / editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'}};
+function labels(){return window.SHEIBIS_ROLES_LABELS||{dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Agregar / editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'}};
 function toast(msg,title='SHEIBIS'){if(window.showToast)window.showToast(msg,{title,icon:'fa-circle-info',duration:3500});}
 function renderHistory(id){const box=$('sbwHist_'+id);if(!box)return;const h=getHist()[id]||[];box.innerHTML='<div class="sbw-history-title"><i class="fas fa-clock-rotate-left"></i> Historial de acciones</div>'+(h.length?h.slice(0,30).map(x=>'<div class="sbw-history-item"><b>'+esc(x.action)+'<br><span style="font-weight:400;color:#555555">'+esc(x.detail)+'</span></b><span>'+esc(fmt(x.at))+'</span></div>').join(''):'<div class="sbw-empty">Todavía no hay acciones registradas.</div>');}
 function toggleHistory(id){const box=$('sbwHist_'+id);if(!box)return;box.classList.toggle('show');if(box.classList.contains('show'))renderHistory(id);}
@@ -14163,7 +14163,7 @@ window.SHEIBIS_ROLES_LABELS=labels();
 window.SHEIBIS_ROLES_PRO={render,setPerm,allPerms,toggle,deleteWorker:del,history:toggleHistory};
 function openPerms(){if(isWorker()){toast('Solo el administrador puede gestionar trabajadores.','Acceso restringido');return}render();const el=$('sbWorkerPerms');if(el){el.classList.add('show');el.setAttribute('aria-hidden','false');}}
 function closePerms(){const el=$('sbWorkerPerms');if(el){el.classList.remove('show');el.setAttribute('aria-hidden','true');}}
-async function workerSubmit(e){e.preventDefault();const mode=window.__sbwMode||'login',user=String($('sbwUser')?.value||'').trim().toLowerCase(),pass=String($('sbwPass')?.value||''),status=$('sbwAuthStatus');const set=(m,c)=>{if(status){status.textContent=m;status.className='sbw-status '+(c||'')}};if(!user||!pass){set('Ingresa usuario y contraseña.','err');return false}const arr=load();if(mode==='register'){const name=String($('sbwName')?.value||'').trim(),email=String($('sbwEmail')?.value||'').trim().toLowerCase(),p2=String($('sbwPass2')?.value||'');if(name.length<3||!email.includes('@')){set('Escribe un nombre y correo válidos.','err');return false}if(pass.length<6){set('La contraseña debe tener al menos 6 caracteres.','err');return false}if(pass!==p2){set('Las contraseñas no coinciden.','err');return false}if(arr.some(w=>w.username===user)){set('Ese usuario ya existe.','err');return false}if(arr.some(w=>w.email===email)){set('Ese correo ya está registrado.','err');return false}const ph=await hash(pass),w={id:'W'+Date.now().toString(36).toUpperCase(),name,email,username:user,passwordHash:ph,createdAt:new Date().toISOString(),active:true,permissions:{dashboard:false,news:false,activity:false,productsView:false,productsEdit:false,inventoryView:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false}};arr.push(w);save(arr);localStorage.setItem(SESSION,JSON.stringify({id:w.id,username:w.username,name:w.name,permissions:w.permissions}));log(w.id,'Cuenta creada','El trabajador creó su cuenta');document.body.classList.add('sbw-worker-session');window.SHEIBIS_WORKER=w;if(window.SHEIBIS_ROLES?.activateWorker)window.SHEIBIS_ROLES.activateWorker(w);toast('Cuenta creada correctamente.','Cuenta de trabajador');return false;}const ph=await hash(pass),w=arr.find(x=>x.username===user&&x.passwordHash===ph);if(!w){set('Usuario o contraseña incorrectos.','err');return false}if(w.active===false){set('Esta cuenta está temporalmente desactivada. Contacta al administrador.','err');return false}localStorage.setItem(SESSION,JSON.stringify({id:w.id,username:w.username,name:w.name,permissions:w.permissions||{}}));log(w.id,'Inicio de sesión','Acceso al panel de trabajador');document.body.classList.add('sbw-worker-session');window.SHEIBIS_WORKER=w;if(window.SHEIBIS_ROLES?.activateWorker)window.SHEIBIS_ROLES.activateWorker(w);toast('Bienvenido, '+w.name+'.','Sesión iniciada');return false;}
+async function workerSubmit(e){e.preventDefault();const mode=window.__sbwMode||'login',user=String($('sbwUser')?.value||'').trim().toLowerCase(),pass=String($('sbwPass')?.value||''),status=$('sbwAuthStatus');const set=(m,c)=>{if(status){status.textContent=m;status.className='sbw-status '+(c||'')}};if(!user||!pass){set('Ingresa usuario y contraseña.','err');return false}const arr=load();if(mode==='register'){const name=String($('sbwName')?.value||'').trim(),email=String($('sbwEmail')?.value||'').trim().toLowerCase(),p2=String($('sbwPass2')?.value||'');if(name.length<3||!email.includes('@')){set('Escribe un nombre y correo válidos.','err');return false}if(pass.length<6){set('La contraseña debe tener al menos 6 caracteres.','err');return false}if(pass!==p2){set('Las contraseñas no coinciden.','err');return false}if(arr.some(w=>w.username===user)){set('Ese usuario ya existe.','err');return false}if(arr.some(w=>w.email===email)){set('Ese correo ya está registrado.','err');return false}const ph=await hash(pass),w={id:'W'+Date.now().toString(36).toUpperCase(),name,email,username:user,passwordHash:ph,createdAt:new Date().toISOString(),active:true,permissions:{dashboard:false,news:false,activity:false,productsView:false,productsEdit:false,inventoryView:false,inventoryEdit:false,catalogPro:false,analytics:false,tools:false,automation:false,documents:false,backup:false,usersView:false,pointsEdit:false,workerPermissions:false,commandCenter:false,orders:false,packages:false,promo:false,receipts:false,storeControl:false,copilot:false,ads:false,messages:false,stores:false,textStyles:false,homeNews:false,credentials:false,outOfStock:false,pointsApprove:false,authorization:false,coupons:false,rewards:false,bizRequests:false,hours:false,jobs:false,photos:false,intelligence:false,guide:false}};arr.push(w);save(arr);localStorage.setItem(SESSION,JSON.stringify({id:w.id,username:w.username,name:w.name,permissions:w.permissions}));log(w.id,'Cuenta creada','El trabajador creó su cuenta');document.body.classList.add('sbw-worker-session');window.SHEIBIS_WORKER=w;if(window.SHEIBIS_ROLES?.activateWorker)window.SHEIBIS_ROLES.activateWorker(w);toast('Cuenta creada correctamente.','Cuenta de trabajador');return false;}const ph=await hash(pass),w=arr.find(x=>x.username===user&&x.passwordHash===ph);if(!w){set('Usuario o contraseña incorrectos.','err');return false}if(w.active===false){set('Esta cuenta está temporalmente desactivada. Contacta al administrador.','err');return false}localStorage.setItem(SESSION,JSON.stringify({id:w.id,username:w.username,name:w.name,permissions:w.permissions||{}}));log(w.id,'Inicio de sesión','Acceso al panel de trabajador');document.body.classList.add('sbw-worker-session');window.SHEIBIS_WORKER=w;if(window.SHEIBIS_ROLES?.activateWorker)window.SHEIBIS_ROLES.activateWorker(w);toast('Bienvenido, '+w.name+'.','Sesión iniciada');return false;}
 function install(){/* El registro, el inicio de sesión y la lista de permisos usan Google Sheets (sheibis-backend-v2-integration). */const u=$('sbwUser');if(u){u.closest('.sbw-field')?.classList.remove('sbw-reg-field');u.removeAttribute('disabled');}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
 })();
@@ -15207,7 +15207,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbwEd3KSEA8UObRnK9V3F9EHrU-haJJGbPftF-6-CvQ-bNPEJkLOSqTShTrHNzJWV3wO/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -18088,7 +18088,7 @@ td,th{padding:14px 12px;font-size:.9rem}
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbwEd3KSEA8UObRnK9V3F9EHrU-haJJGbPftF-6-CvQ-bNPEJkLOSqTShTrHNzJWV3wO/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -22214,7 +22214,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbwEd3KSEA8UObRnK9V3F9EHrU-haJJGbPftF-6-CvQ-bNPEJkLOSqTShTrHNzJWV3wO/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -32325,7 +32325,7 @@ body.sbw-worker-session #sbWorkerCard{display:block;margin:0 0 16px}
 </style>
 <script id="sbV34WorkerJs">
 (function(){
-  var LAB={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
+  var LAB={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'};
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
   function labels(){return window.SHEIBIS_ROLES_LABELS||LAB}
   function ini(n){var p=String(n||'?').trim().split(/\s+/).slice(0,2);return p.map(function(x){return x.charAt(0).toUpperCase()}).join('')||'T'}
@@ -33628,8 +33628,8 @@ html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-danger *{
 </style>
 <script id="sbw-skin-js">
 (function(){
-  var LB={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
-  var MOD=[['dashboard','fa-gauge-high','Dashboard','Vista general del negocio',['dashboard']],['news','fa-bolt','Novedades','Página y usuarios',['news']],['analytics','fa-chart-line','Analítica','Indicadores y tendencias',['analytics']],['activity','fa-clock-rotate-left','Actividad','Historial de movimientos',['activity']],['products','fa-box-open','Productos','Consulta y edición',['productsView','productsEdit']],['inventory','fa-boxes-stacked','Inventario','Existencias y stock',['inventoryView','inventoryEdit']],['merchandising','fa-star','Catálogo PRO','Recomendados y novedades',['catalogPro']],['users','fa-users','Usuarios','Puntos y conexiones',['usersView','pointsEdit']],['tools','fa-screwdriver-wrench','Herramientas','Mantenimiento',['tools']],['print','fa-file-lines','Documentos','Informes y PDF',['documents']],['automation','fa-wand-magic-sparkles','Automatización','Tareas automáticas',['automation']],['backup','fa-database','Respaldos','Copias de seguridad',['backup']]];
+  var LB={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Ver productos',productsEdit:'Editar productos',inventoryView:'Ver inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'};
+  var MOD=[['dashboard','fa-gauge-high','Dashboard','Vista general del negocio',['dashboard']],['news','fa-bolt','Novedades','Página y usuarios',['news']],['analytics','fa-chart-line','Analítica','Indicadores y tendencias',['analytics']],['activity','fa-clock-rotate-left','Actividad','Historial de movimientos',['activity']],['products','fa-box-open','Productos','Consulta y edición',['productsView','productsEdit']],['inventory','fa-boxes-stacked','Inventario','Existencias y stock',['inventoryView','inventoryEdit']],['merchandising','fa-star','Catálogo PRO','Recomendados y novedades',['catalogPro']],['users','fa-users','Usuarios','Puntos y conexiones',['usersView','pointsEdit']],['tools','fa-screwdriver-wrench','Herramientas','Mantenimiento',['tools']],['print','fa-file-lines','Documentos','Informes y PDF',['documents']],['automation','fa-wand-magic-sparkles','Automatización','Tareas automáticas',['automation']],['backup','fa-database','Respaldos','Copias de seguridad',['backup']],['commandCenter','fa-compass','Centro de Mando','Habilitado por el administrador',['commandCenter']],['orders','fa-receipt','Pedidos','Habilitado por el administrador',['orders']],['packages','fa-truck','Estado de paquetes','Habilitado por el administrador',['packages']],['promo','fa-bullhorn','Enviar publicidad + IA','Habilitado por el administrador',['promo']],['receipts','fa-print','Recibos e impresión','Habilitado por el administrador',['receipts']],['storeControl','fa-store','Control de tienda','Habilitado por el administrador',['storeControl']],['copilot','fa-robot','Copiloto SHEIBIS','Habilitado por el administrador',['copilot']],['ads','fa-rectangle-ad','Anuncios','Habilitado por el administrador',['ads']],['messages','fa-envelope','Mensajes a clientes','Habilitado por el administrador',['messages']],['stores','fa-shop','Tiendas','Habilitado por el administrador',['stores']],['textStyles','fa-palette','Colores de letras','Habilitado por el administrador',['textStyles']],['homeNews','fa-newspaper','Novedades del inicio','Habilitado por el administrador',['homeNews']],['credentials','fa-key','Credenciales','Habilitado por el administrador',['credentials']],['outOfStock','fa-ban','Agotado','Habilitado por el administrador',['outOfStock']],['pointsApprove','fa-coins','Puntos (aprobar e historial)','Habilitado por el administrador',['pointsApprove']],['authorization','fa-id-card','Autorización (verificación +18)','Habilitado por el administrador',['authorization']],['coupons','fa-ticket','Cupones','Habilitado por el administrador',['coupons']],['rewards','fa-gift','Recompensas','Habilitado por el administrador',['rewards']],['bizRequests','fa-briefcase','Solicitudes Business','Habilitado por el administrador',['bizRequests']],['hours','fa-calendar-days','Horarios','Habilitado por el administrador',['hours']],['jobs','fa-user-tie','Empleo','Habilitado por el administrador',['jobs']],['photos','fa-camera','Fotos de perfil','Habilitado por el administrador',['photos']],['intelligence','fa-brain','IA · Inteligencia','Habilitado por el administrador',['intelligence']]];
   var T0=Date.now();
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function wk(){return document.body&&document.body.classList.contains('sbw-worker-session')?(window.SHEIBIS_WORKER||null):null}
@@ -33644,7 +33644,7 @@ html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-danger *{
   function stats(){var P=Array.isArray(window.PRODUCTOS)?window.PRODUCTOS:[],low=0,out=0,known=false;
     P.forEach(function(p){if(p&&p.stock!==undefined&&p.stock!==null&&p.stock!==''){known=true;var s=Number(p.stock);if(s<=0)out++;else if(s<=3)low++}});
     return{n:P.length,low:low,out:out,known:known}}
-  function go(a){var b=document.querySelector('#sbUltraSidebar [data-ultra-action="'+a+'"]');if(b)b.click()}
+  function go(a){var b=document.querySelector('#sbUltraSidebar [data-ultra-action="'+a+'"],#sbUltraSidebar [data-sbw-key="'+a+'"]');if(b)b.click()}
   function build(){
     var w=wk();
     if(!w){['sbwHero','sbwKpis','sbwLaunchH','sbwLaunch','sbwPerm','sbwProfile'].forEach(function(i){var o=document.getElementById(i);if(o)o.remove()});T0=Date.now();return}
@@ -33829,8 +33829,6 @@ html body.sbw-worker-session #sbUltraSidebar .sbw-empty,
 html body.sbw-worker-session #sbUltraSidebar .sbw-adm,
 html body.sbw-worker-session #sbUltraSidebar .sb-ultra-btn,
 html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item[data-ultra-action="worker-permissions"],
-html body.sbw-worker-session #sbUltraSidebar .sb-guide-item,
-html body.sbw-worker-session #sbUltraSidebar [data-sb-guide],
 html body.sbw-worker-session #sbwLaunch .sbwl.lock,
 html body.sbw-worker-session #sbwPerm .chip:not(.on),
 html body.sbw-worker-session #sbwPerm,
@@ -33902,10 +33900,10 @@ html body.sbw-pending #sbwPending .sbw-pending-card button.ghost:hover{backgroun
 <script id="sbw-v12-js">
 (function(){
 'use strict';
-var NAME={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Productos',productsEdit:'Agregar / editar productos',inventoryView:'Inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
-var ACT={dashboard:'dashboard',news:'news',activity:'activity',productsView:'products',productsEdit:'products',inventoryView:'inventory',inventoryEdit:'inventory',catalogPro:'merchandising',analytics:'analytics',tools:'tools',automation:'automation',documents:'print',backup:'backup',usersView:'users',pointsEdit:'users'};
-var ICON={dashboard:'fa-gauge-high',news:'fa-bell',activity:'fa-clock-rotate-left',products:'fa-box-open',inventory:'fa-warehouse',merchandising:'fa-layer-group',analytics:'fa-chart-line',tools:'fa-screwdriver-wrench',automation:'fa-wand-magic-sparkles',print:'fa-file-pdf',backup:'fa-database',users:'fa-users'};
-var PRIORITY=['dashboard','productsView','inventoryView','news','activity','catalogPro','analytics','usersView','tools','documents','automation','backup','productsEdit','inventoryEdit','pointsEdit'];
+var NAME={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Productos',productsEdit:'Agregar / editar productos',inventoryView:'Inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios',commandCenter:'Centro de Mando',orders:'Pedidos',packages:'Estado de paquetes',promo:'Enviar publicidad + IA',receipts:'Recibos e impresión',storeControl:'Control de tienda',copilot:'Copiloto SHEIBIS',ads:'Anuncios',messages:'Mensajes a clientes',stores:'Tiendas',textStyles:'Colores de letras',homeNews:'Novedades del inicio',credentials:'Credenciales',outOfStock:'Agotado',pointsApprove:'Puntos (aprobar e historial)',authorization:'Autorización (verificación +18)',coupons:'Cupones',rewards:'Recompensas',bizRequests:'Solicitudes Business',hours:'Horarios',jobs:'Empleo',photos:'Fotos de perfil',intelligence:'IA · Inteligencia',guide:'Guía del administrador (instructivo)'};
+var ACT={dashboard:'dashboard',news:'news',activity:'activity',productsView:'products',productsEdit:'products',inventoryView:'inventory',inventoryEdit:'inventory',catalogPro:'merchandising',analytics:'analytics',tools:'tools',automation:'automation',documents:'print',backup:'backup',usersView:'users',pointsEdit:'users',commandCenter:'commandCenter',orders:'orders',packages:'packages',promo:'promo',receipts:'receipts',storeControl:'storeControl',copilot:'copilot',ads:'ads',messages:'messages',stores:'stores',textStyles:'textStyles',homeNews:'homeNews',credentials:'credentials',outOfStock:'outOfStock',pointsApprove:'pointsApprove',authorization:'authorization',coupons:'coupons',rewards:'rewards',bizRequests:'bizRequests',hours:'hours',jobs:'jobs',photos:'photos',intelligence:'intelligence',guide:'guide'};
+var ICON={commandCenter:'fa-compass',orders:'fa-receipt',packages:'fa-truck',promo:'fa-bullhorn',receipts:'fa-print',storeControl:'fa-store',copilot:'fa-robot',ads:'fa-rectangle-ad',messages:'fa-envelope',stores:'fa-shop',textStyles:'fa-palette',homeNews:'fa-newspaper',credentials:'fa-key',outOfStock:'fa-ban',pointsApprove:'fa-coins',authorization:'fa-id-card',coupons:'fa-ticket',rewards:'fa-gift',bizRequests:'fa-briefcase',hours:'fa-calendar-days',jobs:'fa-user-tie',photos:'fa-camera',intelligence:'fa-brain',guide:'fa-book-open',dashboard:'fa-gauge-high',news:'fa-bell',activity:'fa-clock-rotate-left',products:'fa-box-open',inventory:'fa-warehouse',merchandising:'fa-layer-group',analytics:'fa-chart-line',tools:'fa-screwdriver-wrench',automation:'fa-wand-magic-sparkles',print:'fa-file-pdf',backup:'fa-database',users:'fa-users'};
+var PRIORITY=['dashboard','productsView','inventoryView','news','activity','catalogPro','analytics','usersView','tools','documents','automation','backup','productsEdit','inventoryEdit','pointsEdit','commandCenter','orders','packages','promo','receipts','storeControl','copilot','ads','messages','stores','textStyles','homeNews','credentials','outOfStock','pointsApprove','authorization','coupons','rewards','bizRequests','hours','jobs','photos','intelligence','guide'];
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
 function W(){return document.body.classList.contains('sbw-worker-session')?(window.SHEIBIS_WORKER||null):null}
 function enabled(w){var p=(w&&w.permissions)||{};return Object.keys(NAME).filter(function(k){return p[k]===true})}
@@ -33915,7 +33913,11 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
 /* ---- ocultar grupos vacíos del menú ---- */
 function tidyMenu(){
   var side=document.getElementById('sbUltraSidebar');if(!side||!W())return;
-  side.querySelectorAll('.sb-ultra-item').forEach(function(b){b.classList.toggle('sbw-adm',!b.dataset.ultraAction)});
+  side.querySelectorAll('.sb-ultra-item').forEach(function(b){
+    var k=keyOf(b),A=window.SHEIBIS_ACCESS;
+    if(k){b.dataset.sbwKey=k;b.classList.remove('sb-worker-admin-only');b.classList.toggle('sbw-adm',!(A&&A.can(k)))}
+    else b.classList.toggle('sbw-adm',!b.dataset.ultraAction);
+  });
   side.querySelectorAll('.sb-ultra-group').forEach(function(g){
     var vis=Array.prototype.some.call(g.querySelectorAll('.sb-ultra-item'),function(b){return !b.classList.contains('sbw-locked')&&!b.classList.contains('sbw-adm')&&b.dataset.ultraAction!=='worker-permissions'});
     g.classList.toggle('sbw-empty',!vis);
@@ -33931,6 +33933,10 @@ function tidyMenu(){
     else if(!has&&pill)pill.remove();
   });
 }
+var SBK={sbGuide:'guide',sbAds:'ads',sbMsg:'messages',sbStores:'stores',sbTs:'textStyles',sbNov:'homeNews',sbCred:'credentials',sbAgo:'outOfStock',sbPts:'pointsApprove',sbAuth:'authorization',sbCup:'coupons',sbRwa:'rewards',sbBiz:'bizRequests',sbHours:'hours',sbJobs:'jobs'},PWK={cmd:'commandCenter',orders:'orders',pkg:'packages',promo:'promo',docs:'receipts',store:'storeControl',bot:'copilot'};
+function keyOf(b){var d=b.dataset;if(d.ultraAction==='photos')return 'photos';if(d.ultraAction==='intelligence')return 'intelligence';if(d.pw&&PWK[d.pw])return PWK[d.pw];for(var k in SBK)if(d[k]!==undefined)return SBK[k];return null}
+/* bloqueo de clics en módulos no habilitados */
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sbUltraSidebar .sb-ultra-item');if(!b||!W())return;var k=keyOf(b);if(k&&!(window.SHEIBIS_ACCESS&&SHEIBIS_ACCESS.can(k))){e.stopImmediatePropagation();e.preventDefault()}},true);
 function newSet(){var w=W();if(!w)return[];return store('SBW_NEW_'+wid(w))||[]}
 function clearNew(a){var w=W();if(!w)return;var s=newSet().filter(function(x){return x!==a});store('SBW_NEW_'+wid(w),s)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sbUltraSidebar [data-ultra-action]');if(b)clearNew(b.dataset.ultraAction)},true);
@@ -33957,7 +33963,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function host(){var h=document.getElementById('sbwGrant');if(!h){h=document.createElement('div');h.id='sbwGrant';h.setAttribute('role','status');h.setAttribute('aria-live','polite');document.body.appendChild(h)}return h}
 function beep(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.15,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.45);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.5);setTimeout(function(){c.close()},800)}catch(e){}}
 function goTo(a){
-  var side=document.getElementById('sbUltraSidebar'),b=side&&side.querySelector('[data-ultra-action="'+a+'"]');
+  var side=document.getElementById('sbUltraSidebar'),b=side&&side.querySelector('[data-ultra-action="'+a+'"],[data-sbw-key="'+a+'"]');
   window.__sbwQuietUntil=Date.now()+1500;
   if(b){b.click();try{b.scrollIntoView({block:'nearest'})}catch(e){}return true}
   try{SB_ADMIN.showTab(a)}catch(e){}return false;
@@ -34021,7 +34027,7 @@ setInterval(function(){if(document.body.classList.contains('sbw-pending')&&!docu
 
 <!-- SHEIBIS · v13 · Fotos de perfil (admin) + foto del trabajador -->
 <style id="sbph-css">
-html body.sbw-worker-session #sbUltraSidebar [data-ultra-action="photos"]{display:none!important}
+
 #sbPhotosView{display:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#111}
 #sbPhotosView.on{display:block;padding:22px 24px 40px;max-width:1400px;margin:0 auto}
 .sbph-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
@@ -34083,7 +34089,7 @@ function isWorker(){return document.body.classList.contains('sbw-worker-session'
 var DATA=[],tab='all',q='',onlyPhoto=false,loaded=false,loading=false,hidden=[];
 function main(){return $('#sbAdminPanel .sb-ultra-main')}
 function install(){
-  var side=$('#sbUltraSidebar');if(!side||isWorker()||side.querySelector('[data-ultra-action="photos"]'))return;
+  var side=$('#sbUltraSidebar');if(!side||(isWorker()&&!(window.SHEIBIS_ACCESS&&SHEIBIS_ACCESS.can('photos')))||side.querySelector('[data-ultra-action="photos"]'))return;
   var grp=null;side.querySelectorAll('.sb-ultra-group').forEach(function(g){var t=g.querySelector('.sb-ultra-group-title');if(t&&/personas/i.test(t.textContent))grp=g});
   if(!grp)return;
   var b=document.createElement('button');b.type='button';b.className='sb-ultra-item';b.dataset.ultraAction='photos';
@@ -34105,7 +34111,7 @@ function close(){
   hidden.forEach(function(r){r.e.style.removeProperty('display');if(r.d)r.e.style.display=r.d});hidden=[];
 }
 window.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('#sbAdminPanel [data-ultra-action]');if(!b||isWorker())return;
+  var b=e.target.closest&&e.target.closest('#sbAdminPanel [data-ultra-action]');if(!b)return;
   if(b.dataset.ultraAction==='photos'){e.stopImmediatePropagation();e.preventDefault();open();}
   else if($('#sbPhotosView.on'))close();
 },true);
@@ -34203,5 +34209,41 @@ function paint(){
 }
 document.addEventListener('click',function(e){if(isWorker()&&e.target.closest&&e.target.closest('.sbwx-av'))pick()});
 setInterval(function(){try{install();paint()}catch(e){}},1000);
+})();
+</script>
+
+<!-- SHEIBIS · v14 · Permisos agrupados por sección -->
+<style id="sbw-grp-css">
+#sbWorkerPerms .sbw-perm-grid .sbw-perm-grp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:10px 0 2px;font:800 .62rem 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e9c46a}
+#sbWorkerPerms .sbw-perm-grid .sbw-perm-grp::after{content:"";flex:1;height:1px;background:rgba(233,196,106,.25)}
+#sbWorkerPerms .sbw-perm-grid .sbw-perm-grp:first-child{margin-top:0}
+</style>
+<script id="sbw-grp-js">
+(function(){
+var G=[['Resumen',['dashboard','commandCenter','orders','packages','promo','receipts','storeControl','copilot','news','analytics','activity']],
+['Catálogo y tienda',['productsView','productsEdit','inventoryView','inventoryEdit','catalogPro','ads','messages','stores','textStyles','homeNews','credentials']],
+['Personas',['usersView','pointsEdit','outOfStock','pointsApprove','authorization','coupons','rewards','bizRequests','hours','jobs','photos']],
+['Operación',['tools','documents','automation','intelligence','backup']],
+['Ayuda',['guide']]];
+function keyOfLabel(l){var i=l.querySelector('input[onchange]');var m=i&&(i.getAttribute('onchange')||'').match(/,'([A-Za-z]+)',this\.checked/);return m?m[1]:null}
+function group(){
+  document.querySelectorAll('#sbWorkerPerms .sbw-perm-grid').forEach(function(g){
+    var labs=Array.prototype.filter.call(g.children,function(c){return c.classList&&c.classList.contains('sbw-perm')});
+    var sig=labs.map(function(l){return keyOfLabel(l)}).join(',');
+    if(g.dataset.grp===sig&&g.querySelector('.sbw-perm-grp'))return;
+    var by={};labs.forEach(function(l){var k=keyOfLabel(l);if(k)by[k]=l});
+    if(!Object.keys(by).length)return;
+    g.querySelectorAll('.sbw-perm-grp').forEach(function(x){x.remove()});
+    var used={};
+    G.forEach(function(gr){
+      var has=gr[1].filter(function(k){return by[k]});if(!has.length)return;
+      var h=document.createElement('div');h.className='sbw-perm-grp';h.textContent=gr[0];g.appendChild(h);
+      has.forEach(function(k){g.appendChild(by[k]);used[k]=1});
+    });
+    labs.forEach(function(l){var k=keyOfLabel(l);if(!k||!used[k])g.appendChild(l)});
+    g.dataset.grp=labs.map(function(l){return keyOfLabel(l)}).join(',');
+  });
+}
+setInterval(function(){try{group()}catch(e){}},700);
 })();
 </script>
