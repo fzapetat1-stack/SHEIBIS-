@@ -13666,7 +13666,7 @@ function refreshFromServer(){
     nw.token=nw.token||s.token;window.SHEIBIS_WORKER=nw;
     try{localStorage.setItem(SERVERKEY,JSON.stringify({token:nw.token,id:nw.id,username:nw.username,name:nw.name,permissions:nw.permissions||{}}))}catch(e){}
     apply(nw);
-    if(changed)toast('El administrador actualizó tus permisos.','PERMISOS ACTUALIZADOS','fa-user-check');
+    if(changed&&!window.SBW_NOTIFY)toast('El administrador actualizó tus permisos.','PERMISOS ACTUALIZADOS','fa-user-check');
   }).catch(function(err){
     var m=String(err&&err.message||'');
     if(/desactivad|expir|no es v[aá]lida|no encontrad/i.test(m)){toast('Tu sesión terminó o tu cuenta fue desactivada por el administrador.','SESIÓN FINALIZADA','fa-user-lock');doLogout();try{SB_ADMIN.closePanel()}catch(e){}}
@@ -32337,10 +32337,13 @@ body.sbw-worker-session #sbWorkerCard{display:block;margin:0 0 16px}
     if(!host){host=document.createElement('div');host.id='sbWorkerCard';var head=box.querySelector('.sb-head');if(head&&head.nextSibling)box.insertBefore(host,head.nextSibling);else box.appendChild(host)}
     var L=labels(),keys=Object.keys(L),p=w.permissions||{},on=keys.filter(function(k){return p[k]===true});
     var name=w.name||w.username||'Trabajador',pending=!on.length;
-    var html='<div class="sbwc"><div class="sbwc-top"><div class="sbwc-av">'+esc(ini(name))+'</div><div class="sbwc-id"><span class="sbwc-role"><i class="fas fa-user-gear"></i> TRABAJADOR</span><div class="sbwc-name">'+esc(name)+'</div><div class="sbwc-sub">@'+esc(w.username||'')+(w.email?' · '+esc(w.email):'')+'</div></div><button type="button" class="sbwc-out" data-sbwc-out><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button></div>'
-     +'<div class="sbwc-stats"><div class="sbwc-st '+(pending?'wait':'ok')+'"><b>'+(pending?'Pendiente':'Activa')+'</b><span>Cuenta</span></div><div class="sbwc-st"><b>'+on.length+'/'+keys.length+'</b><span>Permisos</span></div><div class="sbwc-st"><b>'+(w.createdAt?new Date(w.createdAt).toLocaleDateString('es-GT',{day:'2-digit',month:'short',year:'numeric'}):'—')+'</b><span>Desde</span></div></div>'
-     +'<h4 class="sbwc-h">Módulos autorizados</h4><div class="sbwc-chips">'+keys.map(function(k){return '<span class="sbwc-chip '+(p[k]===true?'on':'off')+'">'+esc(L[k])+'</span>'}).join('')+'</div>'
-     +(pending?'<div class="sbwc-note"><i class="fas fa-hourglass-half"></i> Tu cuenta está pendiente de aprobación. El administrador debe habilitarte los módulos para que puedas trabajar.</div>':'')+'</div>';
+    var pct=keys.length?Math.round(on.length/keys.length*100):0;
+    var html='<div class="sbwx"><div class="sbwx-av">'+esc(ini(name))+'</div>'
+     +'<div class="sbwx-id"><div class="sbwx-name"><span>'+esc(name)+'</span><span class="sbwx-role">Trabajador</span></div>'
+     +'<div class="sbwx-sub">@'+esc(w.username||'')+(w.email?' · '+esc(w.email):'')+'</div></div>'
+     +'<span class="sbwx-st '+(pending?'wait':'ok')+'">'+(pending?'Pendiente de aprobación':'Cuenta activa')+'</span>'
+     +'<div class="sbwx-prog" title="'+pct+'%"><div class="sbwx-prog-t"><b>'+on.length+'</b> de '+keys.length+' módulos habilitados</div><div class="sbwx-bar"><i style="width:'+pct+'%"></i></div></div>'
+     +'<button type="button" class="sbwx-out" data-sbwc-out><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button></div>';
     if(html!==last||!host.firstChild){host.innerHTML=html;last=html}
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sbwc-out]');if(b&&window.SHEIBIS_ROLES&&SHEIBIS_ROLES.logoutWorker)SHEIBIS_ROLES.logoutWorker()});
@@ -33664,7 +33667,7 @@ html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-danger *{
       +(st.known?'<div class="sbwk warn"><i class="fas fa-triangle-exclamation"></i><b>'+st.low+'</b><span>Poco stock</span></div><div class="sbwk bad"><i class="fas fa-ban"></i><b>'+st.out+'</b><span>Agotados</span></div>':'')
       +'<div class="sbwk"><i class="fas fa-stopwatch"></i><b id="sbwSes">00:00:00</b><span>Tiempo en sesión</span></div>';
     var dv=document.createElement('div');
-    dv.innerHTML='<div id="sbwHero" class="'+(mini?'mini':'')+'" data-sig="'+esc(sig)+'"><div class="top"><div><em>CENTRO DE TRABAJO · SHEIBIS</em><h2>'+hi()+', '+esc(first)+' 👋</h2><p>'+(on.length?'Tienes acceso a <b>'+on.length+' de '+keys.length+'</b> herramientas. Las que tienen candado las habilita el administrador.':'Todavía no tienes herramientas habilitadas. Pide al administrador que active tus permisos.')+'</p><span id="sbwNet" class="net">CONECTADO</span></div><div class="clk"><b id="sbwClk"></b><span id="sbwDate"></span></div></div></div>'
+    dv.innerHTML='<div id="sbwHero" class="'+(mini?'mini':'')+'" data-sig="'+esc(sig)+'"><div class="top"><div><em>CENTRO DE TRABAJO · SHEIBIS</em><h2>'+hi()+', '+esc(first)+' 👋</h2><p>'+(on.length?'Tienes acceso a <b>'+on.length+' de '+keys.length+'</b> herramientas habilitadas por el administrador. Cuando te active una nueva, te avisaremos aquí.':'Todavía no tienes herramientas habilitadas. Pide al administrador que active tus permisos.')+'</p><span id="sbwNet" class="net">CONECTADO</span></div><div class="clk"><b id="sbwClk"></b><span id="sbwDate"></span></div></div></div>'
       +'<div id="sbwKpis">'+K+'</div><div class="sbwh" id="sbwLaunchH">MIS HERRAMIENTAS</div><div id="sbwLaunch">'+cards+'</div>'
       +'<details id="sbwPerm"><summary>VER MIS PERMISOS ('+pct+'%)</summary><div class="chips">'+keys.map(function(k){var a=!!perms[k];return'<span class="chip'+(a?' on':'')+'">'+(a?'✓ ':'🔒 ')+LB[k]+'</span>'}).join('')+'</div></details>';
     var ids=['sbwHero','sbwKpis','sbwLaunchH','sbwLaunch','sbwPerm'],nodes=Array.prototype.slice.call(dv.children);
@@ -33717,3 +33720,301 @@ html body:not(#a):not(#b) #sbWorkerPerms .sbw-history *{color:inherit}
 html body:not(#a):not(#b) #sbWorkerPerms .sbw-role-note{color:#a9bbb8!important;padding:20px;text-align:center}
 @media(max-width:650px){html body:not(#a):not(#b) #sbWorkerPerms .sbw-head{padding:18px 16px 12px!important}html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-toolbar,html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-list{padding-left:14px!important;padding-right:14px!important}html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-grid{grid-template-columns:1fr 1fr!important}}
 </style>
+
+<style id="sbw-pro-final">
+/* ===== SHEIBIS · Panel de trabajador · diseño profesional (negro / blanco / grises) ===== */
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel{--wk-ink:#0f0f11;--wk-ink2:#17171a;--wk-line:rgba(255,255,255,.08);--wk-dim:#9b9ba3;--wk-paper:#f5f5f7;--wk-bd:#e4e4e8}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-box{border:0!important;border-radius:0!important;box-shadow:none!important}
+
+/* Cabecera */
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head{background:var(--wk-ink)!important;border-bottom:1px solid var(--wk-line)!important;box-shadow:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head::after{display:none!important;animation:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head h2{color:#fff!important;font-weight:700!important;letter-spacing:-.01em}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head small{color:var(--wk-dim)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head h2::before{color:#fff!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-brand::before{color:#8b8b94!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-search{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;box-shadow:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-search input{background:transparent!important;color:#fff!important;box-shadow:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-search input::placeholder{color:#8b8b94!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-search i{color:#8b8b94!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-search kbd{background:rgba(255,255,255,.08)!important;color:#b5b5bd!important;border:1px solid rgba(255,255,255,.14)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-res{background:#fff!important;border:1px solid var(--wk-bd)!important;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-res *{color:#18181b!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-pill{background:rgba(52,199,123,.12)!important;color:#7fe0ae!important;border:1px solid rgba(52,199,123,.3)!important;border-radius:999px!important;font-weight:700!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-clock b{color:#fff!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-clock small{color:var(--wk-dim)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head>.sb-btn,
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head .sbp-burger{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:10px!important;box-shadow:none!important;font-weight:700!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-layout>.sb-head>.sb-btn:hover{background:rgba(255,255,255,.16)!important}
+
+/* Barra de perfil del trabajador */
+body.sbw-worker-session #sbWorkerCard{display:block!important;margin:0!important;background:#fff;border-bottom:1px solid var(--wk-bd,#e4e4e8);flex:none}
+.sbwx{display:flex;align-items:center;gap:14px 18px;padding:12px 22px;flex-wrap:wrap;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.sbwx-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;font-weight:700;font-size:.88rem;letter-spacing:.02em}
+.sbwx-id{flex:1 1 230px;min-width:0}
+.sbwx-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.95rem;line-height:1.25;color:#111}
+.sbwx-name>span:first-child{overflow-wrap:anywhere}
+.sbwx-role{font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#52525b;background:#f1f1f4;border:1px solid #e4e4e8;padding:3px 8px;border-radius:6px}
+.sbwx-sub{margin-top:2px;font-size:.76rem;color:#6b6b73;overflow-wrap:anywhere}
+.sbwx-st{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.sbwx-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.sbwx-st.wait{color:#8a5a00;background:#fff6e0;border:1px solid #f3dca3}
+.sbwx-st.ok{color:#116a43;background:#e8f7ef;border:1px solid #b9e6cf}
+.sbwx-prog{min-width:180px}
+.sbwx-prog-t{font-size:.72rem;color:#6b6b73;margin-bottom:5px}.sbwx-prog-t b{color:#111}
+.sbwx-bar{height:6px;border-radius:99px;background:#ececf0;overflow:hidden}.sbwx-bar i{display:block;height:100%;background:#111;border-radius:99px;transition:width .4s}
+.sbwx-out{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #d4d4da;background:#fff;color:#111;border-radius:10px;padding:9px 14px;font:700 .78rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.sbwx-out:hover{background:#f5f5f7;border-color:#b9b9c1}.sbwx-out:active{transform:scale(.98)}
+
+/* Zona de contenido */
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel .sb-ultra-main{background:var(--wk-paper)!important}
+html body.sbw-pending #sbwPending .sbw-pending-card{max-width:460px;padding:34px 30px;border-radius:18px;border:1px solid var(--wk-bd,#e4e4e8);background:#fff;box-shadow:0 24px 60px -34px rgba(0,0,0,.35)}
+html body.sbw-pending #sbwPending .sbw-pending-card>i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:50%;background:#111;color:#fff;font-size:1.25rem}
+html body.sbw-pending #sbwPending .sbw-pending-card h2{margin:0 0 8px;color:#111;font-size:1.2rem;font-weight:800}
+html body.sbw-pending #sbwPending .sbw-pending-card p{margin:0 0 20px;color:#6b6b73;font-size:.88rem;line-height:1.6}
+html body.sbw-pending #sbwPending .sbw-pending-card button{background:#111;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-weight:700;cursor:pointer}
+html body.sbw-pending #sbwPending .sbw-pending-card button:hover{background:#2a2a2e}
+
+/* Menú lateral */
+html body.sbw-worker-session:not(#a):not(#b) #sbAdminPanel #sbUltraSidebar{background:#101012!important;border-color:var(--wk-line)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-brand b{color:#fff!important;letter-spacing:.12em!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-brand span{color:var(--wk-dim)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-group-title{color:#6f6f78!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item{background:transparent!important;border:1px solid transparent!important;color:#ececef!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item i{color:#b4b4bc!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item b{color:#ececef!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item small{color:#7d7d86!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item:not(.sbw-locked):hover{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important;transform:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item.active{background:#fff!important;border-color:#fff!important;box-shadow:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item.active *{color:#111!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item.active i{background:#111!important;color:#fff!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item.active .sbw-lock-ico{background:transparent!important;color:#6b6b73!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-item.sbw-locked{opacity:.5!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sbw-lock-ico{color:#7d7d86!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-danger{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.1)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-danger *{color:#ff9d8f!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwProfile{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwProfile .av{background:#fff!important;color:#111!important;box-shadow:none!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwProfile small{color:var(--wk-dim)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwProfile .tm{color:#7d7d86!important}
+
+/* Inicio del trabajador (cuando tiene módulos) */
+html body.sbw-worker-session:not(#a):not(#b) #sbwHero{background:linear-gradient(150deg,#18181b,#0b0b0c)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:0 16px 40px -28px rgba(0,0,0,.6)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwHero em{color:var(--wk-dim)!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwHero .clk b{color:#fff!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwHero p,html body.sbw-worker-session:not(#a):not(#b) #sbwHero .clk span{color:#b5b5bd!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwk{border-radius:14px!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwk i{background:#111!important;color:#fff!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwk.warn i{background:#c97a12!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwk.bad i{background:#b3392b!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwk span,html body.sbw-worker-session:not(#a):not(#b) .sbwh{color:#6b6b73!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwl{border-radius:14px!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwl i{background:#111!important;color:#fff!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwl:hover:not(.lock){border-color:#111!important;box-shadow:0 18px 36px -24px rgba(0,0,0,.4)!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwl.cur{border-color:#111!important;box-shadow:0 0 0 2px rgba(0,0,0,.1)!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwl.lock{background:#efeff2!important}
+html body.sbw-worker-session:not(#a):not(#b) .sbwl.lock i{background:#b9b9c1!important}
+html body.sbw-worker-session:not(#a):not(#b) #sbwPerm .chip.on{background:#111!important;color:#fff!important;border-color:#111!important}
+
+@media(max-width:700px){
+  .sbwx{padding:12px 14px}.sbwx-prog{min-width:0;flex:1 1 100%}.sbwx-out{flex:1 1 100%;justify-content:center;order:4}.sbwx-st{order:2}.sbwx-prog{order:3}
+}
+</style>
+
+<!-- SHEIBIS · v12 · Área del trabajador: solo lo habilitado + avisos de nuevo acceso -->
+<style id="sbw-v12-css">
+/* 1 · Nada de lista de bloqueados: solo se ve lo que el admin habilitó */
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item.sbw-locked,
+html body.sbw-worker-session #sbUltraSidebar .sbw-empty,
+html body.sbw-worker-session #sbUltraSidebar .sbw-adm,
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-btn,
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item[data-ultra-action="worker-permissions"],
+html body.sbw-worker-session #sbUltraSidebar .sb-guide-item,
+html body.sbw-worker-session #sbUltraSidebar [data-sb-guide],
+html body.sbw-worker-session #sbwLaunch .sbwl.lock,
+html body.sbw-worker-session #sbwPerm .chip:not(.on),
+html body.sbw-worker-session #sbwPerm,
+html body.sbw-worker-session #sbwLaunchH.sbw-hide{display:none!important}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-brand::before{content:"Panel de personal"!important}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-group-title{padding:14px 12px 6px!important;font-size:.62rem!important;letter-spacing:.16em!important}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item{border-radius:12px!important;margin:2px 0!important;padding:10px 12px!important}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item small{display:none!important}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item b{font-size:.86rem!important;font-weight:600!important}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item i:first-child{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.07)}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-sep{opacity:.4}
+html body.sbw-worker-session #sbUltraSidebar .sb-ultra-item .sbw-newpill{flex:0 0 auto!important;width:auto!important;display:inline-block!important;line-height:1.2;color:#04210f!important;background:#34c77b!important}
+/* insignia NUEVO */
+.sbw-newpill{margin-left:auto;flex:none;align-self:center;width:auto!important;font:800 .54rem 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.1em;padding:3px 7px;border-radius:99px;background:#34c77b;color:#04210f;animation:sbwPulse 1.8s ease-in-out infinite}
+@keyframes sbwPulse{50%{box-shadow:0 0 0 5px rgba(52,199,123,.0);opacity:.8}0%{box-shadow:0 0 0 0 rgba(52,199,123,.55)}}
+
+/* 2 · Barra de perfil más ordenada */
+body.sbw-worker-session #sbWorkerCard{border-bottom:1px solid #e4e4e8!important;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.sbwx{max-width:1400px;margin:0 auto;padding:14px 26px!important;gap:12px 20px!important}
+.sbwx-av{width:46px!important;height:46px!important;background:linear-gradient(145deg,#1d1d21,#000)!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.sbwx-name{font-size:1rem!important}
+.sbwx-prog{min-width:220px!important;margin-left:auto}
+.sbwx-out{margin-left:0}
+
+/* 3 · Pantalla “cuenta pendiente” profesional */
+html body.sbw-pending #sbUltraSidebar{display:none!important}
+html body.sbw-pending #sbAdminPanel .sb-ultra-layout{grid-template-columns:1fr!important}
+html body.sbw-pending #sbAdminPanel .sb-ultra-main{display:flex!important;align-items:center;justify-content:center;padding:32px 18px!important;background:radial-gradient(900px 420px at 50% -10%,#ffffff,#f1f1f4)!important}
+html body.sbw-pending #sbwPending{display:block!important;min-height:0!important;padding:0!important;width:min(100%,560px)}
+html body.sbw-pending #sbwPending .sbw-pending-card{max-width:none!important;width:100%;text-align:center;padding:38px 34px 30px!important;border-radius:22px!important;box-shadow:0 30px 70px -38px rgba(0,0,0,.45)!important}
+html body.sbw-pending #sbwPending .sbw-pending-card h2{font-size:1.45rem!important;letter-spacing:-.01em}
+.sbw-steps{list-style:none;margin:6px 0 24px;padding:0;text-align:left;display:grid;gap:0}
+.sbw-steps li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:0 0 18px 0}
+.sbw-steps li:last-child{padding-bottom:0}
+.sbw-steps li::before{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:#e4e4e8}
+.sbw-steps li:last-child::before{display:none}
+.sbw-steps .dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:#f1f1f4;color:#8a8a93;border:2px solid #e4e4e8}
+.sbw-steps li.done .dot{background:#111;color:#fff;border-color:#111}
+.sbw-steps li.now .dot{background:#fff6e0;color:#8a5a00;border-color:#f0c869;animation:sbwPulse 2s infinite}
+.sbw-steps b{display:block;font-size:.88rem;color:#111;margin-top:2px}
+.sbw-steps span{display:block;font-size:.76rem;color:#6b6b73;margin-top:2px;line-height:1.45}
+.sbw-pend-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+html body.sbw-pending #sbwPending .sbw-pending-card .sbw-pend-actions button{margin:0}
+html body.sbw-pending #sbwPending .sbw-pending-card button.ghost{background:#fff;color:#111;border:1px solid #d4d4da}
+html body.sbw-pending #sbwPending .sbw-pending-card button.ghost:hover{background:#f5f5f7}
+.sbw-live{margin-top:16px;font-size:.7rem;color:#8a8a93;display:flex;align-items:center;gap:7px;justify-content:center}
+.sbw-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#34c77b;animation:sbwPulse 1.8s infinite}
+
+/* 4 · Notificación de acceso habilitado */
+#sbwGrant{position:fixed;top:18px;right:18px;z-index:2147483647;width:min(94vw,390px);display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.sbw-gcard{pointer-events:auto;position:relative;overflow:hidden;border-radius:18px;background:#101012;color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 28px 60px -20px rgba(0,0,0,.65);padding:16px 16px 14px;transform:translateX(120%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .35s;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.sbw-gcard.in{transform:none;opacity:1}
+.sbw-gcard .row{display:flex;gap:13px;align-items:flex-start}
+.sbw-gcard .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#3ddc8c,#1a9a5c);color:#04210f;font-size:1.05rem}
+.sbw-gcard.info .ic{background:#fff;color:#111}
+.sbw-gcard em{display:block;font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.16em;color:#7fe0ae}
+.sbw-gcard.info em{color:#b5b5bd}
+.sbw-gcard h4{margin:3px 0 3px;font-size:.98rem;line-height:1.25;color:#fff}
+.sbw-gcard p{margin:0;font-size:.78rem;line-height:1.5;color:#b5b5bd}
+.sbw-gcard .x{position:absolute;top:8px;right:10px;border:0;background:none;color:#8b8b94;font-size:1rem;cursor:pointer;padding:4px 7px}
+.sbw-gcard .acts{display:flex;gap:8px;margin-top:13px}
+.sbw-gcard .acts button{flex:1;border:0;border-radius:10px;padding:10px 12px;font:700 .78rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.sbw-gcard .go{background:#fff;color:#111}.sbw-gcard .go:hover{background:#e9e9ee}
+.sbw-gcard .stay{background:rgba(255,255,255,.08);color:#d9d9de}.sbw-gcard .stay:hover{background:rgba(255,255,255,.15)}
+.sbw-gcard .bar{position:absolute;left:0;bottom:0;height:3px;background:#34c77b;width:100%;transform-origin:left}
+@media(max-width:560px){#sbwGrant{top:auto;bottom:14px;right:50%;transform:translateX(50%)}}
+@media(max-width:700px){.sbwx-prog{margin-left:0}}
+</style>
+<script id="sbw-v12-js">
+(function(){
+'use strict';
+var NAME={dashboard:'Dashboard',news:'Novedades',activity:'Actividad',productsView:'Productos',productsEdit:'Agregar / editar productos',inventoryView:'Inventario',inventoryEdit:'Modificar inventario',catalogPro:'Catálogo PRO',analytics:'Analítica',tools:'Herramientas',automation:'Automatización',documents:'Documentos',backup:'Respaldos',usersView:'Usuarios',pointsEdit:'Puntos de usuarios'};
+var ACT={dashboard:'dashboard',news:'news',activity:'activity',productsView:'products',productsEdit:'products',inventoryView:'inventory',inventoryEdit:'inventory',catalogPro:'merchandising',analytics:'analytics',tools:'tools',automation:'automation',documents:'print',backup:'backup',usersView:'users',pointsEdit:'users'};
+var ICON={dashboard:'fa-gauge-high',news:'fa-bell',activity:'fa-clock-rotate-left',products:'fa-box-open',inventory:'fa-warehouse',merchandising:'fa-layer-group',analytics:'fa-chart-line',tools:'fa-screwdriver-wrench',automation:'fa-wand-magic-sparkles',print:'fa-file-pdf',backup:'fa-database',users:'fa-users'};
+var PRIORITY=['dashboard','productsView','inventoryView','news','activity','catalogPro','analytics','usersView','tools','documents','automation','backup','productsEdit','inventoryEdit','pointsEdit'];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function W(){return document.body.classList.contains('sbw-worker-session')?(window.SHEIBIS_WORKER||null):null}
+function enabled(w){var p=(w&&w.permissions)||{};return Object.keys(NAME).filter(function(k){return p[k]===true})}
+function wid(w){return String(w.id||w.username||'w')}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---- ocultar grupos vacíos del menú ---- */
+function tidyMenu(){
+  var side=document.getElementById('sbUltraSidebar');if(!side||!W())return;
+  side.querySelectorAll('.sb-ultra-item').forEach(function(b){b.classList.toggle('sbw-adm',!b.dataset.ultraAction)});
+  side.querySelectorAll('.sb-ultra-group').forEach(function(g){
+    var vis=Array.prototype.some.call(g.querySelectorAll('.sb-ultra-item'),function(b){return !b.classList.contains('sbw-locked')&&!b.classList.contains('sbw-adm')&&b.dataset.ultraAction!=='worker-permissions'});
+    g.classList.toggle('sbw-empty',!vis);
+    var s=g.previousElementSibling;if(s&&s.classList.contains('sb-ultra-sep'))s.classList.toggle('sbw-empty',!vis);
+  });
+  /* Acciones directas (Nuevo producto…) solo si puede editar */
+  var lbl=document.getElementById('sbwLaunchH');if(lbl)lbl.classList.toggle('sbw-hide',!document.querySelector('#sbwLaunch .sbwl:not(.lock)'));
+  /* insignias NUEVO */
+  var nw=newSet(),w=W();
+  side.querySelectorAll('[data-ultra-action]').forEach(function(b){
+    var a=b.dataset.ultraAction,has=nw.indexOf(a)>-1,pill=b.querySelector('.sbw-newpill');
+    if(has&&!pill){pill=document.createElement('span');pill.className='sbw-newpill';pill.textContent='NUEVO';b.appendChild(pill)}
+    else if(!has&&pill)pill.remove();
+  });
+}
+function newSet(){var w=W();if(!w)return[];return store('SBW_NEW_'+wid(w))||[]}
+function clearNew(a){var w=W();if(!w)return;var s=newSet().filter(function(x){return x!==a});store('SBW_NEW_'+wid(w),s)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sbUltraSidebar [data-ultra-action]');if(b)clearNew(b.dataset.ultraAction)},true);
+
+/* ---- pantalla pendiente (reemplaza el contenido) ---- */
+function pendingCard(){
+  var v=document.getElementById('sbwPending');if(!v)return;
+  var w=W(),name=w?String(w.name||w.username||'').split(/\s+/)[0]:'';
+  var sig='v12|'+name;if(v.dataset.v12===sig)return;v.dataset.v12=sig;
+  v.innerHTML='<div class="sbw-pending-card"><i class="fas fa-hourglass-half"></i><h2>'+(name?'Hola, '+esc(name)+'. ':'')+'Tu cuenta está en revisión</h2>'+
+  '<p>Ya creaste tu cuenta. Un administrador debe habilitarte los módulos para que puedas trabajar.</p>'+
+  '<ol class="sbw-steps"><li class="done"><span class="dot"><i class="fas fa-check"></i></span><div><b>Cuenta creada</b><span>Tus datos quedaron registrados.</span></div></li>'+
+  '<li class="now"><span class="dot"><i class="fas fa-user-clock"></i></span><div><b>Esperando aprobación</b><span>El administrador elegirá a qué secciones tendrás acceso.</span></div></li>'+
+  '<li><span class="dot"><i class="fas fa-lock-open"></i></span><div><b>Acceso habilitado</b><span>Recibirás un aviso aquí y te llevaremos directo a tu módulo.</span></div></li></ol>'+
+  '<div class="sbw-pend-actions"><button type="button" class="ghost" data-sbw-check><i class="fas fa-rotate"></i> Verificar ahora</button><button type="button" onclick="SB_ADMIN.closePanel()">Cerrar sesión</button></div>'+
+  '<div class="sbw-live">Se actualiza automáticamente</div></div>';
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sbw-check]');if(!b)return;
+  b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Verificando…';
+  try{SHEIBIS_ACCESS.refresh()}catch(x){}
+  setTimeout(function(){b.disabled=false;b.innerHTML='<i class="fas fa-rotate"></i> Verificar ahora'},2200)});
+
+/* ---- notificación ---- */
+function host(){var h=document.getElementById('sbwGrant');if(!h){h=document.createElement('div');h.id='sbwGrant';h.setAttribute('role','status');h.setAttribute('aria-live','polite');document.body.appendChild(h)}return h}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.15,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.45);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.5);setTimeout(function(){c.close()},800)}catch(e){}}
+function goTo(a){
+  var side=document.getElementById('sbUltraSidebar'),b=side&&side.querySelector('[data-ultra-action="'+a+'"]');
+  window.__sbwQuietUntil=Date.now()+1500;
+  if(b){b.click();try{b.scrollIntoView({block:'nearest'})}catch(e){}return true}
+  try{SB_ADMIN.showTab(a)}catch(e){}return false;
+}
+function card(o){
+  var h=host(),c=document.createElement('div');c.className='sbw-gcard '+(o.kind||'');
+  c.innerHTML='<button class="x" aria-label="Cerrar">&times;</button><div class="row"><div class="ic"><i class="fas '+esc(o.icon)+'"></i></div><div><em>'+esc(o.tag)+'</em><h4>'+esc(o.title)+'</h4><p>'+esc(o.text)+'</p></div></div>'+
+   (o.action?'<div class="acts"><button class="go"><i class="fas fa-arrow-right"></i> '+esc(o.goLabel)+'</button><button class="stay">'+(o.auto?'Quedarme aquí':'Cerrar')+'</button></div>':'')+(o.auto?'<div class="bar"></div>':'');
+  h.appendChild(c);requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('in')})});
+  var done=false,t;
+  function close(){if(done)return;done=true;clearTimeout(t);c.classList.remove('in');setTimeout(function(){c.remove()},450)}
+  function go(){close();if(o.action)goTo(o.action)}
+  c.querySelector('.x').onclick=close;
+  var g=c.querySelector('.go'),s=c.querySelector('.stay');if(g)g.onclick=go;if(s)s.onclick=close;
+  var life=o.auto?7000:9000;
+  if(o.auto){var bar=c.querySelector('.bar');bar.style.transition='transform '+life+'ms linear';requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.transform='scaleX(0)'})});t=setTimeout(go,life)}
+  else t=setTimeout(close,life);
+  return c;
+}
+function notify(w,added,removed,wasPending){
+  var first=added.slice().sort(function(a,b){return PRIORITY.indexOf(a)-PRIORITY.indexOf(b)})[0];
+  if(added.length){
+    var act=ACT[first],names=[];added.forEach(function(k){if(names.indexOf(NAME[k])<0)names.push(NAME[k])});
+    var pend=wasPending;
+    var nw=newSet();added.forEach(function(k){if(nw.indexOf(ACT[k])<0)nw.push(ACT[k])});store('SBW_NEW_'+wid(w),nw);
+    beep();
+    card({icon:ICON[act]||'fa-lock-open',tag:pend?'CUENTA APROBADA':'NUEVO ACCESO HABILITADO',
+      title:pend?'¡Ya puedes empezar a trabajar!':(names.length>1?'Te habilitaron '+names.length+' accesos':'Te habilitaron «'+names[0]+'»'),
+      text:(names.length>1?names.join(', ')+'. ':'')+'El administrador activó '+(names.length>1?'estos permisos':'este permiso')+' para tu cuenta.',
+      action:act,goLabel:'Ir a '+NAME[first],auto:pend});
+    if(pend)setTimeout(function(){goTo(act)},1500); /* estaba en la pantalla vacía: lo llevamos directo */
+  }
+  if(removed.length){
+    var rn=[];removed.forEach(function(k){if(rn.indexOf(NAME[k])<0)rn.push(NAME[k])});
+    card({kind:'info',icon:'fa-user-gear',tag:'PERMISOS ACTUALIZADOS',title:'El administrador cambió tus accesos',text:'Ya no tienes acceso a: '+rn.join(', ')+'.'});
+  }
+}
+window.SBW_NOTIFY=true;
+
+/* ---- detector de cambios (compara con lo último que el trabajador vio) ---- */
+var curId=null;
+function watch(){
+  var w=W();if(!w){curId=null;return}
+  var id=wid(w),now=enabled(w),key='SBW_KNOWN_'+id,prev=store(key);
+  if(prev===null||!Array.isArray(prev)){store(key,now);curId=id;return}
+  if(curId!==id){curId=id}
+  var added=now.filter(function(k){return prev.indexOf(k)<0}),removed=prev.filter(function(k){return now.indexOf(k)<0});
+  if(!added.length&&!removed.length)return;
+  store(key,now);
+  setTimeout(function(){notify(w,added,removed,prev.length===0)},700); /* deja que el menú se desbloquee primero */
+}
+function loop(){try{watch();tidyMenu();pendingCard()}catch(e){}}
+setInterval(loop,1000);
+setTimeout(loop,600);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)try{SHEIBIS_ACCESS.refresh()}catch(e){}});
+window.addEventListener('focus',function(){try{SHEIBIS_ACCESS.refresh()}catch(e){}});
+/* pendiente: sondeo más rápido (8 s) para que el aviso llegue casi al instante */
+setInterval(function(){if(document.body.classList.contains('sbw-pending')&&!document.hidden)try{SHEIBIS_ACCESS.refresh()}catch(e){}},8000);
+})();
+</script>
