@@ -4739,7 +4739,7 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbxbc1o82GLYxY5gjw9j2oim4yYUbQhXUClH644nC-nlmjxPqhw1Hex6Ajzxt022peSl/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6439,7 +6439,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbxbc1o82GLYxY5gjw9j2oim4yYUbQhXUClH644nC-nlmjxPqhw1Hex6Ajzxt022peSl/exec
+     https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -9029,7 +9029,7 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
     <form id="sbwAuthForm" onsubmit="return SHEIBIS_ROLES.submitWorker(event)">
       <div class="sbw-form">
         <div class="sbw-field full sbw-reg-field"><label>Nombre completo</label><input id="sbwName" autocomplete="name" placeholder="Nombre del trabajador"></div>
-        <div class="sbw-field"><label>Usuario</label><input id="sbwUser" autocomplete="username" placeholder="usuario"></div>
+        <div class="sbw-field"><label>Usuario</label><input id="sbwUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuario o correo"></div>
         <div class="sbw-field sbw-reg-field"><label>Correo</label><input id="sbwEmail" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></div>
         <div class="sbw-field"><label>Contraseña</label><input id="sbwPass" type="password" autocomplete="current-password" placeholder="Contraseña"></div>
         <div class="sbw-field sbw-reg-field"><label>Confirmar contraseña</label><input id="sbwPass2" type="password" autocomplete="new-password" placeholder="Repite la contraseña"></div>
@@ -11732,16 +11732,67 @@ function applyWorker(w){
   try{if(window.SHEIBIS_ROLES?.activateWorker)window.SHEIBIS_ROLES.activateWorker(w)}catch(e){}
 }
 async function serverSubmit(e){
-  e.preventDefault();const mode=window.__sbwMode||'login',user=String($('sbwUser')?.value||'').trim().toLowerCase(),pass=String($('sbwPass')?.value||''),status=$('sbwAuthStatus');const set=(m,c)=>{if(status){status.textContent=m;status.className='sbw-status '+(c||'')}};
-  if(!user||!pass){set('Ingresa usuario y contraseña.','err');return false}
-  if(mode==='register'){
-    const name=String($('sbwName')?.value||'').trim(),email=String($('sbwEmail')?.value||'').trim().toLowerCase(),p2=String($('sbwPass2')?.value||'');
-    if(name.length<3||!email.includes('@')){set('Escribe un nombre y correo válidos.','err');return false}
-    if(pass.length<6){set('La contraseña debe tener al menos 6 caracteres.','err');return false}
-    if(pass!==p2){set('Las contraseñas no coinciden.','err');return false}
-    try{const passwordHash=await hash(pass),d=await api('registerWorker',{name,email,username:user,passwordHash});if(!d.worker){throw new Error('No se pudo crear la cuenta.')};const login=await api('loginWorker',{username:user,passwordHash});saveServerSession(login.worker);applyWorker(login.worker);set('Cuenta creada correctamente.','ok');if(window.SHEIBIS_ROLES?.closeWorkerAuth)window.SHEIBIS_ROLES.closeWorkerAuth();if(window.showNotice)showNotice('Cuenta creada','Tu cuenta de trabajador fue creada correctamente.','fa-user-check');return false}catch(err){set(err.message||'No se pudo crear la cuenta.','err');return false}
+  e.preventDefault();
+  if(window.__sbwBusy)return false;
+  const mode=window.__sbwMode||'login',user=String($('sbwUser')?.value||'').trim().toLowerCase().replace(/\s+/g,''),pass=String($('sbwPass')?.value||''),status=$('sbwAuthStatus'),btn=document.querySelector('#sbwAuthForm button:not([type=button])');
+  const set=(m,c)=>{if(status){status.textContent=m;status.className='sbw-status '+(c||'')}};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const isNet=err=>!err||err.name==='AbortError'||/failed to fetch|network|timeout|abort|inválida|inv.lida/i.test(String(err.message||''))||err.code==='INVALID_SERVER_RESPONSE'||err.code==='CONFIG_ERROR';
+  const finish=(d,msg)=>{saveServerSession(d.worker);applyWorker(d.worker);set(msg,'ok');if(window.SHEIBIS_ROLES?.closeWorkerAuth)window.SHEIBIS_ROLES.closeWorkerAuth()};
+  /* Intenta entrar con varias variantes (con/sin espacios sobrantes en la contraseña) */
+  async function tryLogin(){
+    const variants=[...new Set([pass,pass.trim()])].filter(Boolean),names=[user];let last=null;
+    for(let i=0;i<names.length;i++){
+      for(const v of variants){try{return await api('loginWorker',{username:names[i],passwordHash:await hash(v)})}catch(err){last=err;if(isNet(err))throw err}}
+      /* Si escribió su correo, busca su usuario real (por si el servidor aún no acepta correo) */
+      if(i===0&&user.includes('@')){try{const w=((await api('getWorkers',{})).workers||[]).find(x=>String(x.email||'').toLowerCase()===user);if(w&&w.username)names.push(String(w.username).toLowerCase())}catch(_){}}
+    }
+    throw last||new Error('Usuario o contraseña incorrectos.');
   }
-  try{const passwordHash=await hash(pass),d=await api('loginWorker',{username:user,passwordHash});saveServerSession(d.worker);applyWorker(d.worker);set('Acceso correcto.','ok');if(window.SHEIBIS_ROLES?.closeWorkerAuth)window.SHEIBIS_ROLES.closeWorkerAuth();if(window.showNotice)showNotice('Sesión iniciada','Bienvenido, '+d.worker.name+'.','fa-user-check');return false}catch(err){set(err.message||'Usuario o contraseña incorrectos.','err');return false}
+  if(!user||!pass){set('Ingresa usuario y contraseña.','err');return false}
+  window.__sbwBusy=true;if(btn)btn.disabled=true;
+  try{
+    if(mode==='register'){
+      const name=String($('sbwName')?.value||'').trim(),email=String($('sbwEmail')?.value||'').trim().toLowerCase(),p2=String($('sbwPass2')?.value||'');
+      if(name.length<3||!email.includes('@')){set('Escribe un nombre y correo válidos.','err');return false}
+      if(pass.length<6){set('La contraseña debe tener al menos 6 caracteres.','err');return false}
+      if(pass!==p2){set('Las contraseñas no coinciden.','err');return false}
+      set('Creando tu cuenta…','');
+      try{
+        const passwordHash=await hash(pass),d=await api('registerWorker',{name,email,username:user,passwordHash});
+        if(!d.worker)throw new Error('No se pudo crear la cuenta.');
+        let login=null;
+        for(let i=0;i<4&&!login;i++){try{login=await api('loginWorker',{username:user,passwordHash})}catch(er){await wait(900)}}
+        if(login){finish(login,'Cuenta creada correctamente.');if(window.showNotice)showNotice('Cuenta creada','Tu cuenta de trabajador fue creada correctamente.','fa-user-check');return false}
+        /* La cuenta se creó pero el servidor aún no la devuelve: NO es un error de contraseña */
+        if(window.SHEIBIS_ROLES?.setAuthMode)window.SHEIBIS_ROLES.setAuthMode('login');
+        if($('sbwUser'))$('sbwUser').value=user;if($('sbwPass'))$('sbwPass').value='';
+        set('Tu cuenta fue creada. Espera unos segundos e inicia sesión con tu usuario y contraseña.','ok');return false;
+      }catch(err){
+        const m=String(err.message||'');
+        set(isNet(err)?'No se pudo conectar con el servidor. Revisa tu internet e inténtalo de nuevo.':(/exist|registrad|duplic/i.test(m)?'Ese usuario o correo ya está registrado. Inicia sesión o usa otro.':(m||'No se pudo crear la cuenta.')),'err');return false;
+      }
+    }
+    set('Verificando…','');
+    try{const d=await tryLogin();finish(d,'Acceso correcto.');if(window.showNotice)showNotice('Sesión iniciada','Bienvenido, '+d.worker.name+'.','fa-user-check');return false}
+    catch(err){
+      if(isNet(err)){set('No se pudo conectar con el servidor. Revisa tu internet e inténtalo de nuevo.','err');return false}
+      /* Cuenta creada antes en este dispositivo (almacenamiento local): se sincroniza con la nube y se entra */
+      try{
+        const loc=localWorkers().find(w=>w&&(String(w.username||'').toLowerCase()===user||String(w.email||'').toLowerCase()===user));
+        if(loc&&loc.passwordHash){
+          let match=false;for(const v of [...new Set([pass,pass.trim()])]){if(await hash(v)===loc.passwordHash){match=true;break}}
+          if(match){
+            try{await api('registerWorker',{name:loc.name,email:loc.email,username:String(loc.username||user).toLowerCase(),passwordHash:loc.passwordHash})}catch(_){}
+            const d2=await api('loginWorker',{username:String(loc.username||user).toLowerCase(),passwordHash:loc.passwordHash});
+            finish(d2,'Acceso correcto.');if(window.showNotice)showNotice('Sesión iniciada','Bienvenido, '+d2.worker.name+'.','fa-user-check');return false;
+          }
+        }
+      }catch(_){}
+      const m=String(err.message||'');
+      set(/desactiv|bloquead|inactiv/i.test(m)?m:'Usuario o contraseña incorrectos. Revisa que el usuario esté bien escrito y que la contraseña sea la que creaste.','err');return false;
+    }
+  }finally{window.__sbwBusy=false;if(btn)btn.disabled=false}
 }
 async function restoreWorkerSession(){
   const s=serverSession();if(!s?.token)return false;try{const d=await api('getWorkerSession',{token:s.token});saveServerSession(d.worker);applyWorker(d.worker);return true}catch(e){clearServerSession();return false}
@@ -15147,7 +15198,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbxbc1o82GLYxY5gjw9j2oim4yYUbQhXUClH644nC-nlmjxPqhw1Hex6Ajzxt022peSl/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -18028,7 +18079,7 @@ td,th{padding:14px 12px;font-size:.9rem}
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbxbc1o82GLYxY5gjw9j2oim4yYUbQhXUClH644nC-nlmjxPqhw1Hex6Ajzxt022peSl/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -22154,7 +22205,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbxbc1o82GLYxY5gjw9j2oim4yYUbQhXUClH644nC-nlmjxPqhw1Hex6Ajzxt022peSl/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -33616,3 +33667,44 @@ html body.sbw-worker-session:not(#a):not(#b) #sbUltraSidebar .sb-ultra-danger *{
   setInterval(tick,1000);
 })();
 </script>
+
+<style id="sbw-perms-pro-css">
+/* ===== SHEIBIS · Permisos de trabajadores (diseño profesional y legible) ===== */
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-modal{width:min(980px,96vw)!important;padding:0!important;border-radius:28px!important;background:linear-gradient(160deg,#0f1a19,#0a1110 60%,#0c1514)!important;border:1px solid rgba(233,196,106,.4)!important;color:#eef3f2!important;box-shadow:0 50px 140px rgba(0,0,0,.65)!important;overflow:auto!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-head{position:sticky;top:0;z-index:5;margin:0!important;padding:24px 26px 16px!important;background:linear-gradient(180deg,#0f1a19 70%,rgba(15,26,25,0))!important;border-bottom:1px solid rgba(233,196,106,.2)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-kicker{color:#e9c46a!important;letter-spacing:.22em!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-head h2{color:#fff!important;font-size:1.6rem!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-head p{color:#a9bbb8!important;font-size:.8rem!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-close{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.2)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-toolbar{padding:14px 26px 6px!important;align-items:center}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-btn{border-radius:12px!important;padding:11px 16px!important;font-weight:700!important;font-size:.8rem!important;color:#f3f7f6!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;cursor:pointer;transition:transform .15s,background .15s,border-color .15s!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-btn:hover{transform:translateY(-1px);background:rgba(233,196,106,.16)!important;border-color:rgba(233,196,106,.6)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-toolbar .sbw-btn:first-child{background:linear-gradient(135deg,#e9c46a,#c99a2e)!important;color:#111!important;border-color:#e9c46a!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-btn.danger{color:#ffb4a8!important;border-color:rgba(255,120,100,.45)!important;background:rgba(220,70,50,.12)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-cloud-state{margin-left:auto;padding:7px 12px;border-radius:999px;font-size:.68rem;font-weight:700;color:#7ee2a8!important;background:rgba(61,220,132,.1)!important;border:1px solid rgba(61,220,132,.35)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-cloud-state.error{color:#ff9d8f!important;background:rgba(220,80,60,.12)!important;border-color:rgba(220,80,60,.4)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-list{padding:10px 26px 26px!important;display:grid;gap:16px}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker{padding:20px!important;border-radius:22px!important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-name{display:inline-block!important;color:#fff!important;font-size:1.12rem!important;font-weight:800!important;margin-right:10px;word-break:break-word}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-status{display:inline-block!important;padding:4px 10px;border-radius:999px;font-size:.62rem!important;font-weight:800;letter-spacing:.1em}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-status.active{color:#7ee2a8!important;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.4)}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-status.off{color:#ffb4a8!important;background:rgba(220,80,60,.14);border:1px solid rgba(220,80,60,.45)}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-meta{display:block!important;margin-top:6px;color:#a9bbb8!important;font-size:.78rem!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-current{color:#e9c46a!important;font-size:.64rem;font-weight:800;letter-spacing:.12em}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-summary{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-stat{padding:12px 14px!important;border-radius:14px!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.08)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-stat b{display:block!important;color:#e9c46a!important;font-size:1.15rem!important;font-weight:800}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-stat span{display:block!important;margin-top:3px;color:#a9bbb8!important;font-size:.66rem!important;letter-spacing:.06em;text-transform:uppercase}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:9px!important;margin-bottom:16px}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm{display:flex!important;align-items:center;gap:10px;padding:11px 13px!important;border-radius:13px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;color:#e4ecea!important;font-size:.84rem!important;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm:hover{border-color:rgba(233,196,106,.5)!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm:has(input:checked){background:rgba(233,196,106,.16)!important;border-color:#e9c46a!important;color:#fff!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm input{width:18px;height:18px;flex:none;accent-color:#e9c46a;cursor:pointer}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-actions{display:flex!important;flex-wrap:wrap;gap:8px}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-actions .sbw-btn:first-child{background:linear-gradient(135deg,#e9c46a,#c99a2e)!important;color:#111!important;border-color:#e9c46a!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-history{color:#d7e2e0!important}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-history *{color:inherit}
+html body:not(#a):not(#b) #sbWorkerPerms .sbw-role-note{color:#a9bbb8!important;padding:20px;text-align:center}
+@media(max-width:650px){html body:not(#a):not(#b) #sbWorkerPerms .sbw-head{padding:18px 16px 12px!important}html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-toolbar,html body:not(#a):not(#b) #sbWorkerPerms .sbw-worker-list{padding-left:14px!important;padding-right:14px!important}html body:not(#a):not(#b) #sbWorkerPerms .sbw-perm-grid{grid-template-columns:1fr 1fr!important}}
+</style>
