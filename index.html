@@ -4739,7 +4739,7 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6439,7 +6439,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec
+     https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -15207,7 +15207,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -18088,7 +18088,7 @@ td,th{padding:14px 12px;font-size:.9rem}
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -22214,7 +22214,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzNgch9uz0pXTyHQQNvccTRDq3aW_-o-uHiz6Twu_kxek1uB8QkKuAxg_02uACQOY3Q/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
@@ -34016,5 +34016,192 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)try{
 window.addEventListener('focus',function(){try{SHEIBIS_ACCESS.refresh()}catch(e){}});
 /* pendiente: sondeo más rápido (8 s) para que el aviso llegue casi al instante */
 setInterval(function(){if(document.body.classList.contains('sbw-pending')&&!document.hidden)try{SHEIBIS_ACCESS.refresh()}catch(e){}},8000);
+})();
+</script>
+
+<!-- SHEIBIS · v13 · Fotos de perfil (admin) + foto del trabajador -->
+<style id="sbph-css">
+html body.sbw-worker-session #sbUltraSidebar [data-ultra-action="photos"]{display:none!important}
+#sbPhotosView{display:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#111}
+#sbPhotosView.on{display:block;padding:22px 24px 40px;max-width:1400px;margin:0 auto}
+.sbph-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sbph-top h2{margin:0;font-size:1.45rem;letter-spacing:-.02em;color:#111}
+.sbph-top p{margin:4px 0 0;font-size:.82rem;color:#6b6b73}
+.sbph-btn{border:1px solid #d4d4da;background:#fff;color:#111;border-radius:10px;padding:10px 15px;font:700 .78rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.sbph-btn:hover{background:#f5f5f7}.sbph-btn.dark{background:#111;color:#fff;border-color:#111}.sbph-btn.dark:hover{background:#2a2a2e}
+.sbph-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.sbph-k{background:#fff;border:1px solid #e4e4e8;border-radius:14px;padding:14px 16px}
+.sbph-k b{display:block;font-size:1.5rem;line-height:1.1;color:#111}.sbph-k span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#6b6b73}
+.sbph-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.sbph-tabs{display:inline-flex;background:#ececf0;border-radius:11px;padding:4px;gap:2px}
+.sbph-tabs button{border:0;background:transparent;border-radius:8px;padding:8px 14px;font:700 .78rem 'Plus Jakarta Sans',system-ui,sans-serif;color:#555;cursor:pointer}
+.sbph-tabs button.on{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sbph-bar input[type=search]{flex:1 1 220px;min-width:180px;padding:10px 14px;border-radius:10px;border:1px solid #d4d4da;background:#fff;font:500 .84rem 'Plus Jakarta Sans',system-ui,sans-serif;color:#111}
+.sbph-chk{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:#444;cursor:pointer}
+.sbph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.sbph-card{background:#fff;border:1px solid #e4e4e8;border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;text-align:left;padding:0;font:inherit}
+.sbph-card:hover{transform:translateY(-3px);border-color:#111;box-shadow:0 18px 34px -22px rgba(0,0,0,.5)}
+.sbph-img{position:relative;aspect-ratio:1/1;background:linear-gradient(145deg,#e9e9ee,#d6d6dd);display:grid;place-items:center;overflow:hidden}
+.sbph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sbph-img .ini{font:800 2.6rem 'Plus Jakarta Sans',system-ui,sans-serif;color:#8a8a93;letter-spacing:.02em}
+.sbph-img .nof{position:absolute;left:8px;bottom:8px;font-size:.6rem;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:3px 7px}
+.sbph-dot{position:absolute;top:10px;right:10px;width:12px;height:12px;border-radius:50%;background:#34c77b;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.sbph-info{padding:12px 14px 14px}
+.sbph-info b{display:block;font-size:.88rem;line-height:1.25;color:#111;overflow-wrap:anywhere}
+.sbph-info small{display:block;margin-top:2px;font-size:.72rem;color:#6b6b73;overflow-wrap:anywhere}
+.sbph-tag{display:inline-block;margin-top:8px;font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:#f1f1f4;color:#52525b;border:1px solid #e4e4e8}
+.sbph-tag.w{background:#111;color:#fff;border-color:#111}.sbph-tag.n{background:#fff6e0;color:#8a5a00;border-color:#f3dca3}.sbph-tag.off{background:#fde8e5;color:#a1291b;border-color:#f6c3bc}
+.sbph-empty{padding:50px 20px;text-align:center;color:#6b6b73;background:#fff;border:1px dashed #d4d4da;border-radius:16px}
+.sbph-h{margin:22px 2px 12px;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6b6b73}
+#sbphLb{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+#sbphLb.on{display:flex}
+#sbphLb .box{background:#fff;border-radius:22px;max-width:min(94vw,520px);width:100%;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#sbphLb .pic{background:#111;display:grid;place-items:center;max-height:64vh;overflow:hidden}
+#sbphLb .pic img{max-width:100%;max-height:64vh;display:block;object-fit:contain}
+#sbphLb .pic .ini{font:800 5rem system-ui;color:#555;padding:60px}
+#sbphLb .meta{padding:16px 18px 18px}
+#sbphLb h3{margin:0;font-size:1.1rem;color:#111}#sbphLb p{margin:3px 0 0;font-size:.8rem;color:#6b6b73;overflow-wrap:anywhere}
+#sbphLb .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:600px){#sbPhotosView.on{padding:16px 12px 36px}.sbph-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+/* foto del trabajador */
+.sbwx-av,#sbwProfile .av{background-size:cover!important;background-position:center!important}
+.sbwx-av.has,#sbwProfile .av.has{color:transparent!important}
+.sbwx-av{position:relative;cursor:pointer}
+.sbwx-av .sbw-cam{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:.55rem;border:1px solid #d4d4da;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sbwx-av.has .sbw-cam{color:#111}
+</style>
+<script id="sbph-js">
+(function(){
+'use strict';
+function $(s,r){return (r||document).querySelector(s)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function ini(n){var p=String(n||'?').trim().split(/\s+/).slice(0,2);return p.map(function(x){return x.charAt(0).toUpperCase()}).join('')||'?'}
+function okImg(a){a=String(a||'');return /^data:image\/(jpeg|jpg|png|webp|gif|svg\+xml)[;,]/.test(a)||/^https?:\/\//i.test(a)}
+function isWorker(){return document.body.classList.contains('sbw-worker-session')}
+
+/* ================= ADMIN: sección Fotos de perfil ================= */
+var DATA=[],tab='all',q='',onlyPhoto=false,loaded=false,loading=false,hidden=[];
+function main(){return $('#sbAdminPanel .sb-ultra-main')}
+function install(){
+  var side=$('#sbUltraSidebar');if(!side||isWorker()||side.querySelector('[data-ultra-action="photos"]'))return;
+  var grp=null;side.querySelectorAll('.sb-ultra-group').forEach(function(g){var t=g.querySelector('.sb-ultra-group-title');if(t&&/personas/i.test(t.textContent))grp=g});
+  if(!grp)return;
+  var b=document.createElement('button');b.type='button';b.className='sb-ultra-item';b.dataset.ultraAction='photos';
+  b.innerHTML='<i class="fas fa-camera"></i><span><b>Fotos de perfil</b><small style="display:block;color:#555555;font-size:8px;margin-top:2px">Clientes y trabajadores</small></span>';
+  grp.appendChild(b);
+}
+function open(){
+  var m=main();if(!m)return;
+  var v=$('#sbPhotosView');if(!v){v=document.createElement('div');v.id='sbPhotosView';m.appendChild(v)}
+  hidden.forEach(function(r){r.e.style.display=r.d});hidden=[];
+  Array.prototype.forEach.call(m.children,function(e){if(e!==v&&getComputedStyle(e).display!=='none'){hidden.push({e:e,d:e.style.display});e.style.setProperty('display','none','important')}});
+  v.classList.add('on');
+  document.querySelectorAll('#sbUltraSidebar .sb-ultra-item').forEach(function(x){x.classList.toggle('active',x.dataset.ultraAction==='photos')});
+  m.scrollTop=0;
+  draw();if(!loaded)load();
+}
+function close(){
+  var v=$('#sbPhotosView');if(v)v.classList.remove('on');
+  hidden.forEach(function(r){r.e.style.removeProperty('display');if(r.d)r.e.style.display=r.d});hidden=[];
+}
+window.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#sbAdminPanel [data-ultra-action]');if(!b||isWorker())return;
+  if(b.dataset.ultraAction==='photos'){e.stopImmediatePropagation();e.preventDefault();open();}
+  else if($('#sbPhotosView.on'))close();
+},true);
+
+function load(){
+  if(loading)return;loading=true;draw();
+  var call=function(a){return (typeof apiRequest==='function')?apiRequest(a,{},{timeout:40000}):Promise.reject(new Error('API no disponible'))};
+  Promise.all([call('getUsers').catch(function(e){return {err:e}}),call('getWorkers').catch(function(e){return {err:e}}),
+               (typeof apiRequest==='function'?apiRequest('getOnlineUsers',{},{timeout:20000}).catch(function(){return {}}):Promise.resolve({}))]).then(function(r){
+    var out=[],on={};((r[2]&&r[2].users)||[]).forEach(function(u){if(u.userId)on[String(u.userId)]=1});
+    ((r[1]&&r[1].workers)||[]).forEach(function(w){out.push({kind:'w',id:String(w.id),name:w.name||w.nombre||w.username||'Trabajador',sub:'@'+(w.username||'')+(w.email?' · '+w.email:''),avatar:w.avatar||'',active:w.active!==false,online:false,seen:w.lastSeen||''})});
+    ((r[0]&&r[0].users)||[]).forEach(function(u){
+      if(String(u.isGuest).toLowerCase()==='true')return;
+      var neg=String(u.tipoUsuario||'').toUpperCase()==='NEGOCIO';
+      out.push({kind:neg?'n':'c',id:String(u.id),name:u.nombre||u.name||u.email||'Usuario',sub:u.email||'',avatar:u.avatar||'',active:true,online:!!on[String(u.id)]})});
+    DATA=out;loaded=true;loading=false;DATA.err=(r[0]&&r[0].err&&r[1]&&r[1].err)?(r[0].err.message||'Error'):'';draw();
+  });
+}
+function card(x,i){
+  var has=okImg(x.avatar),tag=x.kind==='w'?'<span class="sbph-tag w">Trabajador</span>':x.kind==='n'?'<span class="sbph-tag n">Negocio</span>':'<span class="sbph-tag">Cliente</span>';
+  if(x.kind==='w'&&!x.active)tag+=' <span class="sbph-tag off">Suspendido</span>';
+  return '<button type="button" class="sbph-card" data-i="'+i+'"><div class="sbph-img">'+(has?'<img loading="lazy" alt="Foto de '+esc(x.name)+'" src="'+esc(x.avatar)+'" onerror="this.remove()">':'')+'<span class="ini"'+(has?' style="position:absolute;z-index:-1"':'')+'>'+esc(ini(x.name))+'</span>'+(has?'':'<span class="nof">SIN FOTO</span>')+(x.online?'<span class="sbph-dot" title="En línea"></span>':'')+'</div>'+
+    '<div class="sbph-info"><b>'+esc(x.name)+'</b><small>'+esc(x.sub)+'</small>'+tag+'</div></button>';
+}
+function draw(){
+  var v=$('#sbPhotosView');if(!v)return;
+  var all=DATA,w=all.filter(function(x){return x.kind==='w'}),c=all.filter(function(x){return x.kind!=='w'}),withP=all.filter(function(x){return okImg(x.avatar)}).length;
+  var list=all.filter(function(x){
+    if(tab==='w'&&x.kind!=='w')return false;if(tab==='c'&&x.kind==='w')return false;
+    if(onlyPhoto&&!okImg(x.avatar))return false;
+    if(q){var t=(x.name+' '+x.sub).toLowerCase();if(t.indexOf(q)<0)return false}return true});
+  var html='<div class="sbph-top"><div><h2>Fotos de perfil</h2><p>Mira quién es cada persona: trabajadores y clientes registrados.</p></div><button class="sbph-btn dark" data-ph="reload"><i class="fas fa-rotate"></i> Actualizar</button></div>'+
+   '<div class="sbph-kpis"><div class="sbph-k"><b>'+all.length+'</b><span>Personas</span></div><div class="sbph-k"><b>'+w.length+'</b><span>Trabajadores</span></div><div class="sbph-k"><b>'+c.length+'</b><span>Clientes</span></div><div class="sbph-k"><b>'+withP+'</b><span>Con foto</span></div><div class="sbph-k"><b>'+(all.length-withP)+'</b><span>Sin foto</span></div></div>'+
+   '<div class="sbph-bar"><div class="sbph-tabs">'+[['all','Todos'],['w','Trabajadores'],['c','Clientes']].map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+
+   '<input type="search" id="sbphQ" placeholder="Buscar por nombre o correo…" value="'+esc(q)+'"><label class="sbph-chk"><input type="checkbox" data-ph="only" '+(onlyPhoto?'checked':'')+'> Solo con foto</label></div>';
+  if(loading&&!loaded)html+='<div class="sbph-empty"><i class="fas fa-spinner fa-spin"></i> Cargando fotos…</div>';
+  else if(DATA.err)html+='<div class="sbph-empty">No se pudieron cargar los datos: '+esc(DATA.err)+'</div>';
+  else if(!list.length)html+='<div class="sbph-empty">No hay resultados.</div>';
+  else{
+    var idx=function(x){return DATA.indexOf(x)};
+    if(tab==='all'){
+      var lw=list.filter(function(x){return x.kind==='w'}),lc=list.filter(function(x){return x.kind!=='w'});
+      if(lw.length)html+='<div class="sbph-h">Trabajadores ('+lw.length+')</div><div class="sbph-grid">'+lw.map(function(x){return card(x,idx(x))}).join('')+'</div>';
+      if(lc.length)html+='<div class="sbph-h">Clientes ('+lc.length+')</div><div class="sbph-grid">'+lc.map(function(x){return card(x,idx(x))}).join('')+'</div>';
+    }else html+='<div class="sbph-grid">'+list.map(function(x){return card(x,idx(x))}).join('')+'</div>';
+  }
+  var keep=document.activeElement&&document.activeElement.id==='sbphQ';
+  v.innerHTML=html;
+  if(keep){var i=$('#sbphQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+}
+function lightbox(x){
+  var lb=$('#sbphLb');if(!lb){lb=document.createElement('div');lb.id='sbphLb';document.body.appendChild(lb);lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('[data-lb-x]'))lb.classList.remove('on')})}
+  var has=okImg(x.avatar);
+  lb.innerHTML='<div class="box"><div class="pic">'+(has?'<img alt="" src="'+esc(x.avatar)+'">':'<span class="ini">'+esc(ini(x.name))+'</span>')+'</div><div class="meta"><h3>'+esc(x.name)+'</h3><p>'+esc(x.sub)+'</p><p>'+(x.kind==='w'?'Trabajador':x.kind==='n'?'Negocio':'Cliente')+(has?'':' · Aún no subió foto de perfil')+'</p><div class="acts">'+
+   (has?'<a class="sbph-btn dark" style="text-decoration:none" download="foto_'+esc(String(x.name).replace(/[^\w]+/g,'_'))+'.jpg" href="'+esc(x.avatar)+'"><i class="fas fa-download"></i> Descargar</a>':'')+'<button class="sbph-btn" data-lb-x>Cerrar</button></div></div></div>';
+  lb.classList.add('on');
+}
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t.closest)return;
+  var c=t.closest('#sbPhotosView .sbph-card');if(c){lightbox(DATA[+c.dataset.i]);return}
+  var tb=t.closest('#sbPhotosView [data-tab]');if(tb){tab=tb.dataset.tab;draw();return}
+  var r=t.closest('#sbPhotosView [data-ph="reload"]');if(r){loaded=false;loading=false;load();return}
+});
+document.addEventListener('input',function(e){if(e.target.id==='sbphQ'){q=e.target.value.trim().toLowerCase();draw()}});
+document.addEventListener('change',function(e){if(e.target.dataset&&e.target.dataset.ph==='only'){onlyPhoto=e.target.checked;draw()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=$('#sbphLb');if(lb)lb.classList.remove('on')}});
+
+/* ================= TRABAJADOR: subir su propia foto ================= */
+function toast(m,t,i){try{var el=document.getElementById('sbwSnack');if(!el){el=document.createElement('div');el.id='sbwSnack';document.body.appendChild(el)}el.innerHTML='<i class="fas '+(i||'fa-circle-check')+'"></i><div><b>'+esc(t||'AVISO')+'</b><span>'+esc(m)+'</span></div>';el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},3800)}catch(x){}}
+function token(){var w=window.SHEIBIS_WORKER;if(w&&w.token)return w.token;try{return(JSON.parse(localStorage.getItem('SHEIBIS_WORKER_SERVER_SESSION_V2')||'null')||{}).token}catch(e){}}
+function resize(file){return new Promise(function(res,rej){
+  var r=new FileReader();r.onerror=function(){rej(new Error('No se pudo leer la imagen.'))};
+  r.onload=function(){var im=new Image();im.onerror=function(){rej(new Error('Ese archivo no es una imagen válida.'))};
+    im.onload=function(){var S=Math.min(im.width,im.height),sx=(im.width-S)/2,sy=(im.height-S)/2,out=null;
+      [[256,.8],[224,.72],[192,.65],[160,.55],[128,.5]].some(function(p){var c=document.createElement('canvas');c.width=c.height=p[0];c.getContext('2d').drawImage(im,sx,sy,S,S,0,0,p[0],p[0]);out=c.toDataURL('image/jpeg',p[1]);return out.length<=44000});
+      out&&out.length<=44000?res(out):rej(new Error('La foto es demasiado grande.'))};
+    im.src=r.result};r.readAsDataURL(file)})}
+function pick(){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
+    toast('Subiendo tu foto…','FOTO DE PERFIL','fa-spinner fa-spin');
+    resize(f).then(function(d){return apiRequest('setWorkerPhoto',{token:token(),photo:d},{timeout:40000}).then(function(){return d})})
+    .then(function(d){if(window.SHEIBIS_WORKER)window.SHEIBIS_WORKER.avatar=d;paint();toast('Tu foto se guardó y ya la ve el administrador.','FOTO ACTUALIZADA','fa-circle-check')})
+    .catch(function(err){var m=String(err&&err.message||err);toast(/no reconocid|unknown|acci[oó]n/i.test(m)?'El servidor aún no tiene activada esta función. Pide al administrador actualizar el Apps Script.':m,'NO SE PUDO GUARDAR','fa-triangle-exclamation')})};
+  inp.click();
+}
+function paint(){
+  var w=isWorker()?window.SHEIBIS_WORKER:null;if(!w)return;
+  var has=okImg(w.avatar);
+  document.querySelectorAll('.sbwx-av,#sbwProfile .av').forEach(function(a){
+    a.classList.toggle('has',has);
+    a.style.backgroundImage=has?'url("'+String(w.avatar).replace(/"/g,'%22')+'")':'';
+    if(a.classList.contains('sbwx-av')){a.title='Cambiar mi foto de perfil';if(!a.querySelector('.sbw-cam'))a.insertAdjacentHTML('beforeend','<i class="fas fa-camera sbw-cam"></i>')}
+  });
+}
+document.addEventListener('click',function(e){if(isWorker()&&e.target.closest&&e.target.closest('.sbwx-av'))pick()});
+setInterval(function(){try{install();paint()}catch(e){}},1000);
 })();
 </script>
