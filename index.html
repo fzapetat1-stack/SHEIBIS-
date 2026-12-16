@@ -4739,7 +4739,7 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6439,7 +6439,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec
+     https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -9029,6 +9029,12 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
     <form id="sbwAuthForm" onsubmit="return SHEIBIS_ROLES.submitWorker(event)">
       <div class="sbw-form">
         <div class="sbw-field full sbw-reg-field"><label>Nombre completo</label><input id="sbwName" autocomplete="name" placeholder="Nombre del trabajador"></div>
+        <style>
+          html body .sbw-field select{width:100%;padding:14px 44px 14px 16px!important;border-radius:14px!important;color:#fff!important;background-color:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.14)!important;font:600 .95rem 'Plus Jakarta Sans',system-ui,sans-serif!important;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F2D9A0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;transition:border-color .2s,box-shadow .2s}
+          html body .sbw-field select:focus{outline:none;border-color:#D9A84E!important;box-shadow:0 0 0 3px rgba(217,168,78,.22)!important}
+          html body .sbw-field select option{background:#0b1f1c;color:#fff}
+        </style>
+        <div class="sbw-field full" id="sbwLoginByField"><label>Iniciar sesión con</label><select id="sbwLoginBy" aria-label="Elegir cómo iniciar sesión"><option value="user">Usuario</option><option value="email">Correo electrónico</option></select></div>
         <div class="sbw-field"><label>Usuario</label><input id="sbwUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuario o correo"></div>
         <div class="sbw-field sbw-reg-field"><label>Correo</label><input id="sbwEmail" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></div>
         <div class="sbw-field"><label>Contraseña</label><input id="sbwPass" type="password" autocomplete="current-password" placeholder="Contraseña"></div>
@@ -9063,7 +9069,9 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
   function auth(show){$('sbWorkerAuth')?.classList.toggle('show',!!show);$('sbWorkerAuth')?.setAttribute('aria-hidden',show?'false':'true')}
   function perms(show){$('sbWorkerPerms')?.classList.toggle('show',!!show);$('sbWorkerPerms')?.setAttribute('aria-hidden',show?'false':'true')}
   function status(msg,type){const el=$('sbwAuthStatus');if(!el)return;el.textContent=msg;el.className='sbw-status '+(type||'')}
-  function setMode(mode){window.__sbwMode=mode;const reg=mode==='register';document.querySelectorAll('.sbw-reg-field').forEach(x=>x.style.display=reg?'flex':'none');$('sbwLoginTab')?.classList.toggle('active',!reg);$('sbwRegisterTab')?.classList.toggle('active',reg);$('sbwAuthTitle').textContent=reg?'Crear cuenta de trabajador':'Acceso trabajador';$('sbwAuthSub').textContent=reg?'Crea una cuenta que después podrá recibir permisos del administrador.':'Inicia sesión con tu cuenta de trabajador.';$('sbwSubmit').textContent=reg?'Crear cuenta':'Entrar';status('')}
+  function syncLoginBy(){const reg=window.__sbwMode==='register',email=!reg&&($('sbwLoginBy')?.value==='email'),f=$('sbwLoginByField'),u=$('sbwUser'),l=u&&u.closest('.sbw-field')?u.closest('.sbw-field').querySelector('label'):null;if(f)f.style.display=reg?'none':'flex';if(l)l.textContent=email?'Correo electrónico':'Usuario';if(u){u.placeholder=email?'correo@ejemplo.com':'tu usuario';u.setAttribute('inputmode',email?'email':'text');u.setAttribute('autocomplete',email?'email':'username')}}
+  document.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='sbwLoginBy'){syncLoginBy();const u=$('sbwUser');if(u){u.value='';u.focus()}status('')}});
+  function setMode(mode){window.__sbwMode=mode;const reg=mode==='register';document.querySelectorAll('.sbw-reg-field').forEach(x=>x.style.display=reg?'flex':'none');$('sbwLoginTab')?.classList.toggle('active',!reg);$('sbwRegisterTab')?.classList.toggle('active',reg);$('sbwAuthTitle').textContent=reg?'Crear cuenta de trabajador':'Acceso trabajador';$('sbwAuthSub').textContent=reg?'Crea una cuenta que después podrá recibir permisos del administrador.':'Inicia sesión con tu cuenta de trabajador.';$('sbwSubmit').textContent=reg?'Crear cuenta':'Entrar';status('');syncLoginBy()}
   function has(p){const w=window.SHEIBIS_WORKER;return !!(w&&w.permissions&&w.permissions[p])}
   function isWorker(){return document.body.classList.contains('sbw-worker-session')}
   function openAdmin(){
@@ -11749,7 +11757,8 @@ async function serverSubmit(e){
     }
     throw last||new Error('Usuario o contraseña incorrectos.');
   }
-  if(!user||!pass){set('Ingresa usuario y contraseña.','err');return false}
+  if(!user||!pass){set(mode==='login'&&$('sbwLoginBy')?.value==='email'?'Ingresa tu correo y contraseña.':'Ingresa usuario y contraseña.','err');return false}
+  if(mode==='login'&&$('sbwLoginBy')?.value==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(user)){set('Escribe un correo válido, por ejemplo nombre@correo.com.','err');return false}
   window.__sbwBusy=true;if(btn)btn.disabled=true;
   try{
     if(mode==='register'){
@@ -11790,7 +11799,7 @@ async function serverSubmit(e){
         }
       }catch(_){}
       const m=String(err.message||'');
-      set(/desactiv|bloquead|inactiv/i.test(m)?m:'Usuario o contraseña incorrectos. Revisa que el usuario esté bien escrito y que la contraseña sea la que creaste.','err');return false;
+      set(/desactiv|bloquead|inactiv|no existe en el sistema|contraseña no es correcta/i.test(m)?m:'Usuario o contraseña incorrectos. Revisa que el usuario esté bien escrito y que la contraseña sea la que creaste.','err');return false;
     }
   }finally{window.__sbwBusy=false;if(btn)btn.disabled=false}
 }
@@ -15198,7 +15207,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -18079,7 +18088,7 @@ td,th{padding:14px 12px;font-size:.9rem}
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -22205,7 +22214,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbzWg7G0iSEJPzwG1RK3qm7mhWzft998V-mLiUPHLlrXDe4HqWirT7JyJqArwJPwPt4/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbx2h5E-W0jyGjM-aJEEtt3JC4bYJ5y64sarmJVtjqf1hNIV2bzmkPWYur9OJY21T-2C/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
