@@ -4739,7 +4739,7 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbxrNxEDr6phdfaPGpEezcwgGmv65xXbp6E5_-JCR5nDzUmYy-Zm8oFDNQpo8fi7axRj/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbxRkkqVL82r3i83XevAK8cBQjKHuUYCdw0O0k34wjJh5lI2IQ1DZUCo4RgOvwRwfk6B/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -6439,7 +6439,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{
 
 <!-- SHEIBIS 2.2
      Google Apps Script conectado:
-     https://script.google.com/macros/s/AKfycbxrNxEDr6phdfaPGpEezcwgGmv65xXbp6E5_-JCR5nDzUmYy-Zm8oFDNQpo8fi7axRj/exec
+     https://script.google.com/macros/s/AKfycbxRkkqVL82r3i83XevAK8cBQjKHuUYCdw0O0k34wjJh5lI2IQ1DZUCo4RgOvwRwfk6B/exec
 
      PTS:
      - Usuario registrado: consulta el valor actual de Usuarios.puntos al pulsar PTS.
@@ -9909,7 +9909,15 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
 (function(){
 'use strict';
 
-const PASS='QWE220##';
+const PASS_H='01e3f01d955d760705d64d500b64291ef52f5c92d7b1cdf436f02b8f1592666f';
+function sbSha256(m){var K=[],H=[],i,j;function r(n,b){return(n>>>b)|(n<<(32-b))}var p=0,c={};for(var n=2;p<64;n++){if(!c[n]){for(i=0;i<313;i+=n)c[i]=n;H[p]=(Math.pow(n,.5)*4294967296)|0;K[p++]=(Math.pow(n,1/3)*4294967296)|0}}
+var a=[],l=m.length;for(i=0;i<(((l+8)>>6)<<4)+16;i++)a[i]=0;for(i=0;i<l;i++)a[i>>2]|=m[i]<<(24-(i%4)*8);a[l>>2]|=0x80<<(24-(l%4)*8);a[(((l+8)>>6)<<4)+15]=l*8;
+var h=H.slice(0,8);for(var o=0;o<a.length;){var w=a.slice(o,o+=16),x=h.slice(0);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2];if(i>=16)w[i]=(w[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0;
+var t1=(x[7]+(r(x[4],6)^r(x[4],11)^r(x[4],25))+((x[4]&x[5])^(~x[4]&x[6]))+K[i]+w[i])|0,t2=((r(x[0],2)^r(x[0],13)^r(x[0],22))+((x[0]&x[1])^(x[0]&x[2])^(x[1]&x[2])))|0;x=[(t1+t2)|0,x[0],x[1],x[2],(x[3]+t1)|0,x[4],x[5],x[6]]}
+for(i=0;i<8;i++)h[i]=(h[i]+x[i])|0}
+var out=new Uint8Array(32);for(i=0;i<8;i++){out[i*4]=h[i]>>>24;out[i*4+1]=h[i]>>>16&255;out[i*4+2]=h[i]>>>8&255;out[i*4+3]=h[i]&255}return out}
+function sbCheckPass(pw){try{var e=new TextEncoder().encode('sheibis-admin-v2'+pw),d=sbSha256(e);for(var i=0;i<6000;i++){var m=new Uint8Array(d.length+e.length);m.set(d);m.set(e,d.length);d=sbSha256(m)}
+var s='';for(i=0;i<d.length;i++)s+=('0'+d[i].toString(16)).slice(-2);return s===PASS_H}catch(x){return false}}
 const STORAGE_KEY='sheibis_products_final_v10';
 const CATEGORY_KEY='sheibis_catalogs_final_v1';
 const INVENTORY_KEY='sheibis_inventory_master_v1';
@@ -10332,7 +10340,7 @@ window.SB_ADMIN={
   login(){
     const p=document.getElementById('sbAdminPass');if(!p)return;
     document.body.classList.remove('sbw-worker-session'); window.SHEIBIS_WORKER=null;
-    if(p.value!==PASS){
+    if(!sbCheckPass(p.value)){
       const s=document.getElementById('sbLoginStatus');if(s)s.textContent='Contraseña incorrecta.';
       p.select();return;
     }
@@ -10781,7 +10789,7 @@ window.SB_ADMIN={
     document.body.appendChild(d);
   },
   lockAdmin(){if(!this.adminActive)return;this.ensureLockUI();document.getElementById('sbV11Lock').classList.add('show');document.getElementById('sbV11UnlockPass')?.focus();this.log('security','Panel bloqueado por inactividad');},
-  unlock(){const p=document.getElementById('sbV11UnlockPass');if(!p||p.value!==PASS){if(p){p.value='';p.placeholder='Contraseña incorrecta';p.focus();}return;}p.value='';document.getElementById('sbV11Lock').classList.remove('show');this.log('security','Panel desbloqueado');this.installLock();}
+  unlock(){const p=document.getElementById('sbV11UnlockPass');if(!p||!sbCheckPass(p.value)){if(p){p.value='';p.placeholder='Contraseña incorrecta';p.focus();}return;}p.value='';document.getElementById('sbV11Lock').classList.remove('show');this.log('security','Panel desbloqueado');this.installLock();}
 };
 document.addEventListener('click',function(e){
   const b=e.target.closest('#sbProductList [data-action]');
@@ -15207,7 +15215,7 @@ body.sbw-deny-pointsEdit #sbV11Users .sbs-btn{pointer-events:none}
   }
   /* ---- URL del mini servidor SOLO de reseñas (pégala aquí entre las comillas) ----
      Si se deja vacía, las reseñas usan el servidor principal de la tienda. */
-  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbxrNxEDr6phdfaPGpEezcwgGmv65xXbp6E5_-JCR5nDzUmYy-Zm8oFDNQpo8fi7axRj/exec';
+  window.SBX_REVIEWS_URL = 'https://script.google.com/macros/s/AKfycbxRkkqVL82r3i83XevAK8cBQjKHuUYCdw0O0k34wjJh5lI2IQ1DZUCo4RgOvwRwfk6B/exec';
   function rvApi(a,p,o){
     var u=String(window.SBX_REVIEWS_URL||'').trim();
     if(!u)return api(a,p||{},o||{});
@@ -18088,7 +18096,7 @@ td,th{padding:14px 12px;font-size:.9rem}
 <div class="top"><img class="lg" id="lg" alt="SHEIBIS"><div class="tt"><b>SHEIBIS Business</b><small id="who">Cambia tu cuenta a negocio</small></div><span class="pill on" id="bp" style="display:none"></span><button class="btn s" id="out" style="display:none">Cerrar sesión</button></div>
 <div class="wrap" id="v"></div>
 <script>
-var URL_API='https://script.google.com/macros/s/AKfycbxrNxEDr6phdfaPGpEezcwgGmv65xXbp6E5_-JCR5nDzUmYy-Zm8oFDNQpo8fi7axRj/exec',MODE='__MODE__';
+var URL_API='https://script.google.com/macros/s/AKfycbxRkkqVL82r3i83XevAK8cBQjKHuUYCdw0O0k34wjJh5lI2IQ1DZUCo4RgOvwRwfk6B/exec',MODE='__MODE__';
 var LOGO='';try{var LE=parent.document.getElementById('sbLogoMaster');LOGO=(LE&&LE.src)||parent.SB_LOGO_SRC||''}catch(_){}
 var WA='49968121';
 var PAY_BANKS=['BI','Banrural','Zigi','Fri'];
@@ -22214,7 +22222,7 @@ html body .sbp-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,25
   }
   /* URL del Apps Script SECUNDARIO de Ofertas (APPS_OFERTAS.txt). Pega aquí la URL /exec de esa implementación.
      Si queda vacío, el botón funciona solo con el guardado normal del catálogo. */
-  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbxrNxEDr6phdfaPGpEezcwgGmv65xXbp6E5_-JCR5nDzUmYy-Zm8oFDNQpo8fi7axRj/exec';
+  var OFERTAS_URL='https://script.google.com/macros/s/AKfycbxRkkqVL82r3i83XevAK8cBQjKHuUYCdw0O0k34wjJh5lI2IQ1DZUCo4RgOvwRwfk6B/exec';
   function ofDirectSave(pid,want){
     if(!String(OFERTAS_URL||'').trim())return Promise.resolve(null);
     var ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},25000):0;
