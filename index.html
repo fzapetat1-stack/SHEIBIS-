@@ -4739,7 +4739,7 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
         // 3. CONFIGURACIÓN
         // ================================================================
         const CONFIG = {
-            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbxRkkqVL82r3i83XevAK8cBQjKHuUYCdw0O0k34wjJh5lI2IQ1DZUCo4RgOvwRwfk6B/exec',
+            googleAppsScriptUrl: 'https://script.google.com/macros/s/AKfycbzlXK1E9aJeBP_tljj5XS5O6VPqjf9q0F14575rf0FZof8T8dFrCGvF_ukBtKqeTHtg/exec',
             googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1MgZVSwOgwoajUJA-yrs9KHtnC-5nUmv4a5QjQm5LvIw/edit?usp=sharing',
             phoneNumber: '49968121', /* Atención al Cliente (canal principal) */
             contacts: { atencion: '49968121', gerente: '40512960' }, /* Atención al Cliente y Gerente */
@@ -34581,5 +34581,94 @@ function hooks(){
 }
 function tick(){hooks();supported().then(function(ok){[C,Wk].forEach(function(cfg){try{mount(cfg);show(cfg,ok)}catch(e){}})})}
 setInterval(tick,900);setTimeout(tick,500);
+})();
+</script>
+
+<style id="sbpat-css">
+#sbPat{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:#030a09!important;opacity:1!important;font-family:inherit;color:#fff}
+#sbPat.on{display:flex}
+#sbPat .pc{width:100%;max-width:360px;text-align:center;background:linear-gradient(160deg,#0f2a28,#07100f)!important;opacity:1!important;border:1px solid rgba(214,174,86,.45);border-radius:26px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#sbPat .pk{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d6ae56;font-weight:700}
+#sbPat h3{margin:6px 0 4px;font-size:22px;font-weight:800;color:#fff}
+#sbPat .ps{min-height:38px;font-size:13.5px;color:#b8c9c6;line-height:1.35;margin:0 0 6px}
+#sbPat .ps.err{color:#ff8d8d}
+#sbPat svg,#sbPat svg *{pointer-events:auto!important}
+#sbPat svg{width:264px;height:264px;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block;margin:4px auto 10px}
+#sbPat .dot{fill:rgba(255,255,255,.28)}
+#sbPat .dot.hit{fill:#f0cf7a}
+#sbPat .ring{fill:none;stroke:rgba(240,207,122,.0);stroke-width:2}
+#sbPat .ring.hit{stroke:rgba(240,207,122,.55)}
+#sbPat polyline{fill:none;stroke:#e2b955;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+#sbPat.bad polyline{stroke:#ff6b6b}
+#sbPat .pl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#sbPat button{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;background:rgba(255,255,255,.1);color:#fff}
+#sbPat button.gold{background:linear-gradient(135deg,#f6e2ad,#d9aa4d);color:#1a1405}
+#sbPat button[hidden]{display:none}
+</style>
+<div id="sbPat" role="dialog" aria-modal="true" aria-label="Patrón de seguridad"><div class="pc">
+<div class="pk">SHEIBIS · Administrador</div><h3 id="sbPatT">Patrón de seguridad</h3><p class="ps" id="sbPatS">Verificando…</p>
+<svg id="sbPatSvg" viewBox="0 0 264 264"></svg>
+<div class="pl"><button type="button" id="sbPatChg" hidden>Cambiar patrón</button><button type="button" id="sbPatRetry" class="gold" hidden>Reintentar</button><button type="button" id="sbPatOut">Salir</button></div>
+</div></div>
+<script id="sbpat-js">
+(function(){
+function $(i){return document.getElementById(i)}
+var NS='http://www.w3.org/2000/svg',P=[],mode='',tmp=null,old=null,adminPw='',drawing=false,path=[],busy=false,poly,live;
+for(var i=0;i<9;i++)P.push({x:44+(i%3)*88,y:44+Math.floor(i/3)*88});
+function api(a,p){return apiRequest(a,p||{},{timeout:30000}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'Error');return r})}
+function say(m,err){var s=$('sbPatS');s.textContent=m;s.className='ps'+(err?' err':'')}
+function title(t){$('sbPatT').textContent=t}
+function build(){var sv=$('sbPatSvg');if(sv.firstChild)return;
+  P.forEach(function(p,i){var r=document.createElementNS(NS,'circle');r.setAttribute('cx',p.x);r.setAttribute('cy',p.y);r.setAttribute('r',22);r.setAttribute('class','ring');r.id='sbPr'+i;sv.appendChild(r);
+    var d=document.createElementNS(NS,'circle');d.setAttribute('cx',p.x);d.setAttribute('cy',p.y);d.setAttribute('r',8);d.setAttribute('class','dot');d.id='sbPd'+i;sv.appendChild(d)});
+  poly=document.createElementNS(NS,'polyline');sv.appendChild(poly);
+  sv.addEventListener('pointerdown',down);sv.addEventListener('pointermove',move);sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)}
+function pos(e){var sv=$('sbPatSvg'),r=sv.getBoundingClientRect();return{x:(e.clientX-r.left)*264/r.width,y:(e.clientY-r.top)*264/r.height}}
+function near(q){for(var i=0;i<9;i++){var dx=P[i].x-q.x,dy=P[i].y-q.y;if(dx*dx+dy*dy<30*30)return i}return -1}
+function paint(q){var pts=path.map(function(i){return P[i].x+','+P[i].y});if(q&&path.length)pts.push(q.x+','+q.y);poly.setAttribute('points',pts.join(' '));
+  for(var i=0;i<9;i++){var h=path.indexOf(i)>=0;$('sbPd'+i).setAttribute('class','dot'+(h?' hit':''));$('sbPr'+i).setAttribute('class','ring'+(h?' hit':''))}}
+function reset(){path=[];drawing=false;$('sbPat').classList.remove('bad');paint()}
+function down(e){if(busy)return;clearTimeout(bt);e.preventDefault();try{this.setPointerCapture(e.pointerId)}catch(x){}reset();drawing=true;var q=pos(e),k=near(q);if(k>=0)path.push(k);paint(q)}
+function move(e){if(!drawing)return;var q=pos(e),k=near(q);if(k>=0&&path.indexOf(k)<0)path.push(k);paint(q)}
+function up(e){if(!drawing)return;drawing=false;paint();if(path.length)done(path.join('-'))}
+var bt=0;function bad(m){$('sbPat').classList.add('bad');say(m,1);clearTimeout(bt);bt=setTimeout(function(){if(!drawing)reset()},900)}
+function done(p){
+  if(path.length<6){bad('Une al menos 6 puntos.');return}
+  if(mode==='check'){busy=true;say('Verificando…');api('patternCheck',{adminKey:adminPw,pattern:p}).then(function(){close()}).catch(function(e){busy=false;bad(e.message||'Patrón incorrecto.')}).then(function(){busy=false});return}
+  if(mode==='old'){old=p;mode='new1';title('Nuevo patrón');say('Dibuja tu NUEVO patrón (mínimo 6 puntos).');setTimeout(reset,300);return}
+  if(mode==='new1'){tmp=p;mode='new2';say('Dibújalo otra vez para confirmar.');setTimeout(reset,300);return}
+  if(mode==='new2'){
+    if(p!==tmp){tmp=null;mode='new1';bad('No coincide. Empieza de nuevo.');say('Dibuja tu nuevo patrón (mínimo 6 puntos).');return}
+    busy=true;say('Guardando…');
+    api('patternSet',{adminKey:adminPw,pattern:p,oldPattern:old||undefined}).then(function(){busy=false;try{window.showToast&&showToast('Tu patrón de seguridad quedó guardado.',{title:'PATRÓN',icon:'fa-lock'})}catch(x){}close()}).catch(function(e){busy=false;mode=old?'old':'new1';old=null;tmp=null;bad(e.message||'No se pudo guardar.');say(e.message||'No se pudo guardar.',1);if(mode==='old'){title('Patrón actual');}})}
+}
+function open(){build();reset();$('sbPat').classList.add('on');$('sbPatChg').hidden=true;$('sbPatRetry').hidden=true}
+function close(){$('sbPat').classList.remove('on');adminPw='';old=null;tmp=null;mode='';busy=false}
+function leave(){try{SB_ADMIN.closePanel()}catch(e){}close()}
+function start(){
+  open();title('Patrón de seguridad');say('Verificando…');mode='';
+  api('patternStatus').then(function(r){
+    if(r&&r.set){mode='check';title('Dibuja tu patrón');say('Une tus puntos, como en el teléfono.');$('sbPatChg').hidden=false}
+    else{mode='new1';title('Crea tu patrón');say('Primera vez: dibuja un patrón de 6 a 9 puntos y repítelo para confirmar.')}
+  }).catch(function(e){
+    var m=String(e&&e.message||e);
+    if(/no reconocida|desconocida/i.test(m)){close();try{window.showToast&&showToast('Falta actualizar el Apps Script (versión con patrón).',{title:'PATRÓN NO ACTIVO',icon:'fa-lock'})}catch(x){}return}
+    say('No se pudo conectar con el servidor. '+m,1);$('sbPatRetry').hidden=false})
+}
+document.addEventListener('DOMContentLoaded',function(){});
+$('sbPatOut').onclick=leave;
+$('sbPatRetry').onclick=start;
+$('sbPatChg').onclick=function(){mode='old';old=null;tmp=null;title('Patrón actual');say('Dibuja tu patrón actual para poder cambiarlo.');$('sbPatChg').hidden=true;reset()};
+function hook(){
+  if(!window.SB_ADMIN||!SB_ADMIN.__bio&&!hook.late||SB_ADMIN.__pat)return false;
+  var orig=SB_ADMIN.login;
+  SB_ADMIN.login=function(){
+    var inp=$('sbAdminPass'),pw=inp?inp.value:'';var was=this.adminActive;
+    var r=orig.apply(this,arguments);
+    if(this.adminActive&&pw&&!window.SHEIBIS_WORKER){adminPw=pw;start()}
+    else if(this.adminActive&&!pw&&!was){try{this.closePanel()}catch(e){}}
+    return r};
+  SB_ADMIN.__pat=true;return true}
+var n=0,t=setInterval(function(){n++;if(n>12)hook.late=true;if(hook()||n>60)clearInterval(t)},400);
 })();
 </script>
