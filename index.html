@@ -34704,10 +34704,16 @@ html body #sbAccountModal .sba-logout{box-shadow:none!important}
 </style>
 
 <style id="sbBarraSeis">
-html body header.top-bar .top-bar-center .top-nav-link{white-space:nowrap}
-@media(min-width:769px) and (max-width:1599px){
-html body header.top-bar{flex-wrap:wrap!important}
-html body header.top-bar .top-bar-center{order:9;flex:0 0 100%!important;width:100%;justify-content:center!important;flex-wrap:wrap;gap:6px!important;margin:6px 0 0!important}
-html body header.top-bar .top-nav-link{padding:9px 14px!important;letter-spacing:1px!important;font-size:.72rem!important}
+/* Fila 1: menú, logo y cuenta. Fila 2: las seis opciones (en celular se deslizan) */
+html body:not(#a):not(#b) header.top-bar.show{display:flex!important;flex-flow:row wrap!important;align-items:center!important;row-gap:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html body:not(#a):not(#b) header.top-bar .top-bar-right{margin-left:auto!important;flex:0 1 auto!important}
+html body:not(#a):not(#b) header.top-bar .top-bar-center{order:20;display:flex!important;flex:0 0 100%!important;width:100%!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:safe center!important;align-items:center!important;gap:6px!important;margin:10px 0 0!important;padding:10px 0 2px!important;border-top:1px solid rgba(255,255,255,.1);overflow-x:auto!important;scrollbar-width:none;position:static!important;transform:none!important}
+html body:not(#a):not(#b) header.top-bar .top-bar-center::-webkit-scrollbar{display:none}
+html body:not(#a):not(#b) header.top-bar .top-bar-center .top-nav-link{display:inline-flex!important;align-items:center;flex:none!important;white-space:nowrap;padding:10px 18px!important;font-size:.74rem!important;letter-spacing:1.2px!important;box-shadow:none!important}
+@media(max-width:480px){
+html body:not(#a):not(#b) header.top-bar.show{padding-left:8px!important;padding-right:8px!important;column-gap:5px!important}
+html body:not(#a):not(#b) header.top-bar>*{gap:4px!important}
+html body:not(#a):not(#b) header.top-bar.show img{max-width:36px!important}
+html body:not(#a):not(#b) header.top-bar .top-bar-right>*{padding-left:7px!important;padding-right:7px!important;min-width:0!important;margin:0!important}
 }
 </style>
