@@ -4364,6 +4364,9 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
             <a href="#" class="top-nav-link sbrw-nav" onclick="sbOpenRecompensas(); return false;"><i class="fas fa-gift"></i>RECOMPENSAS</a>
             <a href="#" class="top-nav-link active" onclick="goHome(); return false;">EXPLORAR</a>
             <a href="#" class="top-nav-link" onclick="sbOpenNegocios(); return false;">INICIA TU NEGOCIO</a>
+            <a href="#" class="top-nav-link" onclick="premiumMenuAction('tracking'); return false;">ESTADO DE MI PAQUETE</a>
+            <a href="#" class="top-nav-link" onclick="premiumMenuAction('orders'); return false;">MIS PEDIDOS</a>
+            <a href="#" class="top-nav-link" onclick="document.getElementById('pmFavBtn')?.click(); return false;">FAVORITOS</a>
         </div>
         <div class="top-bar-right">
             <span class="sbm-hidden-stub" hidden aria-hidden="true"><img src="" alt="" class="avatar-img" id="userAvatar" onerror="this.removeAttribute('src')" /><span class="user-name" id="userNameDisplay">ANÓNIMO</span></span>
@@ -4434,24 +4437,12 @@ html body:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8
                 <i class="fas fa-book-open"></i>
                 <span>Instructivo: cómo comprar</span>
             </div>
-            <div class="menu-item" onclick="menuAction('shipping')">
-                <i class="fas fa-truck"></i>
-                <span>Política de Envíos</span>
-            </div>
-            <div class="menu-item" onclick="menuAction('terms')">
-                <i class="fas fa-file-contract"></i>
-                <span>Términos y Condiciones</span>
-            </div>
         </div>
 
         <div class="menu-divider"></div>
 
         <div class="menu-section">
             <div class="menu-section-title">Soporte</div>
-            <div class="menu-item" onclick="toggleMenu();sbOpenGuide()">
-                <i class="fas fa-book-open"></i>
-                <span>Guía de uso y Términos</span>
-            </div>
             <div class="menu-item" onclick="menuAction('contact')">
                 <i class="fas fa-headset"></i>
                 <span>Contacto</span>
@@ -34672,3 +34663,51 @@ function hook(){
 var n=0,t=setInterval(function(){n++;if(n>12)hook.late=true;if(hook()||n>60)clearInterval(t)},400);
 })();
 </script>
+
+<style id="sbPerfilPro">
+/* Perfil: diseño tipo credencial de miembro */
+html body #sbAccountModal .sb-account-card{background:#fff!important;border-radius:20px!important}
+html body #sbAccountModal .sba-cover{display:none}
+html body #sbAccountModal .sba-x{top:28px;right:28px;width:34px;height:34px;background:rgba(255,255,255,.1);z-index:3}
+html body #sbAccountModal .sb-account-head{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;margin:16px 16px 0;padding:58px 20px 22px;border-radius:14px;background:linear-gradient(135deg,#14213d,#0b1326);box-shadow:inset 0 0 0 1px rgba(201,169,97,.45)}
+html body #sbAccountModal .sb-account-head::before{content:"SHEIBIS  |  Cuenta de miembro";position:absolute;top:22px;left:20px;color:#c9a961;font:600 .78rem 'Plus Jakarta Sans',sans-serif;white-space:pre}
+html body #sbAccountModal .sba-avatar{grid-row:1/span 2;width:76px;height:76px}
+html body #sbAccountModal .sb-account-photo{width:76px!important;height:76px!important;border-radius:50%!important;border:2px solid #c9a961!important}
+html body #sbAccountModal .sba-cam{width:30px;height:30px;border-radius:50%;right:-4px;bottom:-4px;background:#fff!important;color:#14213d!important;border:0;font-size:.75rem}
+html body #sbAccountModal .sb-account-title{margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:1.2rem!important;overflow-wrap:anywhere;align-self:end}
+html body #sbAccountModal .sb-account-sub{margin:4px 0 0!important;padding:0;background:none;color:#c4cbda!important;-webkit-text-fill-color:#c4cbda!important;overflow-wrap:anywhere;align-self:start}
+html body #sbAccountModal .sb-account-grid{gap:0;margin:14px 16px 0!important;border:1px solid #e3e6ec;border-radius:14px}
+html body #sbAccountModal .sb-account-stat{justify-content:center;text-align:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #sbAccountModal .sb-account-stat+.sb-account-stat{border-left:1px solid #e3e6ec!important}
+html body #sbAccountModal .sba-si{display:none}
+html body #sbAccountModal .sb-account-stat span{text-transform:none;letter-spacing:0;font-size:.8rem!important}
+html body #sbAccountModal .sb-account-stat strong{color:#14213d!important;-webkit-text-fill-color:#14213d!important}
+html body #sbAccountModal .sb-account-actions{gap:0;margin:10px 16px 0!important}
+html body #sbAccountModal .sb-account-actions .sba-row{border:0!important;border-bottom:1px solid #eceef2!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:13px 4px;color:#14213d!important}
+html body #sbAccountModal .sba-ic{width:36px;height:36px;border-radius:50%;background:#eef1f7!important}
+html body #sbAccountModal .sba-ic i{color:#14213d!important;-webkit-text-fill-color:#14213d!important}
+html body #sbAccountModal .sba-foot{margin:16px}
+html body #sbAccountModal .sba-logout{height:48px;border-radius:12px;background:#14213d!important;color:#fff!important}
+html body #sbAccountModal .sba-logout i{color:#c9a961}
+html body #sbAccountModal .sba-cam,html body #sbAccountModal .sba-x{width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important;flex:none}
+html body #sbAccountModal .sb-account-photo{min-height:76px!important;max-height:76px!important;overflow:hidden}
+html body #sbAccountModal .sb-account-card .sb-account-actions~* :is(button,[role=button]):not(.sba-logout):not(.sba-del),html body #sbAccountModal #sbAccHub :is(button,[role=button]){border:0!important;border-bottom:1px solid #eceef2!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+/* refinado */
+html body #sbAccountModal .sb-account-head::before{content:"Perfil SHEIBIS"}
+html body #sbAccountModal #sbAccHub{margin:0 16px!important}
+html body #sbAccountModal #sbPrefs{margin:0!important;padding:0!important}
+html body #sbAccountModal #sbPrefs .menu-section-title{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;color:#6b7280!important;margin:0!important;padding:16px 4px 2px!important}
+html body #sbAccountModal .sb-account-card.sb-account-card #sbAccHub #sbPrefs .menu-item.menu-item{display:flex!important;align-items:center;gap:12px;width:100%;margin:0!important;padding:13px 4px!important;border:0!important;border-bottom:1px solid #eceef2!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#14213d!important;font-weight:800;font-size:.95rem}
+html body #sbAccountModal .sb-account-card.sb-account-card #sbAccHub #sbPrefs .menu-item.menu-item>i:first-child{width:36px!important;height:36px!important;flex:none;display:grid;place-items:center;border-radius:50%!important;background:#eef1f7!important;color:#14213d!important;-webkit-text-fill-color:#14213d!important;margin:0!important;font-size:.9rem}
+html body #sbAccountModal .sb-account-card.sb-account-card #sbAccHub #sbPrefs .menu-item.menu-item>span{flex:1;text-align:left}
+html body #sbAccountModal .sba-logout{box-shadow:none!important}
+</style>
+
+<style id="sbBarraSeis">
+html body header.top-bar .top-bar-center .top-nav-link{white-space:nowrap}
+@media(min-width:769px) and (max-width:1599px){
+html body header.top-bar{flex-wrap:wrap!important}
+html body header.top-bar .top-bar-center{order:9;flex:0 0 100%!important;width:100%;justify-content:center!important;flex-wrap:wrap;gap:6px!important;margin:6px 0 0!important}
+html body header.top-bar .top-nav-link{padding:9px 14px!important;letter-spacing:1px!important;font-size:.72rem!important}
+}
+</style>
