@@ -9652,7 +9652,6 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
       <button class="sb-v11-tab" data-v11-tab="users" onclick="SB_ADMIN.showTab('users')">♙ Usuarios</button>
       <button class="sb-v11-tab" data-v11-tab="tools" onclick="SB_ADMIN.showTab('tools')">⚡ Herramientas</button>
 <button class="sb-v11-tab" onclick="window.sbOpenNegocios('','admin')">🏪 Solicitudes Business</button>
-      <button type="button" class="sb-v11-tab" id="sbMyKeyBtn" onclick="SB_MYKEY.open()">🔐 Mi contraseña</button>
     </div>
 
     <section id="sbV11Dashboard" class="sb-v11-section active"></section>
@@ -34412,9 +34411,9 @@ function unlock(){
 function errMsg(e){
   var n=e&&e.name,m=String(e&&e.message||e);
   if(m==='PRF_NO')return 'Este dispositivo o navegador no permite guardar la huella entre dispositivos. Usa la contraseña, o prueba con Chrome/Safari actualizado.';
-  if(m==='SIN_HUELLA')return 'Aún no hay una huella registrada. Entra con tu contraseña y activa la huella.';
+  if(m==='SIN_HUELLA')return 'Aún no hay una huella registrada. Entra con tu contraseña y actívala en Mi contraseña.';
   if(n==='NotAllowedError')return 'No se pudo verificar la huella. Intenta otra vez o usa la contraseña.';
-  if(/OperationError/.test(n))return 'La huella guardada ya no coincide. Entra con la contraseña y vuelve a activarla.';
+  if(/OperationError/.test(n))return 'La huella guardada ya no coincide. Entra con la contraseña y renuévala en Mi contraseña.';
   return 'No se pudo usar la huella: '+m;
 }
 function build(){
@@ -34423,14 +34422,12 @@ function build(){
   var d=document.createElement('div');d.id='sbbio';d.className='sbbio';
   d.innerHTML='<button type="button" class="sbbio-btn" id="sbbioGo">'+FP+'<span>Entrar con huella</span></button><div class="sbbio-sep">o con contraseña</div>';
   var pi=box.querySelector('#sbAdminPass');var an=pi.closest('.password-field-wrap')||pi;an.parentNode.insertBefore(d,an);
-  var opt=document.createElement('label');opt.id='sbbioOpt';opt.className='sbbio-opt';opt.innerHTML='<input type="checkbox" id="sbbioChk"> Activar / renovar huella (sirve en todos tus dispositivos)';
-  var st=box.querySelector('#sbLoginStatus');st.parentNode.insertBefore(opt,st);
   $('sbbioGo').onclick=function(){
     var b=this;b.disabled=true;say('Coloca tu huella…');
     unlock().then(function(pw){$('sbAdminPass').value=pw;say('');SB_ADMIN.login();$('sbAdminPass').value=''})
     .catch(function(e){say(errMsg(e))}).then(function(){b.disabled=false})};
 }
-function refresh(){supported().then(function(ok){build();if(!$('sbbio'))return;$('sbbio').classList.toggle('on',ok);$('sbbioOpt').classList.toggle('on',ok)})}
+function refresh(){supported().then(function(ok){build();if(!$('sbbio'))return;$('sbbio').classList.toggle('on',ok)})}
 function hook(){
   if(!window.SB_ADMIN||SB_ADMIN.__bio)return false;
   var orig=SB_ADMIN.login;
@@ -34632,6 +34629,15 @@ $('sbmkSave').onclick=function(){
 $('sbmkForget').onclick=function(){SB_BIO_ADMIN.forget();hide();say('Listo. Este dispositivo olvidó la huella guardada.')};
 $('sbmkClose').onclick=close;
 document.addEventListener('visibilitychange',function(){if(document.hidden)hide()});
+/* entrada en el menú lateral (debajo de Credenciales) */
+setInterval(function(){
+  var side=$('sbUltraSidebar');if(!side||$('sbMyKeyBtn')||document.body.classList.contains('sbw-worker-session'))return;
+  var ref=side.querySelector('[data-sb-cred]'),b=document.createElement('button');
+  b.type='button';b.id='sbMyKeyBtn';b.className='sb-ultra-item';
+  b.innerHTML='<i class="fas fa-key"></i><span><b>Mi contraseña</b><small style="display:block;color:#555555;font-size:8px;margin-top:2px">Ver con huella</small></span>';
+  b.onclick=window.SB_MYKEY.open;
+  if(ref)ref.parentNode.insertBefore(b,ref.nextSibling);else side.appendChild(b);
+},1200);
 })();
 </script>
 
