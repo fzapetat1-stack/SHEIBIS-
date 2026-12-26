@@ -9652,6 +9652,7 @@ body.sbw-worker-session #sbAdminPanel .sb-worker-admin-only{display:none!importa
       <button class="sb-v11-tab" data-v11-tab="users" onclick="SB_ADMIN.showTab('users')">♙ Usuarios</button>
       <button class="sb-v11-tab" data-v11-tab="tools" onclick="SB_ADMIN.showTab('tools')">⚡ Herramientas</button>
 <button class="sb-v11-tab" onclick="window.sbOpenNegocios('','admin')">🏪 Solicitudes Business</button>
+      <button type="button" class="sb-v11-tab" id="sbMyKeyBtn" onclick="SB_MYKEY.open()">🔐 Mi contraseña</button>
     </div>
 
     <section id="sbV11Dashboard" class="sb-v11-section active"></section>
@@ -34362,8 +34363,6 @@ setInterval(fix,600);fix();
 #sbAdminLogin .sbbio-sep::before,#sbAdminLogin .sbbio-sep::after{content:"";flex:1;height:1px;background:rgba(128,128,128,.3)}
 #sbAdminLogin .sbbio-opt{display:none;margin-top:10px;align-items:center;gap:8px;font-size:.78rem;color:#6b6b73;cursor:pointer}
 #sbAdminLogin .sbbio-opt.on{display:flex}
-#sbAdminLogin .sbbio-off{display:none;margin-top:8px;background:none;border:0;color:#8a8a93;font-size:.72rem;text-decoration:underline;cursor:pointer;padding:0}
-#sbAdminLogin .sbbio-off.on{display:inline-block}
 </style>
 <script id="sbbio-js">
 (function(){
@@ -34423,18 +34422,15 @@ function build(){
   var acts=box.querySelector('.sb-actions-form');
   var d=document.createElement('div');d.id='sbbio';d.className='sbbio';
   d.innerHTML='<button type="button" class="sbbio-btn" id="sbbioGo">'+FP+'<span>Entrar con huella</span></button><div class="sbbio-sep">o con contraseña</div>';
-  var pi=box.querySelector('#sbAdminPass');pi.parentNode.insertBefore(d,pi);
+  var pi=box.querySelector('#sbAdminPass');var an=pi.closest('.password-field-wrap')||pi;an.parentNode.insertBefore(d,an);
   var opt=document.createElement('label');opt.id='sbbioOpt';opt.className='sbbio-opt';opt.innerHTML='<input type="checkbox" id="sbbioChk"> Activar / renovar huella (sirve en todos tus dispositivos)';
   var st=box.querySelector('#sbLoginStatus');st.parentNode.insertBefore(opt,st);
-  var off=document.createElement('button');off.type='button';off.id='sbbioOff';off.className='sbbio-off';off.textContent='Olvidar la huella en este dispositivo';
-  acts.parentNode.insertBefore(off,acts);
   $('sbbioGo').onclick=function(){
     var b=this;b.disabled=true;say('Coloca tu huella…');
     unlock().then(function(pw){$('sbAdminPass').value=pw;say('');SB_ADMIN.login();$('sbAdminPass').value=''})
     .catch(function(e){say(errMsg(e))}).then(function(){b.disabled=false})};
-  off.onclick=function(){ls(K_ID,null);ls(K_BL,null);say('Listo. En este dispositivo se pedirá la huella desde cero.')};
 }
-function refresh(){supported().then(function(ok){build();if(!$('sbbio'))return;$('sbbio').classList.toggle('on',ok);$('sbbioOpt').classList.toggle('on',ok);$('sbbioOff').classList.toggle('on',ok&&!!ls(K_BL))})}
+function refresh(){supported().then(function(ok){build();if(!$('sbbio'))return;$('sbbio').classList.toggle('on',ok);$('sbbioOpt').classList.toggle('on',ok)})}
 function hook(){
   if(!window.SB_ADMIN||SB_ADMIN.__bio)return false;
   var orig=SB_ADMIN.login;
@@ -34449,6 +34445,7 @@ function hook(){
   SB_ADMIN.openLogin=function(){var r=ol.apply(this,arguments);refresh();return r};
   SB_ADMIN.__bio=true;return true;
 }
+window.SB_BIO_ADMIN={supported:supported,unlock:unlock,enroll:enroll,errMsg:errMsg,forget:function(){ls(K_ID,null);ls(K_BL,null)}};
 var t=setInterval(function(){if(hook()){clearInterval(t);refresh()}},400);
 })();
 </script>
@@ -34572,6 +34569,69 @@ function hooks(){
 }
 function tick(){hooks();supported().then(function(ok){[C,Wk].forEach(function(cfg){try{mount(cfg);show(cfg,ok)}catch(e){}})})}
 setInterval(tick,900);setTimeout(tick,500);
+})();
+</script>
+
+
+<!-- SHEIBIS · v33 · Mi contraseña (solo administrador, protegida con huella) -->
+<style id="sbmk-css">
+body.sbw-worker-session #sbMyKeyBtn,body.sbw-worker-session #sbMyKey{display:none!important}
+#sbMyKey{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#sbMyKey.on{display:flex}
+#sbMyKey .c{width:100%;max-width:380px;max-height:92vh;overflow:auto;background:#fff;color:#111;border-radius:22px;padding:22px}
+#sbMyKey h3{margin:0 0 4px;font-size:1.15rem;color:#111}
+#sbMyKey p{margin:0 0 14px;font-size:.8rem;color:#555;line-height:1.45}
+#sbMyKey code{display:block;margin:0 0 12px;padding:14px;border:1px solid #ddd;border-radius:12px;text-align:center;font-size:1.05rem;color:#111;word-break:break-all;white-space:pre-wrap}
+#sbMyKey input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:16px;color:#111;background:#fff}
+#sbMyKey button.b{width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;background:#eee;color:#111}
+#sbMyKey button.g{background:linear-gradient(135deg,#F8E4B0,#D9A84E)}
+#sbMyKey button.l{width:100%;margin-top:14px;background:none;border:0;color:#777;font-size:.75rem;text-decoration:underline;cursor:pointer}
+#sbMyKey .m{margin:10px 0 0;min-height:1em;text-align:center}
+</style>
+<div id="sbMyKey" role="dialog" aria-modal="true" aria-label="Mi contraseña de administrador"><div class="c">
+<h3>🔐 Mi contraseña</h3><p>Pon tu huella para verla. Se oculta sola en 20 segundos.</p>
+<code id="sbmkOut">••••••••</code>
+<button type="button" class="b g" id="sbmkShow">Ver con mi huella</button>
+<p class="m" id="sbmkMsg"></p>
+<div id="sbmkSetup" hidden><p>Para activar o renovar tu huella, escribe tu contraseña de admin una vez.</p>
+<input id="sbmkPass" type="password" placeholder="Contraseña de admin" autocomplete="off">
+<button type="button" class="b" id="sbmkSave">Activar / renovar huella</button></div>
+<button type="button" class="l" id="sbmkForget">Olvidar la huella en este dispositivo</button>
+<button type="button" class="b" id="sbmkClose">Cerrar</button>
+</div></div>
+<script id="sbmk-js">
+(function(){
+function $(i){return document.getElementById(i)}
+var timer=0,watch=0,turn=0;
+function isAdmin(){return !!(window.SB_ADMIN&&SB_ADMIN.adminActive&&!window.SHEIBIS_WORKER&&!document.body.classList.contains('sbw-worker-session')&&$('sbAdminPanel').classList.contains('sb-show'))}
+function say(m){$('sbmkMsg').textContent=m||''}
+function hide(){clearTimeout(timer);$('sbmkOut').textContent='••••••••'}
+function close(){turn++;hide();clearInterval(watch);$('sbmkPass').value='';$('sbMyKey').classList.remove('on')}
+window.SB_MYKEY={open:function(){
+  if(!isAdmin()||!window.SB_BIO_ADMIN)return;
+  turn++;hide();say('');$('sbmkSetup').hidden=true;$('sbMyKey').classList.add('on');
+  watch=setInterval(function(){if(!isAdmin())close()},500);
+}};
+$('sbmkShow').onclick=function(){
+  if(!isAdmin())return close();
+  var b=this,t=turn;b.disabled=true;hide();say('Coloca tu huella…');
+  SB_BIO_ADMIN.unlock().then(function(pw){
+    if(t!==turn||!isAdmin())return;
+    if(!sbCheckPass(pw)){say('La huella guardada tiene una contraseña antigua. Renuévala abajo.');$('sbmkSetup').hidden=false;return}
+    say('');$('sbmkOut').textContent=pw;timer=setTimeout(hide,20000);
+  }).catch(function(e){if(t!==turn)return;say(SB_BIO_ADMIN.errMsg(e));$('sbmkSetup').hidden=false}).then(function(){b.disabled=false});
+};
+$('sbmkSave').onclick=function(){
+  if(!isAdmin())return close();
+  var b=this,pw=$('sbmkPass').value;
+  if(!sbCheckPass(pw)){say('Contraseña incorrecta.');return}
+  b.disabled=true;say('Coloca tu huella…');
+  SB_BIO_ADMIN.enroll(pw).then(function(){$('sbmkPass').value='';$('sbmkSetup').hidden=true;say('Huella activada. Ya puedes ver tu contraseña.')})
+  .catch(function(e){say(SB_BIO_ADMIN.errMsg(e))}).then(function(){b.disabled=false});
+};
+$('sbmkForget').onclick=function(){SB_BIO_ADMIN.forget();hide();say('Listo. Este dispositivo olvidó la huella guardada.')};
+$('sbmkClose').onclick=close;
+document.addEventListener('visibilitychange',function(){if(document.hidden)hide()});
 })();
 </script>
 
