@@ -9909,6 +9909,7 @@ for(i=0;i<8;i++)h[i]=(h[i]+x[i])|0}
 var out=new Uint8Array(32);for(i=0;i<8;i++){out[i*4]=h[i]>>>24;out[i*4+1]=h[i]>>>16&255;out[i*4+2]=h[i]>>>8&255;out[i*4+3]=h[i]&255}return out}
 function sbCheckPass(pw){try{var e=new TextEncoder().encode('sheibis-admin-v2'+pw),d=sbSha256(e);for(var i=0;i<6000;i++){var m=new Uint8Array(d.length+e.length);m.set(d);m.set(e,d.length);d=sbSha256(m)}
 var s='';for(i=0;i<d.length;i++)s+=('0'+d[i].toString(16)).slice(-2);return s===PASS_H}catch(x){return false}}
+window.sbCheckPass=sbCheckPass; /* la usa la ventana «Mi contraseña» */
 const STORAGE_KEY='sheibis_products_final_v10';
 const CATEGORY_KEY='sheibis_catalogs_final_v1';
 const INVENTORY_KEY='sheibis_inventory_master_v1';
