@@ -34598,6 +34598,7 @@ setInterval(tick,900);setTimeout(tick,500);
 </style>
 <div id="sbPat" role="dialog" aria-modal="true" aria-label="Patrón de seguridad"><div class="pc">
 <div class="pk">SHEIBIS · Administrador</div><h3 id="sbPatT">Patrón de seguridad</h3><p class="ps" id="sbPatS">Verificando…</p>
+<div id="sbPatLock" hidden><div id="sbPatClock" role="timer"></div><p>El tiempo de espera aumenta con cada bloqueo.</p></div>
 <svg id="sbPatSvg" viewBox="0 0 264 264"></svg>
 <div class="pl"><button type="button" id="sbPatChg" hidden>Cambiar patrón</button><button type="button" id="sbPatRetry" class="gold" hidden>Reintentar</button><button type="button" id="sbPatOut">Salir</button></div>
 </div></div>
@@ -34622,10 +34623,10 @@ function reset(){path=[];drawing=false;$('sbPat').classList.remove('bad');paint(
 function down(e){if(busy)return;clearTimeout(bt);e.preventDefault();try{this.setPointerCapture(e.pointerId)}catch(x){}reset();drawing=true;var q=pos(e),k=near(q);if(k>=0)path.push(k);paint(q)}
 function move(e){if(!drawing)return;var q=pos(e),k=near(q);if(k>=0&&path.indexOf(k)<0)path.push(k);paint(q)}
 function up(e){if(!drawing)return;drawing=false;paint();if(path.length)done(path.join('-'))}
-var bt=0;function bad(m){$('sbPat').classList.add('bad');say(m,1);clearTimeout(bt);bt=setTimeout(function(){if(!drawing)reset()},900)}
+var bt=0;function bad(m){var w=lockMs(m);if(w){lock(Date.now()+w);return}$('sbPat').classList.add('bad');say(m,1);clearTimeout(bt);bt=setTimeout(function(){if(!drawing)reset()},900)}
 function done(p){
   if(path.length<6){bad('Une al menos 6 puntos.');return}
-  if(mode==='check'){busy=true;say('Verificando…');api('patternCheck',{adminKey:adminPw,pattern:p}).then(function(){close()}).catch(function(e){busy=false;bad(e.message||'Patrón incorrecto.')}).then(function(){busy=false});return}
+  if(mode==='check'){busy=true;say('Verificando…');api('patternCheck',{adminKey:adminPw,pattern:p}).then(function(){close()}).catch(function(e){busy=false;bad(e.message||'Patrón incorrecto.')}).then(function(){if($('sbPatLock').hidden)busy=false});return}
   if(mode==='old'){old=p;mode='new1';title('Nuevo patrón');say('Dibuja tu NUEVO patrón (mínimo 6 puntos).');setTimeout(reset,300);return}
   if(mode==='new1'){tmp=p;mode='new2';say('Dibújalo otra vez para confirmar.');setTimeout(reset,300);return}
   if(mode==='new2'){
@@ -34633,13 +34634,22 @@ function done(p){
     busy=true;say('Guardando…');
     api('patternSet',{adminKey:adminPw,pattern:p,oldPattern:old||undefined}).then(function(){busy=false;try{window.showToast&&showToast('Tu patrón de seguridad quedó guardado.',{title:'PATRÓN',icon:'fa-lock'})}catch(x){}close()}).catch(function(e){busy=false;mode=old?'old':'new1';old=null;tmp=null;bad(e.message||'No se pudo guardar.');say(e.message||'No se pudo guardar.',1);if(mode==='old'){title('Patrón actual');}})}
 }
-function open(){build();reset();$('sbPat').classList.add('on');$('sbPatChg').hidden=true;$('sbPatRetry').hidden=true}
-function close(){$('sbPat').classList.remove('on');adminPw='';old=null;tmp=null;mode='';busy=false}
+var lockT=0;
+function lockMs(m){var x=/Espera\s+([\d.,]+)\s*(seg|min|hora|d[ií]a|mes|año)/i.exec(m||'');if(!x)return 0;var u=x[2].toLowerCase(),k={seg:1,min:60,hora:3600,mes:2592000,'año':31536000}[u]||86400;return Number(x[1].replace(/,/g,''))*k*1000}
+function store(v){try{if(v===undefined)return Number(localStorage.getItem('sb_pat_lock'))||0;if(v)localStorage.setItem('sb_pat_lock',v);else localStorage.removeItem('sb_pat_lock')}catch(e){}return 0}
+function clock(ms){var t=Math.ceil(ms/1000),u=[['años',31536000],['meses',2592000],['días',86400],['horas',3600],['min',60],['seg',1]],h='',on=false;
+  u.forEach(function(x,i){var n=Math.floor(t/x[1]);t-=n*x[1];if(n||i>=3)on=true;if(on)h+='<span><b>'+(n<10?'0':'')+n+'</b><small>'+x[0]+'</small></span>'});$('sbPatClock').innerHTML=h}
+function unlockView(){clearInterval(lockT);$('sbPatLock').hidden=true;$('sbPatSvg').style.display=''}
+function lock(end){store(end);clearInterval(lockT);reset();busy=true;title('Acceso bloqueado');say('Demasiados intentos fallidos.',1);$('sbPatSvg').style.display='none';$('sbPatLock').hidden=false;$('sbPatChg').hidden=true;$('sbPatRetry').hidden=false;
+  function tick(){var r=end-Date.now();if(r<=0){store(0);start();return}clock(r)}tick();lockT=setInterval(tick,1000)}
+function open(){build();reset();unlockView();busy=false;$('sbPat').classList.add('on');$('sbPatChg').hidden=true;$('sbPatRetry').hidden=true}
+function close(){clearInterval(lockT);$('sbPat').classList.remove('on');adminPw='';old=null;tmp=null;mode='';busy=false}
 function leave(){try{SB_ADMIN.closePanel()}catch(e){}close()}
 function start(){
   open();title('Patrón de seguridad');say('Verificando…');mode='';
   api('patternStatus').then(function(r){
-    if(r&&r.set){mode='check';title('Dibuja tu patrón');say('Une tus puntos, como en el teléfono.');$('sbPatChg').hidden=false}
+    if(r&&r.set&&store()>Date.now()){mode='check';lock(store());return}
+    if(r&&r.set){mode='check';title('Verificación de seguridad');say('Ingresa tu clave de acceso.');$('sbPatChg').hidden=false}
     else{mode='new1';title('Crea tu patrón');say('Primera vez: dibuja un patrón de 6 a 9 puntos y repítelo para confirmar.')}
   }).catch(function(e){
     var m=String(e&&e.message||e);
@@ -34648,7 +34658,7 @@ function start(){
 }
 document.addEventListener('DOMContentLoaded',function(){});
 $('sbPatOut').onclick=leave;
-$('sbPatRetry').onclick=start;
+$('sbPatRetry').onclick=function(){store(0);start()};
 $('sbPatChg').onclick=function(){mode='old';old=null;tmp=null;title('Patrón actual');say('Dibuja tu patrón actual para poder cambiarlo.');$('sbPatChg').hidden=true;reset()};
 function hook(){
   if(!window.SB_ADMIN||!SB_ADMIN.__bio&&!hook.late||SB_ADMIN.__pat)return false;
@@ -34726,4 +34736,23 @@ html body:not(#a) #sbRewards .rw-gt b{color:#f3c85a!important;-webkit-text-fill-
 html body:not(#a) #sbRewards :is(.rw-sechead p,.rw-hero .tx small,.rw-stat span,.rw-steps small,.rw-pb p){color:#d6d1c4!important;-webkit-text-fill-color:#d6d1c4!important}
 html body:not(#a) #sbRewards .rw-hbtn:not(.gold){background:#1c1c20!important;border:1px solid #d9b56a!important}
 html body:not(#a) #sbRewards .rw-hbtn:not(.gold) *,html body:not(#a) #sbRewards .rw-hbtn:not(.gold){color:#f3dc9c!important;-webkit-text-fill-color:#f3dc9c!important}
+</style>
+
+<style id="sbPatPremium">
+#sbPat{background:#05080f!important}
+#sbPat .pc{background:linear-gradient(165deg,#17233f,#090e1c 70%)!important;border-color:rgba(214,181,110,.55)!important;border-radius:20px!important}
+#sbPat .pk,#sbPat .dot.hit{color:#d9b974;fill:#e6c884}
+#sbPat .ps{color:#b9c2d6}
+#sbPat .ps.err{color:#ff9b9b}
+#sbPat .dot{fill:#56648a}
+#sbPat .dot.hit{fill:#e6c884}
+#sbPat polyline{stroke:#d9b974!important}
+#sbPat.bad polyline{stroke:#ff6b6b!important}
+#sbPatLock[hidden]{display:none}
+#sbPatLock{margin:18px 0 22px}
+#sbPatClock{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#sbPatClock span{min-width:72px;padding:12px 6px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(214,181,110,.35)}
+#sbPatClock b{display:block;font-size:30px;font-variant-numeric:tabular-nums;color:#f1d897}
+#sbPatClock small{font-size:12px;color:#b9c2d6}
+#sbPatLock p{margin:14px 0 0;font-size:12.5px;color:#b9c2d6}
 </style>
