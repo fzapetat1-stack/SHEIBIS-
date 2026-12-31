@@ -28015,17 +28015,24 @@ setInterval(tick,15000);window.addEventListener('online',tick);window.addEventLi
 /* ---------- Buscador de secciones y acciones ---------- */
 function entries(){
   var L=[],p=panel();if(!p)return L;
-  p.querySelectorAll('#sbUltraSidebar .sb-ultra-item[data-ultra-action],#sbUltraSidebar .sb-ultra-item[data-sb-auth],#sbUltraSidebar .sb-guide-item').forEach(function(b){
-    var nm=$('b',b),sm=$('small',b),ic=$('i',b);if(!nm)return;
-    L.push({t:nm.textContent.trim(),s:sm?sm.textContent.trim():'',i:ic?ic.className:'fas fa-circle',go:function(){b.click()}})});
+  var seen={};
+  p.querySelectorAll('#sbUltraSidebar .sb-ultra-item,#sbUltraSidebar .sb-guide-item').forEach(function(b){
+    var nm=$('b',b)||$('span',b)||b,sm=$('small',b),ic=$('i',b),t=nm.textContent.trim();if(!t||seen[t])return;seen[t]=1;
+    L.push({t:t,s:sm?sm.textContent.trim():'',i:ic?ic.className:'fas fa-circle',go:function(){var g=b.closest('.sb-ultra-group');if(g)g.classList.remove('sbo-closed');b.click()}})});
   var A=window.SB_ADMIN;
   if(A){L.push({t:'Nuevo producto',s:'Acción',i:'fas fa-plus',go:function(){try{A.add();A.showTab('products')}catch(e){}}});
         L.push({t:'Crear respaldo',s:'Acción',i:'fas fa-floppy-disk',go:function(){try{A.backup()}catch(e){}}});}
   return L}
 function bindSearch(){
   var q=document.getElementById('sbpQ'),r=document.getElementById('sbpRes'),sel=-1,cur=[];
-  function draw(){var v=q.value.trim().toLowerCase();
-    cur=entries().filter(function(e){return!v||(e.t+' '+e.s).toLowerCase().indexOf(v)>-1}).slice(0,8);sel=cur.length?0:-1;
+  function plain(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+  /* primero el nombre; la descripción solo cuenta después. Acepta singular y plural */
+  function score(e,v){var t=plain(e.t),w=v.length>3?v.replace(/(es|s)$/,''):v;
+    return !v?1:t.indexOf(w)===0?4:(' '+t).indexOf(' '+w)>-1?3:t.indexOf(w)>-1?2:plain(e.s).indexOf(w)>-1?1:0}
+  function draw(){var v=plain(q.value);
+    var all=entries().map(function(e){return{e:e,n:score(e,v)}}).filter(function(x){return x.n});
+    var named=all.some(function(x){return x.n>1});
+    cur=all.filter(function(x){return !named||x.n>1}).sort(function(a,b){return b.n-a.n}).map(function(x){return x.e}).slice(0,8);sel=cur.length?0:-1;
     r.innerHTML=cur.length?cur.map(function(e,i){return'<button type="button" data-i="'+i+'" class="'+(i===0?'sel':'')+'"><i class="'+esc(e.i)+'"></i><span>'+esc(e.t)+'</span><small>'+esc(e.s)+'</small></button>'}).join(''):'<div class="sbp-empty">Sin resultados para “'+esc(q.value)+'”</div>';
     r.classList.add('on')}
   function run(i){var e=cur[i];if(!e)return;r.classList.remove('on');q.value='';q.blur();panel().classList.remove('sbp-open');setTimeout(e.go,30)}
@@ -34642,6 +34649,58 @@ setInterval(function(){
 })();
 </script>
 
+<!-- SHEIBIS · v34 · tema negro y oro (admin) / verde (trabajador) -->
+<style id="sb-tema-v34">
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel{--ac:#D9A84E;--ac2:#F8E4B0;--on:#1A1408;--side:#141210}
+html body.sbw-worker-session #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel{--ac:#0F7A5A;--ac2:#17966F;--on:#fff;--side:#0D2A22}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel,html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-layout{background:#F5F4F1!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbUltraSidebar{background:var(--side)!important;border-right:3px solid var(--ac)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-brand{background:var(--side)!important;border:1px solid var(--ac)!important;border-radius:16px!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item{border-radius:12px!important;border:1px solid transparent!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item i{color:var(--ac2)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item:hover{background:rgba(255,255,255,.08)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item.active{background:linear-gradient(135deg,var(--ac2),var(--ac))!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item.active :is(i,b,span,small){color:var(--on)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel :is(.sb-btn.sb-main,.sbx-btn.gold,.sbc-btn-main){background:linear-gradient(135deg,var(--ac2),var(--ac))!important;color:var(--on)!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 12px rgba(0,0,0,.12)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel :is(.sb-btn.sb-main,.sbx-btn.gold,.sbc-btn-main) *{color:var(--on)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel :is(button,input,select,textarea):focus-visible{outline:3px solid var(--ac)!important;outline-offset:2px}
+</style>
+<!-- SHEIBIS · v35 · panel ordenado -->
+<style id="sbo-css">
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item{min-height:40px!important;padding:7px 10px!important;margin:1px 0!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-item small{display:none!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-group-title{display:flex!important;justify-content:space-between;align-items:center;cursor:pointer;padding:12px 10px!important;margin:4px 0 0!important;font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important;border-top:1px solid rgba(255,255,255,.1)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-ultra-group-title::after{content:'−';font-size:16px;color:var(--ac2)}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sbo-closed>.sb-ultra-group-title::after{content:'+'}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sbo-closed>:not(.sb-ultra-group-title){display:none!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-v11-section.active{max-width:1100px;margin-left:auto!important;margin-right:auto!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-v11-section .sbc-card-head,html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel .sb-v11-section h3{margin-top:0}
+</style>
+<script id="sbo-js">
+(function(){
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('#sbUltraSidebar .sb-ultra-group-title');
+  if(t)t.parentNode.classList.toggle('sbo-closed');
+});
+setInterval(function(){
+  document.querySelectorAll('#sbUltraSidebar .sb-ultra-group:not([data-sbo])').forEach(function(g){
+    if(!g.querySelector(':scope>.sb-ultra-group-title'))return;
+    g.setAttribute('data-sbo','1');
+    if(!g.querySelector('.sb-ultra-item.active'))g.classList.add('sbo-closed');
+  });
+},1200);
+})();
+</script>
+<style id="sbo-tech">
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpQ{border:1px solid #d8d6d0!important;border-radius:10px!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpQ:focus{border-color:var(--ac)!important;box-shadow:0 0 0 3px rgba(217,168,78,.25)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpRes{background:#141210!important;border:1px solid var(--ac)!important;border-radius:12px!important;padding:6px!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpRes button{background:transparent!important;color:#fff!important;border:0!important;border-radius:8px!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpRes button :is(i,span,small){color:#fff!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpRes button.sel,html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpRes button:hover{background:rgba(217,168,78,.25)!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel #sbpRes .sbp-empty{color:#fff!important}
+html body #sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel#sbAdminPanel :is(.sbpFoot,#sbpFoot){order:999!important;display:none!important}
+</style>
 <style id="sbpat-css">
 #sbPat{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:#030a09!important;opacity:1!important;font-family:inherit;color:#fff}
 #sbPat.on{display:flex}
